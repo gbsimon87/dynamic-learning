@@ -12,9 +12,15 @@ export const MISSIONS = [
 ];
 export const missionById = id => MISSIONS.find(m => m.id === id) ?? MISSIONS[0];
 
-export const BOND_TARGETS = [10, 20, 100];
+// Number bonds: targets 5, 10, 20 and 100 (in tens), or a mix of every target
+// from 5 to 20. Shapes: the missing part in an addition (`3 + ? = 10`,
+// `? + 3 = 10`) or a subtraction (`10 − ? = 3`, `10 − 3 = ?`). The missing
+// number is always the bond partner, so the same picture helps every shape.
+export const BOND_TARGETS = [5, 10, 20, 100];
+export const BOND_MIX = 'mix';
+export const BOND_SHAPES = ['add', 'take'];
 export const SKIP_STEPS = [2, 3, 4, 5, 10];
-export const DEFAULT_MISSION_SETTINGS = { mission: 'blaster', bondTarget: 10, skipStep: 2 };
+export const DEFAULT_MISSION_SETTINGS = { mission: 'blaster', bondTarget: 10, bondShapes: ['add'], skipStep: 2 };
 
 const randomInt = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
 const shuffle = list => {
@@ -28,24 +34,34 @@ function options(answer, preferred, allowed) {
   for (const n of preferred) if (out.length < 4 && allowed(n) && !out.includes(n)) out.push(n);
   return shuffle(out);
 }
+const bondPrompt = (a, target, shape) => ({
+  'add-right': `${a} + ? = ${target}`, 'add-left': `? + ${a} = ${target}`,
+  'take-gap': `${target} − ? = ${a}`, 'take-end': `${target} − ${a} = ?`,
+})[shape];
 
 /**
- * Number bonds: `a + ? = target`. Bonds to 100 use tens (Year 2). Wrong
- * options are near misses and `a` itself, the number a child may copy.
+ * Number bonds to `target` (a number, or 'mix' for any target from 5 to 20).
+ * Bonds to 100 use tens (Year 2). `shapes` picks addition, subtraction or
+ * both. Wrong options are near misses and `a` itself, the number a child may copy.
  */
-export function makeBondQuestion(target = 10, previousKey = null) {
-  const unit = target === 100 ? 10 : 1;
-  let a;
+export function makeBondQuestion(target = 10, previousKey = null, shapes = ['add']) {
+  const kinds = (shapes ?? []).filter(k => BOND_SHAPES.includes(k));
+  const pool = (kinds.length ? kinds : ['add']).flatMap(k => (k === 'add' ? ['add-right', 'add-left'] : ['take-gap', 'take-end']));
+  let a, total, shape, prompt;
   for (let i = 0; i < 4; i++) {
-    a = randomInt(0, target / unit) * unit;
-    if (`${a} + ? = ${target}` !== previousKey) break;
+    total = target === BOND_MIX ? randomInt(5, 20) : target;
+    const unit = total === 100 ? 10 : 1;
+    a = randomInt(0, total / unit) * unit;
+    shape = pool[randomInt(0, pool.length - 1)];
+    prompt = bondPrompt(a, total, shape);
+    if (prompt !== previousKey) break;
   }
-  const answer = target - a;
+  const unit = total === 100 ? 10 : 1;
+  const answer = total - a;
   const near = [answer + unit, answer - unit, a, answer + 2 * unit, answer - 2 * unit, answer + 3 * unit, answer - 3 * unit];
-  const prompt = `${a} + ? = ${target}`;
   return {
-    key: prompt, prompt, answer, kind: 'bonds', parts: null, bond: { a, target },
-    options: options(answer, near, n => n >= 0 && n <= target && n % unit === 0),
+    key: prompt, prompt, answer, kind: 'bonds', parts: null, bond: { a, target: total, shape },
+    options: options(answer, near, n => n >= 0 && n <= total && n % unit === 0),
   };
 }
 
@@ -74,7 +90,10 @@ export function makeSkipQuestion(step = 2, previousKey = null) {
 export function makeMissionQuestion(settings = {}, previousKey = null) {
   const mission = missionById(settings.mission);
   let question;
-  if (mission.questions === 'bonds') question = makeBondQuestion(BOND_TARGETS.includes(settings.bondTarget) ? settings.bondTarget : 10, previousKey);
+  if (mission.questions === 'bonds') {
+    const target = BOND_TARGETS.includes(settings.bondTarget) || settings.bondTarget === BOND_MIX ? settings.bondTarget : 10;
+    question = makeBondQuestion(target, previousKey, settings.bondShapes);
+  }
   else if (mission.questions === 'skip') question = makeSkipQuestion(SKIP_STEPS.includes(settings.skipStep) ? settings.skipStep : 2, previousKey);
   else question = makeSpaceQuestion(settings, previousKey);
   // Calculation grids are wide ovals: they always fly in rings.

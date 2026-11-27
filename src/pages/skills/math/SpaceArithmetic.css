@@ -25,7 +25,6 @@ body.dark .space-arithmetic, body.dark .space-arithmetic-steer {
 }
 .space-arithmetic-bar { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: .5rem; }
 .space-arithmetic-bar h1 { font-size: 1.2rem; margin: 0; }
-.space-arithmetic-bar .space-arithmetic-back { padding: 0; width: 48px; font-size: 1.3rem; }
 .space-arithmetic-bar .speak-btn { justify-self: end; }
 .space-arithmetic-count { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem; font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 /* The streak chip powers up with the rocket; the trophy is this browser's best
@@ -34,7 +33,8 @@ body.dark .space-arithmetic, body.dark .space-arithmetic-steer {
 .space-arithmetic-streak.is-hot { background: var(--space-accent); color: var(--space-on-accent); }
 .space-arithmetic-streak.is-lightning { background: #6c45c9; border-color: #6c45c9; color: #fff; }
 .space-arithmetic-streak.is-rainbow { background: linear-gradient(90deg, #c2304f, #b35a00, #2f7d32, #1f63b8, #6c45c9); border-color: transparent; color: #fff; }
-.space-arithmetic-best { padding: .05rem .5rem; border-radius: 999px; border: 2px solid #c99a1a; font-size: .95rem; }
+.space-arithmetic-best { padding: .05rem .5rem; border-radius: 999px; border: 2px solid #c2304f; font-size: .95rem; white-space: nowrap; }
+.space-best-word { font-size: .72em; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 .space-arithmetic-best.is-new { background: #ffd166; color: #3a2a00; border-color: #ffd166; }
 .space-arithmetic .space-arithmetic-moment { font-size: 1.1rem; font-weight: 800; animation: space-arithmetic-pop .45s ease-out; }
 @keyframes space-arithmetic-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -70,7 +70,9 @@ body.dark .space-arithmetic, body.dark .space-arithmetic-steer {
 }
 /* Show me, Pause and Settings: three icon buttons in one row. */
 .space-arithmetic-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-top: .6rem; }
-.space-arithmetic .space-arithmetic-tools .space-tool { min-height: 48px; padding: 0; font-size: 1.35rem; line-height: 1; }
+.space-arithmetic .space-arithmetic-tools .space-tool { display: grid; place-items: center; min-height: 48px; padding: 0; line-height: 1; }
+/* Line icons in the text colour (tools and the way out), so both themes match. */
+.space-glyph { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
 .space-arithmetic .space-arithmetic-tools .space-tool.is-resume, .space-arithmetic .space-arithmetic-tools .space-tool.is-on { background: var(--space-accent); color: var(--space-on-accent); border-color: var(--space-accent); }
 .space-arithmetic .space-arithmetic-paused { margin: .4rem 0 0; font-weight: 800; }
 
@@ -81,11 +83,16 @@ body.dark .space-arithmetic, body.dark .space-arithmetic-steer {
   width: min(400px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0;
   display: flex; flex-direction: column; overflow: hidden;
 }
-.solar-arithmetic-panel.is-setup > .space-arithmetic-bar { padding: .7rem .85rem .5rem; grid-template-columns: 48px minmax(0, 1fr) auto auto; text-align: left; }
+.solar-arithmetic-panel.is-setup > .space-arithmetic-bar { padding: .7rem .85rem .5rem; grid-template-columns: minmax(0, 1fr) auto auto; text-align: left; }
 .space-arithmetic .space-setup-title { font-size: 1.15rem; line-height: 1.15; margin: 0; text-wrap: balance; }
 .space-arithmetic-setup-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: .1rem .85rem .6rem; text-align: left; }
-.space-arithmetic-setup-foot { padding: .6rem .85rem .8rem; border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
-.space-arithmetic .space-arithmetic-start { width: 100%; min-height: 56px; background: var(--space-accent); color: var(--space-on-accent); border-color: var(--space-accent); font-size: 1.15rem; }
+.space-arithmetic-setup-foot { display: flex; gap: .5rem; padding: .6rem .85rem .8rem; border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+/* The way out names where it goes (the Solar System), beside Start: never a back arrow. */
+.space-arithmetic .space-arithmetic-exit {
+  display: inline-flex; align-items: center; justify-content: center; gap: .35rem; flex: 0 1 auto; min-height: 56px; padding: .3rem .8rem;
+  font-size: .9rem; line-height: 1.1; border-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+.space-arithmetic .space-arithmetic-start { flex: 1 1 auto; width: 100%; min-height: 56px; background: var(--space-accent); color: var(--space-on-accent); border-color: var(--space-accent); font-size: 1.15rem; }
 .space-arithmetic-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
 
 /* Mode tiles: four big buttons, an icon over one short word, on their own
@@ -254,11 +261,14 @@ body.dark .space-arithmetic, body.dark .space-arithmetic-steer {
   .solar-system-page > .solar-arithmetic-panel.is-setup {
     width: min(900px, calc(100% - 24px)); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr);
   }
-  .solar-arithmetic-panel.is-setup > .space-arithmetic-bar { grid-column: 1; grid-row: 1; grid-template-columns: 48px minmax(0, 1fr) auto auto; padding-bottom: .4rem; }
+  .solar-arithmetic-panel.is-setup > .space-arithmetic-bar { grid-column: 1; grid-row: 1; grid-template-columns: minmax(0, 1fr) auto auto; padding-bottom: .4rem; }
   .solar-arithmetic-panel.is-setup .space-setup-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .solar-arithmetic-panel.is-setup .space-arithmetic-bar > .space-mode-tiles { grid-column: 2; grid-row: 1; margin: 0; }
-  .solar-arithmetic-panel.is-setup .space-arithmetic-bar > .space-arithmetic-best { grid-column: 3; grid-row: 1; }
-  .solar-arithmetic-panel.is-setup .space-arithmetic-bar > .speak-btn { grid-column: 4; grid-row: 1; }
+  .solar-arithmetic-panel.is-setup .space-arithmetic-bar > .space-mode-tiles { grid-column: 1; grid-row: 1; margin: 0; }
+  .solar-arithmetic-panel.is-setup .space-arithmetic-bar > .space-arithmetic-best { grid-column: 2; grid-row: 1; }
+  .solar-arithmetic-panel.is-setup .space-arithmetic-bar > .speak-btn { grid-column: 3; grid-row: 1; }
+  /* The way out shrinks to its planet icon here (its name stays its label). */
+  .solar-arithmetic-panel.is-setup .space-arithmetic-exit { min-height: 48px; padding-inline: .6rem; }
+  .solar-arithmetic-panel.is-setup .space-arithmetic-exit > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .solar-arithmetic-panel.is-setup > .space-arithmetic-setup-foot { grid-column: 2; grid-row: 1; align-self: start; border-top: 0; padding: .4rem .85rem .4rem 0; }
   .solar-arithmetic-panel.is-setup .space-arithmetic-start { width: auto; padding-inline: 1.1rem; font-size: 1.05rem; }
   .solar-arithmetic-panel.is-setup > .space-arithmetic-setup-body { grid-column: 1 / -1; grid-row: 2; padding-top: .2rem; }
@@ -300,4 +310,44 @@ body.dark .space-arithmetic, body.dark .space-arithmetic-steer {
 /* Narrow landscape: mode tiles show only their icons (the name stays their label). */
 @media (max-height: 500px) and (min-width: 600px) and (max-width: 719px) {
   .solar-arithmetic-panel.is-setup .space-mode-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* In flight the card is a small score-and-tools HUD at the top left, and the
+   question floats over the scene at the top centre, where the rings come
+   from, so the child reads the sum and its answers in one place. */
+.space-arithmetic-bar:has(> .space-arithmetic-count:first-child) { grid-template-columns: minmax(0, 1fr) 48px; }
+.space-arithmetic-bar > .space-arithmetic-count:first-child { justify-content: flex-start; }
+.solar-system-page > .solar-arithmetic-panel.is-hud { width: min(260px, calc(100% - 24px)); max-height: none; overflow: visible; }
+.solar-system-page > .space-arithmetic-hud {
+  position: absolute; z-index: 68; top: 12px; left: 50%; transform: translateX(-50%);
+  width: min(480px, calc(100% - 568px)); box-sizing: border-box; max-height: calc(100% - 130px); overflow-y: auto;
+  padding: .45rem .9rem .55rem; border-radius: 1.4rem;
+  background: color-mix(in srgb, var(--space-panel) 84%, transparent);
+  border: 2px solid color-mix(in srgb, var(--space-accent) 75%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--space-accent) 40%, transparent), 0 8px 24px rgb(0 0 0 / .3);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.space-arithmetic-hud .space-arithmetic-sum { margin: .1rem 0 0; padding: .1rem .25rem; background: none; font-size: clamp(2.1rem, 4.6vw, 3.1rem); }
+.space-arithmetic-hud .space-arithmetic-sum.is-long { font-size: clamp(1.5rem, 3.4vw, 2.2rem); }
+.space-arithmetic-hud .space-arithmetic-sum.is-solved { background: var(--space-accent); }
+.space-arithmetic-hud .space-arithmetic-journey { margin-top: .2rem; font-size: .9rem; }
+.space-arithmetic-hud .space-arithmetic-help { margin-top: .4rem; }
+.space-arithmetic-last.is-fair { background: #ffd166; color: #3a2a00; }
+@media (max-width: 999px) {
+  .solar-system-page > .space-arithmetic-hud { left: 284px; right: 12px; width: auto; transform: none; }
+}
+@media (max-width: 600px) {
+  /* Phones: the card is one row (score, Hear, tools) and the question sits under it. */
+  .solar-system-page > .solar-arithmetic-panel.is-hud { display: flex; align-items: center; gap: .4rem; width: calc(100% - 20px); }
+  .solar-arithmetic-panel.is-hud > .space-arithmetic-bar { flex: 1 1 auto; min-width: 0; }
+  .solar-arithmetic-panel.is-hud .space-arithmetic-tools { margin-top: 0; grid-template-columns: repeat(3, 48px); gap: .3rem; }
+  .solar-arithmetic-panel.is-hud .space-arithmetic-count { gap: .25rem; font-size: .9rem; }
+  .solar-system-page > .space-arithmetic-hud { top: 86px; left: 10px; right: 10px; max-height: calc(100% - 200px); }
+}
+@media (max-height: 500px) and (min-width: 600px) {
+  /* Landscape phones: the question sits under the score card, on the left, so
+     the rings and station models in the middle stay clear. */
+  .solar-system-page > .space-arithmetic-hud { top: 150px; left: 12px; right: auto; width: 260px; transform: none; max-height: calc(100% - 162px); padding-block: .25rem .35rem; }
+  .space-arithmetic-hud .space-arithmetic-sum { font-size: 1.9rem; }
+  .space-arithmetic-hud .space-arithmetic-sum.is-long { font-size: 1.4rem; }
 }

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   MISSIONS, missionById, makeMissionQuestion, makeBondQuestion, makeSkipQuestion,
-  BOND_TARGETS, SKIP_STEPS, STREAK_TIERS, streakTier,
+  BOND_MIX, BOND_TARGETS, SKIP_STEPS, STREAK_TIERS, streakTier,
 } from './spaceMissions.js';
 
 const fourUnique = (q, label) => {
@@ -21,23 +21,27 @@ test('Laser Blast has three question sets with a title, picture and short word; 
   for (const old of ['nope', undefined, 'free', 'comet']) assert.equal(missionById(old).id, 'blaster');
 });
 
-test('Make 10: a + ? = target with whole-number answers, near-miss options and the given number as a tempting wrong one', () => {
-  for (const target of BOND_TARGETS) {
+test('Number bonds: every target, the mix and both shapes ask for the bond partner, with near-miss options', () => {
+  const shapes = { add: /^(\d+) \+ \? = (\d+)$|^\? \+ (\d+) = (\d+)$/, take: /^(\d+) − \? = (\d+)$|^(\d+) − (\d+) = \?$/ };
+  for (const target of [...BOND_TARGETS, BOND_MIX]) for (const kinds of [['add'], ['take'], ['add', 'take']]) {
+    const seen = new Set();
     for (let i = 0; i < 300; i++) {
-      const q = makeBondQuestion(target);
-      const label = `${target}: ${q.prompt} ${q.options}`;
-      const m = /^(\d+) \+ \? = (\d+)$/.exec(q.prompt);
-      assert.ok(m, label);
-      const a = Number(m[1]);
-      assert.equal(Number(m[2]), target, label);
-      assert.equal(a + q.answer, target, label);
+      const q = makeBondQuestion(target, null, kinds);
+      const label = `${target} ${kinds}: ${q.prompt} ${q.options}`;
+      const total = q.bond.target, a = q.bond.a;
+      if (target === BOND_MIX) assert.ok(total >= 5 && total <= 20, label); else assert.equal(total, target, label);
+      seen.add(q.bond.shape.split('-')[0]);
+      assert.ok(kinds.some(k => shapes[k].test(q.prompt)), label);
+      assert.ok(q.prompt.includes(String(total)) && q.prompt.includes(String(a)), label);
+      assert.equal(a + q.answer, total, label);
       fourUnique(q, label);
-      assert.ok(q.options.every(o => Number.isInteger(o) && o >= 0 && o <= target), label);
-      if (target === 100) assert.ok(a % 10 === 0 && q.options.every(o => o % 10 === 0), `tens for 100: ${label}`);
-      assert.equal(q.bond.a, a); assert.equal(q.bond.target, target);
+      assert.ok(q.options.every(o => Number.isInteger(o) && o >= 0 && o <= total), label);
+      if (total === 100) assert.ok(a % 10 === 0 && q.options.every(o => o % 10 === 0), `tens for 100: ${label}`);
       assert.equal(q.kind, 'bonds'); assert.equal(q.parts, null);
     }
+    assert.deepEqual([...seen].sort(), [...kinds].sort(), `${target}: every chosen shape comes up`);
   }
+  assert.match(makeBondQuestion(10, null, []).prompt, /\+/, 'no shapes falls back to adding');
 });
 
 test('Skip-count: four terms in steps, one missing, options include the neighbours a child might pick', () => {
@@ -77,6 +81,8 @@ test('mission questions: practice missions use the Arithmetic Practice settings;
   for (let i = 0; i < 200; i++) { const next = makeMissionQuestion({ mission: 'skip', skipStep: 10 }, skip.key); if (next.key === skip.key) repeats++; }
   assert.ok(repeats < 10, `rarely repeats the previous question (${repeats})`);
   assert.equal(makeMissionQuestion({ mission: 'bonds', bondTarget: 7 }).bond.target, 10, 'unknown target falls back to 10');
+  assert.equal(makeMissionQuestion({ mission: 'bonds', bondTarget: 5 }).bond.target, 5);
+  assert.match(makeMissionQuestion({ mission: 'bonds', bondTarget: 10, bondShapes: ['take'] }).prompt, /^10 − /);
   assert.equal(makeMissionQuestion({ mission: 'skip', skipStep: 0 }).skip.step, 2, 'unknown step falls back to 2');
 });
 

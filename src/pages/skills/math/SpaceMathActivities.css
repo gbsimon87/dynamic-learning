@@ -14,6 +14,8 @@
 }
 .solar-system-page > .space-activities.is-flying { width: min(300px, calc(100% - 24px)); max-height: none; overflow: visible; }
 .space-activities.is-flying .space-arithmetic-sum { margin-top: .45rem; }
+.space-arithmetic-hud.space-activities .space-arithmetic-sum { margin-top: .1rem; }
+.space-arithmetic-hud .space-activity-progress { margin-top: .3rem; padding-block: .35rem; }
 .space-activity-progress {
   display: grid; gap: .35rem; margin-top: .5rem; padding: .5rem .6rem; border-radius: 14px;
   background: color-mix(in srgb, currentColor 6%, transparent); font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums;
@@ -60,6 +62,7 @@ body.dark .space-math-flight-view {
 }
 @media (max-width: 600px) {
   .solar-system-page > .space-arithmetic-steer.space-math-flight-controls { left: 12px; transform: none; max-width: calc(100% - 100px); flex-wrap: nowrap; }
+  .solar-system-page > .space-arithmetic-steer.space-math-flight-controls.has-fire { left: 10px; max-width: none; }
   .space-arithmetic-steer.space-math-flight-controls .skill-btn { flex-shrink: 0; }
 }
 @media (max-height: 500px) {

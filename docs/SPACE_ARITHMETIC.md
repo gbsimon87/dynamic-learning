@@ -26,7 +26,7 @@ Current references: [Explorable Worlds](EXPLORABLE_WORLDS.md),
   Turn back works in both halves; reduced-motion travel uses existing calm cues.
 - Show that this is a pretend journey; never invent a light-year distance or add
   the area to the real-system registry, map, facts or curriculum.
-- On arrival, show arithmetic setup over the existing scene. Back to Solar System
+- On arrival, show arithmetic setup over the existing scene. The Solar System button
   exits the activity to the home overview without replacing the renderer/rocket.
 - `/skills/space-arithmetic` and its Maths card open the same Solar feature.
   The route sits outside the shared Skills back bar (like World Map): the scene
@@ -80,10 +80,14 @@ the same choice (buttons show calculations; a miss reveals the right one).
 ### Modes and Laser Blast's question sets
 
 Setup is one card that fits the screen without scrolling (360×800 and up, and
-landscape phones): back, the mode's name, 🏆 best (Laser Blast) and Hear, then
+landscape phones): the mode's name, Best 🔥 streak (Laser Blast; a flame and the
+word Best, never a trophy, which belongs to the Trophy Room) and Hear, then
 four **mode tiles** (`SpaceModeTiles` in `SpaceControls.jsx`: an icon and one
 word each — Blast, Collect, Balance, Share), that mode's few choices, one line
-each (a short label, then segmented buttons), and Start fixed at the bottom.
+each (a short label, then segmented buttons), and Start fixed at the bottom
+beside the way out, a **Solar System** button named for where it goes (the
+rocket flies on into the explorer). There is no back arrow: it read as "back one
+menu". In flight, ⚙️ Settings returns to setup.
 There are no instruction paragraphs: Hear reads the mode's one-line `how`
 (`SPACE_MATH_MODES`), and the station modes show a picture example and their
 gate labels instead. On landscape phones (height ≤ 500px, width ≥ 600px) the
@@ -101,7 +105,7 @@ never undo progress. Only the best streak per set is stored (below).
 | Set | Questions | Answers ride on |
 |---|---|---|
 | Sums (`blaster`) | Arithmetic Practice's | neon rings |
-| Number bonds (`bonds`) | `a + ? = 10`, 20 or 100 (tens) — `makeBondQuestion` | gold stars |
+| Number bonds (`bonds`) | the missing partner to 5, 10, 20, 100 (tens) or 🎲 any target 5–20; shapes `3 + ? = 10`, `? + 3 = 10` (adding) and `10 − ? = 3`, `10 − 3 = ?` (taking away), one or both — `makeBondQuestion` | gold stars |
 | Count in steps (`skip`) | four terms in 2s/3s/4s/5s/10s from a multiple, one of the last three missing — `makeSkipQuestion` | neon rings |
 
 Every set tours the planets (5 right answers per planet).
@@ -129,27 +133,45 @@ ranges and help remains required. Number range and operation settings never chan
 Every mode is played by steering the spaceship through destinations in the
 existing Solar scene, and every mode has Turbo (hold Shift or ⚡ Turbo:
 whatever is flying in closes in three times faster; letting go, pause, help or
-setup stops it — `useSpaceTurbo`). In flight the station card is a small HUD that
-never scrolls: back, ✅ count and Hear; the goal (Make 9, `4 + 3 = 5 + ?`,
-Share 6 fairly); a picture of progress (a star meter, the two pans, the ship's
-crystals and each alien's); a short line after a finished or missed activity;
-and the 💡 ⏸ ⚙️ icon tools (named Show me, Pause/Resume, Settings). Help
-replaces the progress picture with the one-line `how` and the worked example.
-It has no cargo, sharing, undo, docking or answer controls.
+setup stops it — `useSpaceTurbo`) and the laser (💥 Fire, Space or F blasts the
+gate ahead, exactly like flying through it). Station gates close in over 8
+seconds (`RUNNER.stationApproachSeconds`), not 12: they are quick choices.
+Activities done right first time in a row build the same 🔥 streak and power-ups
+as Laser Blast (`streak` in the reducer); a miss or Show me starts again.
+In flight the card is a small HUD: ✅ count, streak and Hear, then the icon
+tools. The goal (Make 9, `4 + 3 = 5 + ?`, Share 6 fairly), a picture of
+progress (a star meter, the two pans, the ship's crystals and each alien's), a
+short line after a finished or missed activity and help float over the scene
+in the question HUD (below). Help replaces the progress picture with the
+one-line `how` and the worked example. There are no cargo, sharing, undo,
+docking or answer controls.
 
 - **Target Collector:** fly through stars labelled 1, 2 or 3 to build the
   target total. The fourth gate is Undo, which unloads the last star. Stars that
   would exceed the target leave the cargo unchanged. At the target, the next
   gates offer Dock or Undo; fly through Dock to complete the activity.
+  Stars are 1/2/3 up to 10, 1/2/5 up to 20 and 2/5/10 up to 50 (`COLLECT_STEPS`).
 - **Balance the Space Station:** a physical balance above the flight lanes
-  shows both expressions and their crystals. Fly through +1/+2 to deliver cargo,
-  −1 to unload, and Dock to check equality. The beam tilts with the actual loads.
-- **Alien Sharing Station:** fly through an alien's bay to deliver one crystal.
-  Alien models show their current groups. When the ship is empty, equal groups
-  complete the activity. Otherwise the bays switch to Pick up: fly to an alien
-  to retrieve a crystal, then deliver it elsewhere. Spare lanes are Cruise gates.
+  shows both expressions and their crystals (whole tens as rods over 20). The
+  left side is `a + b`, `a − b` or `a × b` (choose one or more; products stay
+  within the range), the right `base + ?`. Each wave offers Dock and three load
+  gates from `BALANCE_STEPS` (±1/2/3 up to 10, ±1/2/5 up to 20, ±1/5/10 up to
+  50), different every wave (`balanceGates`, a steady shuffle of the round ID,
+  so the reducer and scene agree). One gate always moves towards balance
+  without passing it; the others may tempt an overshoot to unload. Dock checks
+  equality. The beam tilts with the actual loads.
+- **Alien Sharing Station:** choose 2, 3, 4 or 🎲 2–4 aliens. Fly through an
+  alien's bay to deliver one crystal; spare lanes are **Deal** gates, which give
+  every alien one (harmless when too few are left). Aliens glow gold when the
+  share is fair and turn orange when they have fewer than the rest. When the
+  ship is empty and the groups are equal, the gates become four numbers for
+  "how many each?" (`total ÷ aliens = ?`); the right one completes the activity,
+  a wrong one is a miss to try again. Unequal groups switch the bays to Pick up:
+  fly to an alien to retrieve a crystal, then deliver it elsewhere (spare lanes
+  are Cruise gates).
 
-All three offer numbers up to 10 or 20, worked examples and session-only counts.
+Collect and Balance offer numbers up to 10, 20 or 50; Share up to 10 or 20.
+All three have worked examples and session-only counts.
 Correct activities set off fireworks (`celebrate({ kind: 'activity' })`) and bring
 the next activity straight into flight. Misses retain
 all work for correction. Mode/settings changes reset the session. Round IDs
@@ -223,18 +245,24 @@ question set (`spaceArithmeticRecords.js`, `dl.spaceArithmeticRecords` version 1
 kept in this browser only, like `dl.solarMissions`: not learner progress, never
 sent to an account, and blocked storage just starts from zero. Bests saved under
 the retired ring-mission ids (`free`, `meteor`, `comet`, `delivery`) load as the
-Sums best (highest wins). Setup and the flight show 🏆 best; beating a previous best gets fireworks and "New best
+Sums best (highest wins). Setup and the flight show Best 🔥 (`BestChip`); beating a previous best gets fireworks and "New best
 streak" once a flight (`celebrate({ kind: 'record' })`). A planet tour (`spaceArithmeticJourney.js`) shows "Next stop" and
 five dots; every five right answers reaches the next planet, Mercury to Neptune
 and round again, shown with the result line. Like the milestone line, it is not
 XP or a badge (PROJECT_IDEAS row 41).
 
-**Card:** a narrow column at the top left, clear of the rings in the middle
-(full width at the top on phones): back, ✅ count, streak/🏆/✨ chips and Hear,
-then the sum (large; highlighted with its answer when correct), the planet
-tour, the feedback line and the 💡 ⏸ ⚙️ icon tools (Show me, Pause/Resume,
-Settings). Moving play always has 💥 Fire and ⚡ Turbo beside the steering. The card is the only place the sum
-appears; the scene shows answer numbers or calculations in the flying rings.
+**Card and question HUD:** in flight the card is a small score-and-tools HUD
+at the top left (one row at the top on phones): ✅ count, streak/Best/✨ chips
+and Hear, then the Show me, Pause/Resume and Settings tools as line icons
+(`SpaceGlyph`, drawn in the text colour). The question is not in the card: it
+floats over the scene in the **question HUD** (`.space-arithmetic-hud`), top
+centre where the rings come from (beside the card below 1000px, under it on
+phones), so the child reads the sum and its answers in one place. The HUD
+holds the sum (large; highlighted with its answer when correct), comeback tag,
+power-up line, last solved sum, planet tour, feedback, Paused and help. Still
+play keeps all of it in the card beside the answer buttons. Moving play always
+has 💥 Fire and ⚡ Turbo beside the steering. The scene shows answer numbers or
+calculations in the flying rings.
 Find the sum has four-way steering at bottom left. A compact camera toggle sits
 at bottom right.
 
@@ -352,4 +380,7 @@ Fuel, adaptation and saved results beyond the best streak remain later work.
   help); family review of whether stardust, fireworks and fly-bys distract
   from the maths, and whether the best streak and
   power-ups encourage careful answers or rushing.
-- Ideas not yet built: counting back in steps, a rocket colour choice.
+- Browser check of the question HUD against the rings, the station models and
+  the Find the sum grid at every viewport (the HUD replaced the card's sum).
+- Ideas not yet built: counting back in steps, a rocket colour choice, a best
+  streak per station.

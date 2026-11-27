@@ -183,7 +183,7 @@ test('activity journey and game stay in the mounted Solar scene, with no star-sy
   expect(screen.getByRole('region', { name: 'Space Arithmetic' })).toBeTruthy(); expect(screen.getByTestId('scene')).toBeTruthy();
   expect(mounts).toEqual([HOME_SYSTEM.id]);
   const { fireEvent } = await import('@testing-library/react');
-  fireEvent.click(screen.getByRole('button', { name: /Back to Solar System/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Leave Space Arithmetic and explore the Solar System' }));
   expect(api.leave).toHaveBeenCalledOnce(); expect(screen.queryByRole('region', { name: 'Space Arithmetic' })).toBeNull();
   expect(mounts).toEqual([HOME_SYSTEM.id]); view.unmount();
 });

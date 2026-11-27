@@ -18,7 +18,7 @@ test('production lazy route mounts full-screen, without the Skills back bar, wit
   render(<RouterProvider router={router} />);
   await screen.findByRole('heading', { name: 'Laser Blast' });
   expect(screen.queryByRole('link', { name: /Back to Skills/ })).toBeNull();
-  expect(screen.getByRole('button', { name: /Back to Solar System/ })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Leave Space Arithmetic and explore the Solar System' })).toBeTruthy();
   expect(screen.getByTestId('solar-canvas')).toBeTruthy();
   expect(SKILL_GROUPS.find(g => g.id === 'math').games[4].to).toBe('/skills/space-arithmetic');
   expect(findSkillGuide('space-arithmetic').path).toBe('/learn/space-arithmetic');

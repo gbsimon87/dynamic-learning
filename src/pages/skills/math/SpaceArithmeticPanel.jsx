@@ -6,10 +6,10 @@ import {
 } from './practiceSettings.js';
 import RangeSlider from '../../../components/skills/RangeSlider.jsx';
 import SpaceMathActivities from './SpaceMathActivities.jsx';
-import { SpaceSetupShell, SpaceTools, TurboButton } from './SpaceControls.jsx';
+import { BestChip, FireButton, SpaceSetupShell, SpaceTools, TurboButton } from './SpaceControls.jsx';
 import { isTypingTarget, resumeWhenFocused, useSpaceTurbo } from './useSpaceTurbo.js';
 import {
-  BOND_TARGETS, DEFAULT_MISSION_SETTINGS, MISSIONS, SKIP_STEPS, makeMissionQuestion, missionById, streakTier,
+  BOND_MIX, BOND_SHAPES, BOND_TARGETS, DEFAULT_MISSION_SETTINGS, MISSIONS, SKIP_STEPS, makeMissionQuestion, missionById, streakTier,
 } from '../../../data/freePlay/spaceMissions.js';
 import { loadBestStreaks, saveBestStreaks, withStreak } from '../../../data/freePlay/spaceArithmeticRecords.js';
 import { FLIGHT_GOAL, STUCK_MISSES, scheduleComeback, takeComeback } from '../../../data/freePlay/spaceArithmeticFlight.js';
@@ -32,6 +32,12 @@ function Dots({ count, label, row = 10, gone = 0, empty = 0 }) {
   })}</div>)}</div></div>;
 }
 const DOT_LIMIT = 40;
+// Number bonds' shapes are a multi-choice: at least one stays on.
+function withBondShape(settings, shape) {
+  const now = settings.bondShapes ?? ['add'];
+  const next = now.includes(shape) ? now.filter(k => k !== shape) : [...now, shape];
+  return next.length ? { ...settings, bondShapes: BOND_SHAPES.filter(k => next.includes(k)) } : settings;
+}
 const EMPTY_LOG = { firstTry: 0, topStreak: 0, cracked: [] };
 
 /** Show me: a picture and a prompt that fit the question, never the answer in words. */
@@ -248,7 +254,7 @@ function SpaceAnswerFlight({ flightApi, forceStill = false, ref, roundSequence, 
     setBest(next); saveBestStreaks(next);
     if (!announced.current && flightBest > 0 && s.streak > flightBest) {
       announced.current = true;
-      setMoment(`🏆 New best streak: ${s.streak}!`);
+      setMoment(`🎉 New best streak: ${s.streak}!`);
       flightApi?.celebrate?.({ kind: 'record' });
     }
   }, [s.streak, s.phase, s.settings.mission, best, flightBest, flightApi]);
@@ -299,19 +305,27 @@ function SpaceAnswerFlight({ flightApi, forceStill = false, ref, roundSequence, 
     const mixDisabled = settings.types.length < 2;
     const pick = (key, value) => () => setSettings(prev => ({ ...prev, [key]: value }));
     const missionBest = best[mission.id] ?? 0;
+    const bondShapes = settings.bondShapes ?? ['add'];
     // One line per choice: a short label, then its buttons.
     const row = (id, label, buttons) => <div className="space-arithmetic-row">
       <h2 className="space-arithmetic-label" id={id}>{label}</h2>
       <div className="space-arithmetic-segmented" role="group" aria-labelledby={id}>{buttons}</div>
     </div>;
     return <SpaceSetupShell mode="laser" onModeChange={onModeChange} onBack={() => flightApi?.leave()} onStart={start}
-      badge={missionBest > 0 && <span className="space-arithmetic-best" aria-label={`Best streak ${missionBest}`}>🏆 {missionBest}</span>}>
+      badge={missionBest > 0 && <BestChip best={missionBest} />}>
       {row('space-mission', 'Play', MISSIONS.map(m => <button className="skill-btn space-arithmetic-set" key={m.id} aria-label={m.title} title={m.title} aria-pressed={settings.mission === m.id} onClick={pick('mission', m.id)}>
         <span aria-hidden="true">{m.emoji}</span><span className="space-arithmetic-set-name" aria-hidden="true">{m.short}</span>
       </button>))}
       {mission.questions === 'bonds' && <>
-        {row('space-bonds', 'Make', BOND_TARGETS.map(n => <button className="skill-btn" key={n} aria-label={`Make ${n}`} aria-pressed={settings.bondTarget === n} onClick={pick('bondTarget', n)}>{n}</button>))}
-        <p className="space-arithmetic-note">{settings.bondTarget === 100 ? '30 + ? = 100' : `3 + ? = ${settings.bondTarget}`}</p>
+        {row('space-bonds', 'Make', [...BOND_TARGETS.map(n => <button className="skill-btn" key={n} aria-label={`Make ${n}`} aria-pressed={settings.bondTarget === n} onClick={pick('bondTarget', n)}>{n}</button>),
+          <button className="skill-btn" key="mix" aria-label="Mix: any number from 5 to 20" title="Any number from 5 to 20" aria-pressed={settings.bondTarget === BOND_MIX} onClick={pick('bondTarget', BOND_MIX)}><span aria-hidden="true">🎲</span></button>])}
+        {row('space-bond-shapes', 'Find', BOND_SHAPES.map(shape => {
+          const target = settings.bondTarget === BOND_MIX ? 10 : settings.bondTarget, part = target === 100 ? 30 : Math.min(3, target - 1);
+          return <button className="skill-btn space-arithmetic-find" key={shape} aria-label={shape === 'add' ? 'Missing number in adding' : 'Missing number in taking away'}
+            aria-pressed={bondShapes.includes(shape)} onClick={() => setSettings(prev => withBondShape(prev, shape))}>
+            <span className="space-arithmetic-example" aria-hidden="true">{shape === 'add' ? `${part} + ? = ${target}` : `${target} − ? = ${part}`}</span>
+          </button>;
+        }))}
       </>}
       {mission.questions === 'skip' && <>
         {row('space-skip', 'Count in', SKIP_STEPS.map(n => <button className="skill-btn" key={n} aria-pressed={settings.skipStep === n} onClick={pick('skipStep', n)}>{n}s</button>))}
@@ -342,7 +356,6 @@ function SpaceAnswerFlight({ flightApi, forceStill = false, ref, roundSequence, 
   if (landed) {
     return <section className="space-arithmetic solar-arithmetic-panel is-landed" aria-label="Space Arithmetic">
       <header className="space-arithmetic-bar">
-        <button className="skill-btn space-arithmetic-back" onClick={() => flightApi?.leave()} aria-label="Back to Solar System">←</button>
         <h2 ref={landingHeading} tabIndex={-1} className="space-arithmetic-landed-title"><span aria-hidden="true">🛬 </span>Flight complete!</h2>
       </header>
       <ul className="space-arithmetic-log">
@@ -364,55 +377,63 @@ function SpaceAnswerFlight({ flightApi, forceStill = false, ref, roundSequence, 
   }
 
   const reached = s.lastOutcome?.correct && journey.reached;
+  // The question, its progress, help and feedback. In flight they float over
+  // the scene (top centre, where the rings come from), so the child reads the
+  // sum and the answers in one place; the card keeps only the score and tools.
+  // Still play keeps them in the card beside the answer buttons.
+  const question = <>
+    {s.question.comeback && <p className="space-arithmetic-comeback"><span aria-hidden="true">🔁 </span>Comeback sum</p>}
+    <h2 ref={prompt} tabIndex={-1} className={`space-arithmetic-sum${s.outcome?.correct ? ' is-solved' : ''}${solvedText.length > 14 ? ' is-long' : ''}`}>{solvedText}</h2>
+    {moment && <p className="space-arithmetic-moment" role="status">{moment}</p>}
+    {s.lastOutcome?.correct && <p className="space-arithmetic-last"><span aria-hidden="true">✓ </span>{s.lastOutcome.solvedText}</p>}
+    <p className={`space-arithmetic-journey${reached ? ' is-reached' : ''}`}>
+      {reached
+        ? <><span aria-hidden="true">🪐 </span>You reached {journey.reached}!</>
+        : <><span aria-hidden="true">🚀 </span>Next stop: {journey.next}</>}
+      <span className="space-arithmetic-pips" role="img" aria-label={`${journey.progress} of ${JOURNEY_LEG} sums to ${journey.next}`}>
+        {Array.from({ length: JOURNEY_LEG }, (_, i) => <span key={i} className={i < journey.progress ? 'is-done' : undefined} />)}
+      </span>
+    </p>
+    <AnswerFeedbackLine feedback={fb.feedback} ref={fb.feedbackRef} />
+  </>;
+  const extras = <>
+    {s.paused && <p className="space-arithmetic-paused" role="status"><span aria-hidden="true">⏸ </span>Paused</p>}
+    {s.helpOpen && <section className="space-arithmetic-help" aria-label="Help">
+      {autoHelp && <p className="space-arithmetic-help-lead">Tricky one! Let’s work it out together.</p>}
+      <Help question={s.question} />
+    </section>}
+  </>;
   return <>
-    <section className={`space-arithmetic solar-arithmetic-panel is-playing${still ? ' is-still' : ''}`} aria-label="Space Arithmetic">
+    <section className={`space-arithmetic solar-arithmetic-panel is-playing${still ? ' is-still' : ' is-hud'}`} aria-label="Space Arithmetic">
       <header className="space-arithmetic-bar">
-        <button className="skill-btn space-arithmetic-back" onClick={() => flightApi?.leave()} aria-label="Back to Solar System">←</button>
         <span className="space-arithmetic-count">
           <span className="space-arithmetic-solved" aria-label={`${solvedLabel}: ${s.solved}`}><span aria-hidden="true">✅ </span>{s.solved}</span>
           {s.streak >= 2 && <span className={`space-arithmetic-streak${hot ? ' is-hot' : ''}${tier ? ` is-${tier.id}` : ''}`} aria-label={`${s.streak} right first time in a row`}>{tier?.emoji ?? '🔥'} {s.streak}</span>}
-          {bestNow > 0 && <span className={`space-arithmetic-best${flightBest > 0 && bestNow > flightBest ? ' is-new' : ''}`} aria-label={`Best streak ${bestNow}`}>🏆 {bestNow}</span>}
+          {bestNow > 0 && <BestChip best={bestNow} isNew={flightBest > 0 && bestNow > flightBest} />}
           {dust > 0 && <span className="space-arithmetic-dust" aria-label={`${dust} stardust collected`}>✨ {dust}</span>}
         </span>
         {!s.paused && <SpeakButton compact text={s.question.reverse ? `Which sum makes ${s.question.target}?` : s.question.speech ?? mathToSpeech(s.question.prompt)} label="Hear the question" />}
       </header>
       {/* Two groups: the question (left) and tools, help and answers (right) when the still view goes wide. */}
-      <div className="space-arithmetic-main">
-      {s.question.comeback && <p className="space-arithmetic-comeback"><span aria-hidden="true">🔁 </span>Comeback sum</p>}
-      <h2 ref={prompt} tabIndex={-1} className={`space-arithmetic-sum${s.outcome?.correct ? ' is-solved' : ''}${solvedText.length > 14 ? ' is-long' : ''}`}>{solvedText}</h2>
-      {moment && <p className="space-arithmetic-moment" role="status">{moment}</p>}
-      {s.lastOutcome?.correct && <p className="space-arithmetic-last"><span aria-hidden="true">✓ </span>{s.lastOutcome.solvedText}</p>}
-      <p className={`space-arithmetic-journey${reached ? ' is-reached' : ''}`}>
-        {reached
-          ? <><span aria-hidden="true">🪐 </span>You reached {journey.reached}!</>
-          : <><span aria-hidden="true">🚀 </span>Next stop: {journey.next}</>}
-        <span className="space-arithmetic-pips" role="img" aria-label={`${journey.progress} of ${JOURNEY_LEG} sums to ${journey.next}`}>
-          {Array.from({ length: JOURNEY_LEG }, (_, i) => <span key={i} className={i < journey.progress ? 'is-done' : undefined} />)}
-        </span>
-      </p>
-      <AnswerFeedbackLine feedback={fb.feedback} ref={fb.feedbackRef} />
-      </div>
+      {still && <div className="space-arithmetic-main">{question}</div>}
       <div className="space-arithmetic-side">
       <SpaceTools helpRef={helpButton} locked={locked} paused={s.paused} helpOpen={s.helpOpen}
         onHelp={() => { if (s.helpOpen) { setAutoHelp(false); send('CLOSE_HELP'); } else send('OPEN_HELP'); }}
         onPause={() => send('PAUSE')} onResume={resumeWhenFocused(() => dispatch({ type: 'RESUME' }))}
         onSettings={() => { reset(); send('CHANGE_SETTINGS'); }} />
-      {s.paused && <p className="space-arithmetic-paused" role="status"><span aria-hidden="true">⏸ </span>Paused</p>}
-      {s.helpOpen && <section className="space-arithmetic-help" aria-label="Help">
-        {autoHelp && <p className="space-arithmetic-help-lead">Tricky one! Let’s work it out together.</p>}
-        <Help question={s.question} />
-      </section>}
+      {still && extras}
       {still && <div className={`space-arithmetic-answers${s.question.reverse ? ' has-equations' : ''}`} role="group" aria-label="Answer rings">
         {s.question.options.map((n, lane) => <button className="skill-btn space-arithmetic-ring" key={lane} disabled={locked} aria-label={`Answer ${n}`} onClick={() => send('COMMIT', { lane })}>{n}</button>)}
       </div>}
       </div>
     </section>
+    {!still && <section className={`space-arithmetic space-arithmetic-hud${grid ? ' is-grid' : ''}`} aria-label="Question">{question}{extras}</section>}
     {!still && <div className={`space-arithmetic-steer has-fire${grid ? ' is-grid' : ''}`} role="group" aria-label="Steer the rocket">
       {grid && <button className="skill-btn space-arithmetic-up" aria-label="Move up" disabled={locked || atEdge('up')} onClick={() => steer('up')}>▲</button>}
       <button className="skill-btn space-arithmetic-left" aria-label="Move left" disabled={locked || atEdge('left')} onClick={() => steer('left')}>◀</button>
       <span aria-live="polite" className="space-arithmetic-lane">{grid ? `${s.selectedLane < 2 ? 'Top' : 'Bottom'} ${s.selectedLane % 2 ? 'right' : 'left'} ring: ` : 'Ring '}{s.question.options[s.selectedLane]}</span>
       <button className="skill-btn space-arithmetic-right" aria-label="Move right" disabled={locked || atEdge('right')} onClick={() => steer('right')}>▶</button>
-      <button className="skill-btn space-arithmetic-fire" aria-label="Fire" disabled={locked} onClick={() => flightApi?.fire?.()} title="Fire · Space"><span aria-hidden="true">💥</span></button>
+      <FireButton disabled={locked} onFire={() => flightApi?.fire?.()} />
       {grid && <button className="skill-btn space-arithmetic-down" aria-label="Move down" disabled={locked || atEdge('down')} onClick={() => steer('down')}>▼</button>}
       <TurboButton turbo={turbo} disabled={locked} />
     </div>}

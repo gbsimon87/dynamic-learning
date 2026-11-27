@@ -114,12 +114,14 @@ More → Space Arithmetic: the existing rocket makes the same departure/arrival
 journey used for star-system travel, then the game opens in that scene. No
 route or renderer change occurs. `/skills/space-arithmetic` is a direct entry
 into this same feature, with a Maths card and `/learn/space-arithmetic` guide.
-Back returns to Solar overview.
+The setup card's **Solar System** button, beside Start and named for where it
+goes (never a back arrow), leaves to the Solar overview; in flight, Settings
+returns to setup.
 
 Setup is one card that fits without scrolling, starting with four mode tiles:
 Laser Blast, Target Collector, Balance the Space Station and Alien Sharing
 Station (`SpaceControls.jsx`). Keep its text minimal: icons, one-word labels and
-pictures, with Hear reading the instructions. Every mode has Turbo (`useSpaceTurbo`). The three manipulative modes use
+pictures, with Hear reading the instructions. Every mode has Turbo (`useSpaceTurbo`), the laser (Fire, Space or F) and streak power-ups. The three manipulative modes use
 `SpaceMathActivities.jsx` with pure generators/state in `spaceMathActivities.js`;
 they keep results in session memory. All three use spaceship flight through
 world-space stars, cargo gates or alien bays. Reduced motion/no WebGL keeps

@@ -1,10 +1,14 @@
-import { collectedTotal } from '../../../data/freePlay/spaceMathActivities.js';
+import { balanceLeft, balanceValue, collectedTotal } from '../../../data/freePlay/spaceMathActivities.js';
 
 // Reduced-motion/no-WebGL play retains a spaceship and gates in the world.
 export default function SpaceMathFlightView({ state, wave, lane }) {
   const q = state.activity, total = collectedTotal(state.cargo), xs = [60, 180, 300, 420];
-  const crystals = (count, x, y, columns = 5) => Array.from({ length: count }, (_, i) =>
-    <path key={i} d="M0 -5 L4 0 L0 5 L-4 0 Z" transform={`translate(${x + (i % columns) * 11} ${y - Math.floor(i / columns) * 12})`} className="space-math-crystal" />);
+  // Over 20, whole tens stack as rods under the ones (as in the scene).
+  const crystals = (count, x, y, columns = 5) => {
+    const tens = count > 20 ? Math.floor(count / 10) : 0, ones = count - tens * 10;
+    return [...Array.from({ length: tens }, (_, i) => <rect key={`t${i}`} x={x - 4} y={y - 3 - i * 7} width={52} height={5} rx={2} className="space-math-crystal" />),
+      ...Array.from({ length: ones }, (_, i) => <path key={i} d="M0 -5 L4 0 L0 5 L-4 0 Z" transform={`translate(${x + (i % columns) * 11} ${y - tens * 7 - Math.floor(i / columns) * 12})`} className="space-math-crystal" />)];
+  };
   return <div className="space-math-flight-view">
     <svg viewBox="0 0 480 400" role="img" aria-label={`Spaceship at gate ${wave.options[lane]}. Use left and right to steer, then Fly through.`}>
       <g className="space-math-world-model">
@@ -15,14 +19,14 @@ export default function SpaceMathFlightView({ state, wave, lane }) {
         </>}
         {q.kind === 'balance' && <>
           <path d="M240 70 L218 145 H262 Z" className="space-math-support" />
-          <g transform={`rotate(${Math.max(-10, Math.min(10, (q.base + total - q.a - q.b) * 3))} 240 70)`}>
+          <g transform={`rotate(${Math.max(-10, Math.min(10, (q.base + state.cargo.length - balanceValue(q)) * 3))} 240 70)`}>
             <path d="M115 70 H365 M125 70 V125 M355 70 V125 M90 125 H160 M320 125 H390" className="space-math-beam" />
-            <text x="125" y="28" textAnchor="middle">{q.a} + {q.b}</text><text x="355" y="28" textAnchor="middle">{q.base} + {total}</text>
-            {crystals(q.a + q.b, 103, 115)}{crystals(q.base + total, 333, 115)}
+            <text x="125" y="28" textAnchor="middle">{balanceLeft(q)}</text><text x="355" y="28" textAnchor="middle">{q.base} + {state.cargo.length}</text>
+            {crystals(balanceValue(q), 103, 115)}{crystals(q.base + state.cargo.length, 333, 115)}
           </g>
         </>}
         {q.kind === 'share' && <>
-          <text x="240" y="18" textAnchor="middle">Ship cargo: {q.total - collectedTotal(state.loads)}</text>
+          <text x="240" y="18" textAnchor="middle">{state.stage === 'answer' ? 'Fair! How many each?' : `Ship cargo: ${q.total - collectedTotal(state.loads)}`}</text>
           {state.loads.map((n, i) => <g key={i} transform={`translate(${xs[i]} 65)`}>
             <ellipse rx="24" ry="26" className="space-math-alien" /><ellipse cx="-9" cy="-3" rx="5" ry="9" className="space-math-eye" /><ellipse cx="9" cy="-3" rx="5" ry="9" className="space-math-eye" />
             <text y="45" textAnchor="middle">Alien {i + 1}: {n}</text>{crystals(n, -22, 100)}

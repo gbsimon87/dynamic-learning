@@ -99,3 +99,10 @@ test('Laser Blast: firing answers early with the chosen lane, once per wave, nev
   assert.equal(r.fire(), 2, 'the next wave re-arms');
   assert.equal(r.trailDistance, RUNNER.passDistance);
 });
+
+test('station gates (quick) close in sooner than answer rings', () => {
+  const r = createArithmeticRunner();
+  r.reset({ quick: true }); r.setLane(2);
+  assert.deepEqual(run(r, RUNNER.stationApproachSeconds), [2]);
+  assert.ok(RUNNER.stationApproachSeconds < RUNNER.approachSeconds);
+});

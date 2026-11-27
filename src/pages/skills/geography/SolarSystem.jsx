@@ -1821,7 +1821,7 @@ export default function ThreeSolarSystem({ system = HOME_SYSTEM, arrival = null,
             && !beyond.isActive() && !galaxyMap.isActive() && !freeFlight.isTravelling();
         const arithmeticArea = modules.add('arithmeticArea', createSolarArithmeticArea({ scene, isVisible: () => arithmeticMode }));
         const arithmeticFx = modules.add('arithmeticFx', createSolarArithmeticFx({ scene, isVisible: () => arithmeticMode }));
-        const mathStation = modules.add('mathStation', createSolarMathStation({ scene, isVisible: () => arithmeticMode }));
+        const mathStation = modules.add('mathStation', createSolarMathStation({ scene, isVisible: () => arithmeticMode, getAspect: () => camera.aspect }));
         const runner = createArithmeticRunner();
         const leaveArithmetic = () => {
             arithmeticMode = arithmeticJourney = arithmeticTurbo = arithmeticHot = false; arithmeticRun = null; arithmeticAim = 0;
@@ -1847,7 +1847,7 @@ export default function ThreeSolarSystem({ system = HOME_SYSTEM, arrival = null,
             prepareRound(question, roundId) {
                 arithmeticRun = { question, roundId, blocked: false, phase: 'choosing' };
                 mathStation.setQuestion(question);
-                arithmeticArea.setQuestion(question); runner.reset({ grid: Boolean(question.reverse) }); arithmeticArea.place(runner.distance, runner.trailDistance);
+                arithmeticArea.setQuestion(question); runner.reset({ grid: Boolean(question.reverse), quick: Boolean(question.flightActions) }); arithmeticArea.place(runner.distance, runner.trailDistance);
             },
             setLane(lane) { runner.setLane(lane); },
             // Shift or the Turbo button: the rings close in faster, like Turbo in free flight.

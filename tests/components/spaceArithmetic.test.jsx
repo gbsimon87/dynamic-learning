@@ -131,7 +131,7 @@ test('Number bonds: bonds to the chosen target on stars, with fitting help', () 
   expect(screen.queryByRole('button', { name: 'Addition' })).toBeNull();
   click('Make 20'); click('Start flight');
   const [question] = lastRound();
-  expect(question.prompt).toMatch(/^\d+ \+ \? = 20$/); expect(question.dressing).toBe('star');
+  expect(question.prompt).toMatch(/^(\d+ \+ \?|\? \+ \d+) = 20$/); expect(question.dressing).toBe('star');
   expect(screen.getByRole('heading', { name: question.prompt })).toBeTruthy();
   expect(screen.getByLabelText('Stars found: 0')).toBeTruthy();
   click('Show me'); expect(screen.getByText(/Count on to 20\. How many jumps\?/)).toBeTruthy(); click('Close help');
@@ -214,7 +214,7 @@ test('best streak per mission is kept in this browser; beating it gets fireworks
   expect(flightApi.celebrate).not.toHaveBeenCalledWith({ kind: 'record' });
   passRight(ref);
   expect(flightApi.celebrate).toHaveBeenCalledWith({ kind: 'record' });
-  expect(screen.getByText('🏆 New best streak: 3!')).toBeTruthy();
+  expect(screen.getByText('🎉 New best streak: 3!')).toBeTruthy();
   expect(screen.getByLabelText('Best streak 3').className).toContain('is-new');
   passRight(ref);
   expect(flightApi.celebrate.mock.calls.filter(([e]) => e?.kind === 'record')).toHaveLength(1);

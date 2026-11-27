@@ -2,7 +2,7 @@
 // forward on its own; the child only moves between four lanes. The answer
 // rings start far ahead and close in slowly; when they reach the rocket, the
 // lane it is in is its answer. There is no way to miss all four rings.
-export const RUNNER = { laneX: [-18, -6, 6, 18], startDistance: 110, approachSeconds: 12, laneSpeed: 6, passDistance: -30, turbo: 3, fireAfter: 12 };
+export const RUNNER = { laneX: [-18, -6, 6, 18], startDistance: 110, approachSeconds: 12, stationApproachSeconds: 8, laneSpeed: 6, passDistance: -30, turbo: 3, fireAfter: 12 };
 export const EQUATION_GRID = { laneX: [-12, 12, -12, 12], laneY: [7, 7, -7, -7], approachSeconds: 20 };
 
 export function arithmeticLanePoint(lane, grid = false, config = RUNNER) {
@@ -36,13 +36,14 @@ export function steerArithmeticLane(lane, direction, grid = false) {
 }
 
 export function createArithmeticRunner(config = RUNNER) {
-  let grid = false, lane = 1, x = config.laneX[1], y = 0, distance = config.startDistance, trail = config.passDistance, armed = false;
+  let grid = false, quick = false, lane = 1, x = config.laneX[1], y = 0, distance = config.startDistance, trail = config.passDistance, armed = false;
   return {
     /**
      * A new round: rings far ahead again. The rocket keeps its lane, and the
      * rings it just flew through carry on behind it (`trailDistance`).
+     * Station gates (`quick`) are simple choices, so they close in sooner.
      */
-    reset({ grid: nextGrid = false } = {}) { grid = nextGrid; trail = distance <= 0 ? distance : config.passDistance; distance = config.startDistance; armed = true; },
+    reset({ grid: nextGrid = false, quick: nextQuick = false } = {}) { grid = nextGrid; quick = nextQuick; trail = distance <= 0 ? distance : config.passDistance; distance = config.startDistance; armed = true; },
     /**
      * Laser Blast: answer early with the lane the rocket is heading for. Only
      * once per wave, and only while the rings are still ahead and showing.
@@ -63,7 +64,8 @@ export function createArithmeticRunner(config = RUNNER) {
       const glide = 1 - Math.exp(-config.laneSpeed * dt);
       x += (target.x - x) * glide;
       y += (target.y - y) * glide;
-      const speed = config.startDistance / (grid ? EQUATION_GRID.approachSeconds : config.approachSeconds);
+      const seconds = grid ? EQUATION_GRID.approachSeconds : quick ? config.stationApproachSeconds ?? config.approachSeconds : config.approachSeconds;
+      const speed = config.startDistance / seconds;
       const travel = speed * Math.max(1, boost) * dt;
       distance = Math.max(config.passDistance, distance - travel);
       trail = Math.max(config.passDistance, trail - travel);

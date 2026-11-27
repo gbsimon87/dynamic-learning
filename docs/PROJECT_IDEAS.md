@@ -135,8 +135,8 @@ and [Explorable worlds](EXPLORABLE_WORLDS.md). Teacher, family and physical-devi
 review must inform further work.
 
 Four modes are live: Laser Blast (Sums, Number bonds, Count in steps) and the
-Target Collector, Balance and Alien Sharing stations, all with Turbo, with
-streak power-ups and a best streak per set kept in the browser. Next: review of
+Target Collector, Balance and Alien Sharing stations, all with Turbo, the laser
+and streak power-ups, and a best streak per Laser Blast set kept in the browser. Next: review of
 the operations, the question sets, the stations and their help ([next steps](SPACE_ARITHMETIC.md#next-steps)). Later
 ideas: counting back on the runway, a rocket colour choice, optional fuel
 missions with a free safe refuel/retry, and cooperative play. Define fairness before
