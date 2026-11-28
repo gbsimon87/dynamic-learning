@@ -769,8 +769,6 @@ body.dark .parent-area-page {
 }
 @media (max-width: 420px) {
   .parent-area-page .parent-area-profile-heading { flex-wrap: wrap; }
-  .parent-area-page .parent-area-profile-heading > button { width: 100%; }
-  .parent-area-page .parent-area-primary-btn { width: 100%; text-align: center; }
   .parent-area-page .parent-area-text-link { margin-left: 0; }
 }
 

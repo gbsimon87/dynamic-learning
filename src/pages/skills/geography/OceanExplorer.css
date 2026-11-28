@@ -132,6 +132,7 @@ body.dark .ocean-explorer {
   border-radius: 18px;
   box-shadow: 0 12px 32px color-mix(in srgb, var(--ocean-water) 65%, transparent);
 }
+.ocean-explorer__menu > button { justify-self: start; }
 .ocean-explorer__help { display: grid; gap: 10px; padding: 8px 4px; font-size: 13px; line-height: 1.5; }
 .ocean-explorer__help p { margin: 0; }
 .ocean-explorer__hint {

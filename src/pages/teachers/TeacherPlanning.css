@@ -261,7 +261,7 @@ body.dark .teacher-planning {
 .teacher-planning .tp-resource-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 10px; }
 .teacher-planning .tp-resource-card { min-width: 0; border: 1px solid var(--tp-edge); border-radius: 12px; padding: 16px; background: var(--tp-paper); overflow-wrap: anywhere; }
 .teacher-planning .tp-resource-card h4 { margin-top: 0; }
-.teacher-planning .tp-resource-card > button { margin-top: 8px; width: 100%; }
+.teacher-planning .tp-resource-card > button { margin-top: 8px; }
 .teacher-planning .tp-resource-information { font-size: .92rem; }
 .teacher-planning .tp-resource-information dl { margin: 0 0 12px; }
 .teacher-planning .tp-resource-information dt { font-weight: bold; }
@@ -305,7 +305,7 @@ body.dark .teacher-planning {
 .teacher-planning .tp-build-controls { gap: 14px; margin-bottom: 16px; }
 .teacher-planning .tp-build-controls > fieldset { flex-basis: 100%; }
 .teacher-planning .tp-build-controls > label { flex: 1 1 120px; width: auto; }
-.teacher-planning .tp-big { width: 100%; min-height: 50px; font-size: .95rem; padding-inline: 12px; }
+.teacher-planning .tp-big { min-height: 50px; font-size: .95rem; padding-inline: 12px; }
 .teacher-planning .tp-go { gap: 8px; }
 .teacher-planning .tp-go .tp-quiet { font-size: .82rem; }
 .teacher-planning .tp-focus { padding: 6px 12px; gap: 4px 10px; border-radius: 10px; }
@@ -415,7 +415,6 @@ body.dark .teacher-planning {
   .teacher-planning .tp-setup-content { padding: 16px; }
   .teacher-planning .tp-picker-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .teacher-planning .tp-lesson-flow { grid-template-columns: minmax(0, 1fr); }
-  .teacher-planning .tp-plan-head > button { width: 100%; }
   .teacher-planning .tp-plan-total { margin-left: 0; flex-basis: 100%; }
   .teacher-planning .tp-calendar-actions > span { margin-left: 0; }
   .teacher-planning .tp-calendar-grid { min-width: 0; grid-template-columns: minmax(0, 1fr); }
@@ -432,7 +431,6 @@ body.dark .teacher-planning {
   .teacher-planning .tp-seg label span { width: 100%; padding-inline: 6px; }
   .teacher-planning .tp-import-row, .teacher-planning .tp-two { grid-template-columns: minmax(0, 1fr); }
   .teacher-planning .tp-build-controls > :is(label, fieldset) { width: 100%; }
-  .teacher-planning .tp-big { width: 100%; }
   .teacher-planning .tp-lesson-toggle { padding-inline: 10px; gap: 10px; }
   .teacher-planning .tp-lesson-body { padding-inline: 14px; }
   .teacher-planning .tp-matches { grid-template-columns: minmax(0, 1fr); }

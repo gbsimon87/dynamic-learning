@@ -144,7 +144,7 @@
 
 /* Continue pinned within thumb reach on phones */
 .auth-page .sf-continue { position: sticky; bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem); }
-.auth-page .sf-continue .auth-btn { width: 100%; min-height: 64px; font-size: 1.15rem; }
+.auth-page .sf-continue .auth-btn { min-height: 64px; font-size: 1.15rem; }
 
 /* Hand-over */
 .auth-page .sf-handover { text-align: center; display: grid; gap: 1.25rem; justify-items: center; }

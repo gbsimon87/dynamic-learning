@@ -136,6 +136,9 @@ body.dark .auth-page {
   gap: 1.1rem;
 }
 
+/* Buttons stay as wide as their label instead of stretching across the grid. */
+.auth-page .auth-form > .auth-btn { justify-self: start; }
+
 .auth-page .auth-field {
   display: grid;
   gap: 0.35rem;
@@ -261,7 +264,7 @@ body.dark .auth-page {
   margin-top: 0.3rem;
 }
 
-.auth-page .auth-actions .auth-btn { flex: 1 1 10rem; }
+.auth-page .auth-actions .auth-btn { flex: 0 0 auto; }
 
 /* ===== FOOTER LINK ===== */
 .auth-page .auth-switch {

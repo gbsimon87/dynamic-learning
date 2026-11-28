@@ -23,7 +23,6 @@
 .teacher-practice .pp-support label { display: flex; flex-direction: row; align-items: center; min-height: 44px; gap: 10px; font-weight: 400; }
 .teacher-practice .pp-support input { width: 18px; height: 18px; accent-color: var(--tp-green); }
 .teacher-practice .pp-settings-section > label { margin-bottom: 16px; }
-.teacher-practice .pp-new-set { width: 100%; }
 .teacher-practice .pp-unsaved { font-size: .78rem; line-height: 1.55; color: var(--tp-muted); margin-top: 14px; }
 .teacher-practice .pp-preview { min-width: 0; }
 .teacher-practice .pp-preview-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }

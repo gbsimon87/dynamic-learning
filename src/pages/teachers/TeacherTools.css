@@ -100,7 +100,7 @@
 .teacher-tools .tt-count { margin: 6px 0 0; text-align: right; font-size: .85rem; font-variant-numeric: tabular-nums; }
 .teacher-tools .tt-report-draft .tp-hint { margin: 12px 0 0; }
 .teacher-tools .tt-draft-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-.teacher-tools .tt-draft-actions .tp-primary { grid-column: 1 / -1; min-height: 52px; font-size: 1.05rem; }
+.teacher-tools .tt-draft-actions .tp-primary { grid-column: 1 / -1; justify-self: start; min-height: 52px; font-size: 1.05rem; }
 
 /* Parent explainers */
 .teacher-tools .tt-teacher-panel { margin-top: 8px; padding: 4px 16px 12px; border: 1px dashed var(--tp-muted); border-radius: 12px; }

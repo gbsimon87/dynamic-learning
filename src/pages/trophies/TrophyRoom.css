@@ -454,5 +454,5 @@ body.dark .trophy-retry { background: var(--dark-accent); color: var(--on-dark-a
 .trophy-cert-button:focus-visible { outline: 3px solid var(--tr-ink); outline-offset: 3px; }
 
 @media (max-width: 560px) {
-  .trophy-quest-head .trophy-cert-button { width: 100%; margin-bottom: 0.4rem; }
+  .trophy-quest-head .trophy-cert-button { margin-bottom: 0.4rem; }
 }

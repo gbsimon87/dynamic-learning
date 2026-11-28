@@ -213,10 +213,6 @@ body.dark .certificate-dialog-actions .certificate-print-button {
   color: var(--on-dark-accent);
 }
 
-@media (max-width: 420px) {
-  .certificate-dialog-actions button { flex: 1 1 100%; }
-}
-
 /* ===== PRINTING =====
    "Print or save" prints ONLY the certificate, on one portrait page. A
    printable <Certificate> puts a copy straight into <body>; while it exists

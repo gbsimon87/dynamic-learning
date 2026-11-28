@@ -485,7 +485,8 @@ body.dark .space-arithmetic, body.dark .space-arithmetic-steer, body.dark .solar
   box-shadow: 0 6px 0 var(--space-edge), 0 10px 22px rgb(3 4 26 / .45), inset 0 -5px 0 rgb(0 0 0 / .08);
 }
 .space-arithmetic-steer .skill-btn:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 var(--space-edge), 0 4px 10px rgb(3 4 26 / .4); }
-.space-arrow { width: 54%; height: 54%; stroke-width: 3.6; }
+/* index.css makes every svg a block, and a block ignores text-align: margin auto centres it in its key. */
+.space-arrow { margin: auto; width: 54%; height: 54%; stroke-width: 3.6; }
 .space-arithmetic-steer .space-arithmetic-fire {
   color: #fff; background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--space-fire) 35%, #fff) 0 14%, var(--space-fire) 45%, color-mix(in srgb, var(--space-fire) 70%, #1f1b3d));
   box-shadow: 0 0 0 5px var(--space-console), 0 6px 0 5px var(--space-edge), 0 0 26px color-mix(in srgb, var(--space-fire) 55%, transparent);

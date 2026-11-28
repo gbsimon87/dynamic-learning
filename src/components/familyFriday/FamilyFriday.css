@@ -149,7 +149,6 @@ body.dark .ff-theme {
   .family-friday-card .ff-ticket { flex-basis: 80px; min-height: 120px; padding: .5rem; font-size: .65rem; }
   .family-friday-card .ff-ticket strong { font-size: 3.2rem; }
   .family-friday-card .ff-card-copy { flex-basis: calc(100% - 100px); }
-  .family-friday-card .ff-button { width: 100%; max-width: none; }
   .family-friday-page .ff-intro { grid-template-columns: 1fr; gap: .5rem; }
   .family-friday-page .ff-intro-mascot { width: 110px; margin: auto; }
 }

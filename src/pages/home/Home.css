@@ -298,25 +298,15 @@ body.dark .home-page {
   gap: 0.8rem;
 }
 
-/* Phones: the focal button takes its own full-width line, and the two quiet
-   ones share the line under it. */
+/* Phones: the buttons wrap centred, each only as wide as its label. */
 @media (max-width: 760px) {
   .home-hero-actions {
     flex-wrap: wrap;
     justify-content: center;
   }
 
-  .home-btn-big {
-    flex: 1 0 100%;
-    justify-content: center;
-  }
 
-  .home-btn-quiet {
-    flex: 1 1 0;
-    min-width: 0;
-    justify-content: center;
-    padding-inline: 0.9rem;
-  }
+  .home-btn-quiet { padding-inline: 0.9rem; }
 }
 
 /* ===== MASCOT SLOT ===== */
@@ -807,7 +797,7 @@ a.home-coverage-count:focus-visible { outline: 3px solid var(--home-focus); outl
 
 @media (max-width: 480px) {
   .home-skills { grid-template-columns: 1fr; }
-  .home-curriculum-actions .home-btn { width: 100%; justify-content: center; box-sizing: border-box; padding-inline: 0.7rem; }
+  .home-curriculum-actions .home-btn { padding-inline: 0.7rem; }
 }
 
 /* ===== KEYFRAMES ===== */
