@@ -76,6 +76,7 @@ it("the countdown ends when time runs out and counts the right answers", () => {
   expect(screen.getByRole("button", { name: "Beat the clock" }).getAttribute("aria-pressed")).toBe("true");
   press("30 seconds");
   press("Start!");
+  press("Show clock");
   expect(screen.getByRole("timer").textContent).toContain("30s");
 
   const [a, b] = prompt();
@@ -86,24 +87,36 @@ it("the countdown ends when time runs out and counts the right answers", () => {
   expect(within(results).getByText("1 right in 30 seconds")).toBeTruthy();
 });
 
-it("can hide the clock in either race without stopping the race", () => {
+it("the clock starts hidden and an icon button shows or hides it without stopping the race", () => {
   renderGame();
   press("Start!");
-  expect(screen.getByRole("timer")).toBeTruthy();
-  press("Hide clock");
   expect(screen.queryByRole("timer")).toBeNull();
-  expect(screen.getByRole("button", { name: "Show clock" }).getAttribute("aria-pressed")).toBe("true");
+  const toggle = screen.getByRole("button", { name: "Show clock" });
+  expect(toggle.getAttribute("aria-pressed")).toBe("false");
+  expect(toggle.textContent).toBe("⏱️");
   press("Show clock");
   expect(screen.getByRole("timer")).toBeTruthy();
+  expect(toggle.getAttribute("aria-pressed")).toBe("true");
+  press("Show clock");
+  expect(screen.queryByRole("timer")).toBeNull();
   press("Stop");
   press("Change tables");
 
   press("Finish the race");
   press("Start!");
-  expect(screen.getByRole("timer")).toBeTruthy();
-  press("Hide clock");
   expect(screen.queryByRole("timer")).toBeNull();
+  press("Show clock");
+  expect(screen.getByRole("timer")).toBeTruthy();
   expect(screen.getByText("Question 1 of 10")).toBeTruthy();
+});
+
+it("a shown clock stays shown for the next game", () => {
+  renderGame();
+  press("Start!");
+  press("Show clock");
+  press("Stop");
+  press("Play again");
+  expect(screen.getByRole("timer")).toBeTruthy();
 });
 
 it("tapping tiles picks any mix of tables, and Start waits for at least one", () => {
@@ -130,6 +143,7 @@ it("changing the tables starts clean", () => {
   renderGame();
   press("Finish the race");
   press("Start!");
+  press("Show clock");
   const [a, b] = prompt();
   answerRight(a, b);
   press("Stop");

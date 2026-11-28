@@ -36,6 +36,9 @@ function TimesTablesRace() {
   const [settings, setSettings] = useState(DEFAULTS);
   const [game, setGame] = useState(null);
   const [results, setResults] = useState(null);
+  // Hidden by default so a race starts without time pressure. Kept here, not
+  // in <Play>, so a child who shows it keeps it for the next game.
+  const [clockShown, setClockShown] = useState(false);
 
   const start = (config) => {
     setResults(null);
@@ -62,7 +65,15 @@ function TimesTablesRace() {
       <div className="challenge-container free-play ttr">
         {!game && <Setup settings={settings} onChange={setSettings} onStart={startFromSettings} />}
         {game && !results && (
-          <Play key={game.id} facts={game.facts} mode={game.mode} size={game.size} onFinish={setResults} />
+          <Play
+            key={game.id}
+            facts={game.facts}
+            mode={game.mode}
+            size={game.size}
+            clockShown={clockShown}
+            onToggleClock={() => setClockShown((shown) => !shown)}
+            onFinish={setResults}
+          />
         )}
         {game && results && (
           <Results
@@ -187,12 +198,11 @@ function Setup({ settings, onChange, onStart }) {
   );
 }
 
-function Play({ facts, mode, size, onFinish }) {
+function Play({ facts, mode, size, clockShown, onToggleClock, onFinish }) {
   const fb = useAnswerFeedback();
   const deckRef = useRef(null);
   if (!deckRef.current) deckRef.current = createDeck(facts, Math.random);
 
-  const [clockHidden, setClockHidden] = useState(false);
   const [fact, setFact] = useState(() => deckRef.current.next());
   const [n, setN] = useState(0);
   const [answer, setAnswer] = useState("");
@@ -289,7 +299,7 @@ function Play({ facts, mode, size, onFinish }) {
   return (
     <section className="ttr-play" aria-label="Race">
       <div className="ttr-hud">
-        {!clockHidden && (
+        {clockShown && (
           <p className="ttr-clock" role="timer" aria-label={mode === "round" ? "Time so far" : "Time left"}>
             <span aria-hidden="true">⏱️ </span>
             {mode === "round" ? formatSeconds(elapsed) : `${Math.ceil(remaining / 1000)}s`}
@@ -298,13 +308,17 @@ function Play({ facts, mode, size, onFinish }) {
         <p className="ttr-progress">
           {mode === "round" ? `Question ${Math.min(results.length + 1, size)} of ${size}` : `${results.length} right`}
         </p>
+        {/* Icon-only, like the navbar: the name stays for screen readers and
+            the tooltip says what a tap will do. */}
         <button
           type="button"
-          className="ttr-clock-toggle"
-          aria-pressed={clockHidden}
-          onClick={() => setClockHidden((hidden) => !hidden)}
+          className={`ttr-clock-toggle${clockShown ? " is-on" : ""}`}
+          aria-label="Show clock"
+          aria-pressed={clockShown}
+          title={clockShown ? "Hide clock" : "Show clock"}
+          onClick={onToggleClock}
         >
-          {clockHidden ? "Show clock" : "Hide clock"}
+          <span aria-hidden="true">⏱️</span>
         </button>
         <button type="button" className="ttr-stop" onClick={finish}>Stop</button>
       </div>

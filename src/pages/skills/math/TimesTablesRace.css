@@ -248,6 +248,22 @@ body.dark .ttr {
   cursor: pointer;
 }
 
+/* Icon-only: a round 48px target, filled with the accent while the clock shows. */
+.ttr .ttr-clock-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  padding: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.ttr .ttr-clock-toggle.is-on {
+  background: var(--ck-accent);
+  border-color: var(--ck-accent);
+}
+
 .ttr .ttr-question {
   display: flex;
   flex-direction: column;
