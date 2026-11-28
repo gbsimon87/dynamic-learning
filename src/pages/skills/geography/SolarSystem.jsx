@@ -1827,6 +1827,19 @@ export default function ThreeSolarSystem({ system = HOME_SYSTEM, arrival = null,
             quality: currentQuality(), isCalm: () => reducedQuery.matches, getBoost: () => arithmeticFx.intensity, getAspect: () => camera.aspect }));
         const mathStation = modules.add('mathStation', createSolarMathStation({ scene, isVisible: () => arithmeticMode, getAspect: () => camera.aspect }));
         const runner = createArithmeticRunner();
+        // In the cockpit view the deck covers the bottom of the screen and the
+        // question screen the top: how much of each (fractions of the height),
+        // so the rings fly through the window that is left.
+        const arithmeticWindow = () => {
+            if (cameraViewRef.current !== 'cockpit') return null;
+            const page = containerRef.current?.closest('.solar-system-page') ?? document;
+            const box = containerRef.current?.getBoundingClientRect();
+            if (!box?.height) return null;
+            const deck = page.querySelector('.solar-cockpit__dashboard')?.getBoundingClientRect();
+            const hud = page.querySelector('.space-arithmetic-hud')?.getBoundingClientRect();
+            const part = value => THREE.MathUtils.clamp(value / box.height, 0, .45);
+            return { top: hud ? part(hud.bottom - box.top) : 0, bottom: deck ? part(box.bottom - deck.top) : 0 };
+        };
         const leaveArithmetic = () => {
             arithmeticMode = arithmeticJourney = arithmeticTurbo = arithmeticHot = false; arithmeticRun = null; arithmeticAim = 0;
             arithmeticFx.reset(); arithmeticAmbient.reset(); mathStation.setQuestion(null);
@@ -1956,6 +1969,7 @@ export default function ThreeSolarSystem({ system = HOME_SYSTEM, arrival = null,
                 y: ARITHMETIC_AREA.spawn.y + runner.y,
                 lookAt: aim && { ...aim, y: ARITHMETIC_AREA.spawn.y + aim.y },
                 frame: grid ? { halfWidth: 26, halfHeight: 20 } : null,
+                clear: arithmeticRun ? arithmeticWindow() : null,
             });
             // Warp lines stream faster on Turbo and on a hot streak.
             const flying = Boolean(arithmeticRun) && arithmeticRun.phase === 'choosing';

@@ -229,7 +229,7 @@ export function createSolarArithmeticArea({ scene, isVisible }) {
         unmark(ring); ring.holder.visible = true;
         clearLabel(ring.label); ring.label = createSolarLabel(String(options[lane]), 96, '#ffffff', reverse ? 'arithmetic' : 'planet');
         const fit = reverse
-          ? Math.min(2.5, 20 / ring.label.scale.x, 10.4 / ring.label.scale.y)
+          ? Math.min(2.2, 15.5 / ring.label.scale.x, 7.6 / ring.label.scale.y)
           : Math.min(1.9, LABEL_WIDTH / ring.label.scale.x);
         ring.label.scale.multiplyScalar(fit); ring.holder.add(ring.label);
       });

@@ -65,7 +65,8 @@ test('alien bays deliver crystals and pick them back up for redistribution, then
   expect(gates()[0]).toBe('Pick up 1');
   expect(screen.getByText('Not fair yet. Move a crystal.')).toBeTruthy();
   for (const alien of [1, 1, 2, 2]) { pass(0); pass(alien); }
-  expect(screen.getByRole('heading', { name: /6 ÷ 3 = \?/ })).toBeTruthy();
+  // The "?" shows as an empty answer slot on the cockpit screen.
+  expect(screen.getByRole('heading', { name: /6 ÷ 3 = \?/ }).querySelector('.space-q-slot').textContent).toBe('?');
   expect(screen.getByLabelText('Activities completed: 0')).toBeTruthy();
   pass(gates().indexOf(2));
   expect(screen.getByLabelText('Activities completed: 1')).toBeTruthy();

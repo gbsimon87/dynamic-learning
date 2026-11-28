@@ -9,7 +9,7 @@ import AnswerFeedbackLine from '../../../components/skills/AnswerFeedbackLine.js
 import SpeakButton from '../../../components/challenge/SpeakButton.jsx';
 import { mathToSpeech } from '../../../data/mathSpeech.js';
 import SpaceMathFlightView from './SpaceMathFlightView.jsx';
-import { FireButton, SpaceSetupShell, SpaceTools, TurboButton } from './SpaceControls.jsx';
+import { FireButton, SpaceArrow, SpaceSetupShell, SpaceTools, SumText, TurboButton } from './SpaceControls.jsx';
 import { isTypingTarget, resumeWhenFocused, useSpaceTurbo } from './useSpaceTurbo.js';
 import './SpaceMathActivities.css';
 
@@ -175,7 +175,7 @@ export default function SpaceMathActivities({ mode, onModeChange, flightApi, for
   const missText = answering ? 'Count one alien’s crystals.' : mode === 'share' ? 'Not fair yet. Move a crystal.' : 'Not yet. Fix it, then dock.';
   // The goal, progress, help and feedback: over the scene in flight, in the card in still play.
   const board = <>
-    <h2 className="space-arithmetic-sum is-long" ref={heading} tabIndex={-1}><span aria-hidden="true">{info.icon} </span>{goal}</h2>
+    <h2 className="space-arithmetic-sum is-long" ref={heading} tabIndex={-1}><span aria-hidden="true">{info.icon} </span><SumText text={goal} /></h2>
     {moment && <p className="space-arithmetic-moment" role="status">{moment}</p>}
     {s.helpOpen ? <section className="space-arithmetic-help space-activities-help" aria-label="Help">
       <p>{answering ? 'Every alien has the same. Count the crystals one alien has.' : info.how}</p>
@@ -188,7 +188,7 @@ export default function SpaceMathActivities({ mode, onModeChange, flightApi, for
     {s.paused && <p className="space-arithmetic-paused" role="status"><span aria-hidden="true">⏸ </span>Paused</p>}
   </>;
   return <>
-    <section className={`space-arithmetic solar-arithmetic-panel space-activities is-flying${still ? '' : ' is-hud'}`} aria-label="Space Arithmetic">
+    <section className={`space-arithmetic solar-arithmetic-panel space-activities is-flying${still ? '' : ' is-hud'}`} data-mode={mode} aria-label="Space Arithmetic">
       <header className="space-arithmetic-bar">
         <span className="space-arithmetic-count">
           <span className="space-arithmetic-solved" aria-label={`Activities completed: ${s.solved}`}><span aria-hidden="true">✅ </span>{s.solved}</span>
@@ -201,12 +201,12 @@ export default function SpaceMathActivities({ mode, onModeChange, flightApi, for
         onPause={() => dispatch({ type: 'PAUSE' })} onResume={resumeWhenFocused(() => dispatch({ type: 'RESUME' }))}
         onSettings={() => onModeChange(mode)} />
     </section>
-    {!still && <section className="space-arithmetic space-arithmetic-hud space-activities" aria-label="Question">{board}</section>}
+    {!still && <section className="space-arithmetic space-arithmetic-hud space-activities" data-mode={mode} aria-label="Question">{board}</section>}
     {still && <SpaceMathFlightView state={s} wave={wave} lane={lane} />}
-    <div className={`space-arithmetic-steer space-math-flight-controls${still ? '' : ' has-fire'}`} role="group" aria-label="Steer the rocket">
-      <button className="skill-btn" disabled={locked || lane === 0} aria-label="Move left" onClick={() => setLane(n => Math.max(0, n - 1))}>◀</button>
+    <div className={`space-arithmetic-steer space-math-flight-controls${still ? '' : ' has-fire'}`} data-mode={mode} role="group" aria-label="Steer the rocket">
+      <button className="skill-btn" disabled={locked || lane === 0} aria-label="Move left" onClick={() => setLane(n => Math.max(0, n - 1))}><SpaceArrow dir="left" /></button>
       <span className="space-arithmetic-lane" aria-live="polite">Gate: {wave.options[lane]}</span>
-      <button className="skill-btn" disabled={locked || lane === 3} aria-label="Move right" onClick={() => setLane(n => Math.min(3, n + 1))}>▶</button>
+      <button className="skill-btn" disabled={locked || lane === 3} aria-label="Move right" onClick={() => setLane(n => Math.min(3, n + 1))}><SpaceArrow dir="right" /></button>
       {still
         ? <button className="skill-btn space-math-advance" disabled={locked} onClick={() => fly({ lane, roundId: s.roundId })}>Fly through</button>
         : <><FireButton disabled={locked} onFire={() => flightApi?.fire?.()} /><TurboButton turbo={turbo} disabled={locked} /></>}

@@ -664,3 +664,19 @@ test('the equation flight camera fits both rows during the reading approach, the
     } finally { t.clean(); }
   }
 });
+
+test('cockpit overlays: the equation group is framed in the window between the question screen and the deck', () => {
+  const t = setup({ reduced: false, getCameraView: () => 'cockpit' });
+  try {
+    t.flight.enter();
+    const lookAt = { x: 0, y: t.ship.position.y, z: t.ship.position.z - 40 }, frame = { halfWidth: 26, halfHeight: 20 };
+    t.flight.holdActivityLane(0, .05, true, false, { lookAt, frame });
+    const open = t.camera.fov;
+    assert.equal(t.camera.view?.enabled ?? false, false, 'no overlays, no shift');
+    t.flight.holdActivityLane(0, .05, true, false, { lookAt, frame, clear: { top: .2, bottom: .3 } });
+    assert.ok(t.camera.fov > open, 'wider, so the group fits in the visible half');
+    assert.ok(t.camera.view.enabled && t.camera.view.offsetY > 0, 'the picture moves up, clear of the deck');
+    t.flight.exit();
+    assert.equal(t.camera.view.enabled, false, 'leaving restores the camera');
+  } finally { t.clean(); }
+});

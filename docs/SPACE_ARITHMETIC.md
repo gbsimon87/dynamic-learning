@@ -224,10 +224,22 @@ through takes them (`collectDust`) and the card counts ✨ for this flight only;
 the equation grid has none. Reaching a planet on the tour sends that planet
 sweeping past (`flyby`). The panel drives these through `setMission` and
 `celebrate`; the scene owns the visuals and clears them on exit.
+**Look (cockpit skin, `SpaceArithmetic.css`):** a toy rocket cockpit. Panels
+are console plastic (`--*-space-console`, lilac by day, indigo by night) and
+every button is a chunky key on a darker lip that presses down. Each mode has
+its own candy colour (`data-mode` → `--space-mode`: Blast pink, Collect gold,
+Balance purple, Share green) used by its badge, tile, chosen settings and
+Start. The question sits on a dark glowing cockpit screen in both themes, with
+each "?" shown as an empty glowing slot (`SumText`, `.space-q-slot`); a solved
+sum turns gold. Steering arrows are line chevrons (`SpaceArrow`), Fire a red
+dome and Turbo a yellow one. In the cockpit camera the deck and the question
+screen hide part of the view, so the camera shifts and widens to fly the
+rings through the window that is left (`holdActivityLane({ clear })`).
 **Ambient life (`solarArithmeticAmbient.js`, looks only, every mode):** shooting
-stars far off, asteroids tumbling past, an alien rocket crossing the gap between
-the answers and the question HUD, a flying saucer swooping past the side, a
-comet now and then (its tail points away from the Sun) and faint nebula glows.
+stars with a twinkle far off, asteroids (some cratered, some crystal) tumbling past, an alien rocket (puffing exhaust) crossing the gap
+between the answers and the question HUD, a flying saucer with a tractor beam
+swooping past the side, a comet now and then (a blue tail pointing away from
+the Sun and a gold dust tail bending back) and lumpy nebula clouds.
 Every path stays out of the answer corridor near the rocket (`inCorridor`,
 tested at phone and desktop aspects); narrow views bring visitors in from the
 sides so phones see them too. Rocks speed up with Turbo. A finished activity, a

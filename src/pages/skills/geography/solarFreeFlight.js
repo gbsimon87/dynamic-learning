@@ -36,10 +36,22 @@ export function createSolarFreeFlight({ scene, camera, controls, bodies, edgeRad
   const velocity = new THREE.Vector3(), forward = new THREE.Vector3(), scratch = new THREE.Vector3();
   const center = new THREE.Vector3();
   let active = false, saved = null, yaw = 0, pitch = 0, stickX = 0, stickY = 0, thrust = false, boost = false, boostStrength = 0;
-  let activityFov = null;
+  let activityFov = null, activityShift = false;
   function restoreActivityFov() {
+    if (activityShift) { camera.clearViewOffset(); activityShift = false; }
     if (activityFov === null) return;
     camera.fov = activityFov; camera.updateProjectionMatrix(); activityFov = null;
+  }
+  /**
+   * Overlays can hide part of the view (the cockpit deck below, the question
+   * screen above): `clear` is how much, as fractions of the height. Shift the
+   * picture so the look-at point sits in the middle of what is left.
+   */
+  function shiftActivityView(clear) {
+    const shift = clear ? (clear.bottom - clear.top) / 2 : 0;
+    if (Math.abs(shift) < .005) { if (activityShift) { camera.clearViewOffset(); activityShift = false; } return; }
+    camera.setViewOffset(camera.aspect * 1000, 1000, 0, shift * 1000, camera.aspect * 1000, 1000);
+    activityShift = true;
   }
   let nearest = null, lastName = '', age = 0, engineTime = 0, wobble = 0, bumps = 0;
   let goal = null, goalToken = null, arrival = null, insideSeconds = 0, goalArmed = false, travelled = 0, navigation = null;
@@ -281,7 +293,7 @@ export function createSolarFreeFlight({ scene, camera, controls, bodies, edgeRad
       flightCamera.reset(ship); updateCamera(0, true); emit();
     },
     /** The Arithmetic Area flies forward itself, gliding between answer openings in x/y. */
-    holdActivityLane(x, dt, moving, turbo = false, { y = ship.position.y, lookAt = null, frame = null } = {}) {
+    holdActivityLane(x, dt, moving, turbo = false, { y = ship.position.y, lookAt = null, frame = null, clear = null } = {}) {
       if (!active || trip || returning) return;
       ship.visible = getCameraView() === 'behind';
       ship.position.x = x;
@@ -295,12 +307,15 @@ export function createSolarFreeFlight({ scene, camera, controls, bodies, edgeRad
       if (frame && lookAt) {
         activityFov ??= camera.fov;
         const depth = Math.max(5, Math.abs(camera.position.z - lookAt.z));
-        const height = Math.max(frame.halfHeight, frame.halfWidth / camera.aspect);
+        // Only the part of the view no overlay hides counts.
+        const visible = clear ? Math.max(.4, 1 - clear.top - clear.bottom) : 1;
+        const height = Math.max(frame.halfHeight, frame.halfWidth / camera.aspect) / visible;
         // Keep the group readable for the approach, then let the chosen ring
         // fill the view. The cap avoids an extreme wide-angle cockpit.
         camera.fov = Math.min(85, Math.max(activityFov, 2 * Math.atan(height / depth) * 180 / Math.PI));
         camera.updateProjectionMatrix();
       } else restoreActivityFov();
+      shiftActivityView(clear);
     },
     /** Called by the arriving system on mount: the second half of the dash, ending just inside its edge. */
     beginArrival({ from, fromDirection, mode = 'flown', fromPhrase = tripTo?.phrase ?? '', fromSpoken = tripTo?.spokenName ?? fromPhrase, distanceLy = tripTo?.distanceLy ?? 1 }) {

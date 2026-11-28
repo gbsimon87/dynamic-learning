@@ -1,4 +1,38 @@
 :root {
+  /* Space Arithmetic: a toy rocket cockpit. Chunky console plastic (lilac by
+     day, indigo by night) with press-down lips; the cockpit screen glows dark
+     in both themes like the neon rings; each maths mode has its own candy
+     colour with navy ink on it (all at least 5.5:1). */
+  --light-space-console: #fbf7ff;
+  --dark-space-console: #22244f;
+  --light-space-console-edge: #c4b3e6;
+  --dark-space-console-edge: #0f1030;
+  --light-space-well: #ece3fb;
+  --dark-space-well: #33366e;
+  --light-space-ink: #1f1b3d;
+  --dark-space-ink: #f3f0ff;
+  --light-space-screen: #0c2140;
+  --dark-space-screen: #07162c;
+  --light-space-screen-ink: #eafcff;
+  --dark-space-screen-ink: #eafcff;
+  --light-space-glow: #59d8f7;
+  --dark-space-glow: #67dfff;
+  --light-space-gold: #ffd166;
+  --dark-space-gold: #ffd166;
+  --light-space-blast: #ff7a90;
+  --dark-space-blast: #ff7a90;
+  --light-space-collect: #ffc93c;
+  --dark-space-collect: #ffc93c;
+  --light-space-balance: #b69aff;
+  --dark-space-balance: #b69aff;
+  --light-space-share: #63dd98;
+  --dark-space-share: #63dd98;
+  --light-space-mode-ink: #1f1b3d;
+  --dark-space-mode-ink: #1f1b3d;
+  --light-space-fire: #ff3d5e;
+  --dark-space-fire: #ff3d5e;
+  --light-space-turbo: #ffd23f;
+  --dark-space-turbo: #ffd23f;
   --light-ocean-water: #176e85;
   --dark-ocean-water: #0c425d;
   --light-ocean-surface: #83cbd0;

@@ -96,6 +96,36 @@ function glowTexture(size = 64) {
   const t = new THREE.DataTexture(data, size, size, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
   return t;
 }
+/** A four-point twinkle: a bright centre with long thin rays. */
+function sparkleTexture(size = 64) {
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = Math.abs(x + .5 - size / 2) / (size / 2), v = Math.abs(y + .5 - size / 2) / (size / 2), i = (y * size + x) * 4;
+    const ray = Math.max(Math.exp(-u * 3.2) * Math.exp(-v * 26), Math.exp(-v * 3.2) * Math.exp(-u * 26));
+    const core = Math.max(0, 1 - Math.hypot(u, v) * 2.4) ** 2;
+    data[i] = data[i + 1] = data[i + 2] = 255; data[i + 3] = Math.round(255 * Math.min(1, ray + core));
+  }
+  const t = new THREE.DataTexture(data, size, size, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
+  return t;
+}
+/** A soft, lumpy cloud (value noise in a round falloff), for nebulae. */
+function cloudTexture(seed, size = 128) {
+  const hash = (x, y) => { const h = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453; return h - Math.floor(h); };
+  const noise = (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, sx = xf * xf * (3 - 2 * xf), sy = yf * yf * (3 - 2 * yf);
+    const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+    return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
+  };
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = x / size * 4, v = y / size * 4;
+    const n = noise(u, v) * .5 + noise(u * 2, v * 2) * .3 + noise(u * 4, v * 4) * .2;
+    const r = Math.hypot(x + .5 - size / 2, y + .5 - size / 2) / (size / 2), i = (y * size + x) * 4;
+    data[i] = data[i + 1] = data[i + 2] = 255; data[i + 3] = Math.round(255 * Math.max(0, 1 - r) ** 1.4 * Math.max(0, n * 1.6 - .35));
+  }
+  const t = new THREE.DataTexture(data, size, size, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
+  return t;
+}
 /** Fake sunlight baked into vertex colours (the area has no scene lights). */
 function shade(geometry, light = new THREE.Vector3(-.5, .6, .65).normalize()) {
   const normal = geometry.getAttribute('normal'), n = new THREE.Vector3(), colours = [];
@@ -117,26 +147,36 @@ function rockGeometry(seed) {
     v.multiplyScalar(bumps.get(key)); position.setXYZ(i, v.x, v.y, v.z);
   }
   geometry.computeVertexNormals();
-  return shade(geometry);
+  shade(geometry);
+  // Craters: a few darker patches around chosen corners.
+  const colour = geometry.getAttribute('color'), centres = [];
+  for (let k = 0; k < 4; k++) { const a = seed * 2.3 + k * 1.9, b = seed * 1.1 + k * 2.7; centres.push(new THREE.Vector3(Math.cos(a) * Math.sin(b), Math.cos(b), Math.sin(a) * Math.sin(b))); }
+  for (let i = 0; i < position.count; i++) {
+    v.fromBufferAttribute(position, i).normalize();
+    const dark = centres.some(c => v.distanceTo(c) < .38) ? .62 : 1;
+    colour.setXYZ(i, colour.getX(i) * dark, colour.getY(i) * dark, colour.getZ(i) * dark);
+  }
+  return geometry;
 }
 
-const ROCK_TINTS = [0xb9a48f, 0x9a9aa6, 0xc29a78, 0x8f8579];
+// Mostly rock colours, and now and then a sparkly crystal one.
+const ROCK_TINTS = [0xb9a48f, 0x9a9aa6, 0xc29a78, 0x8f8579, 0x8fd6ff, 0xc9a8ff];
 const ROCKET_COLOURS = [0xff6b9a, 0x5fe0b0, 0xffa24a, 0xa77bff, 0x5fb8ff];
-const STAR_TINTS = [0xffffff, 0xfff1c2, 0xd4ecff];
+const STAR_TINTS = [0xffffff, 0xfff1c2, 0xd4ecff, 0xffd0ec];
 const ROCKET_SCALE = 3.6;
 const SAUCER_LIGHTS = [0xff6b9a, 0xffd166, 0x67dfff, 0xb4ff9a];
 
 export function createSolarArithmeticAmbient({ scene, isVisible, quality = 'standard', isCalm = () => false, getBoost = () => 0, getAspect = () => 1.6, rng = Math.random }) {
   const group = new THREE.Group(); group.name = 'solar-arithmetic-ambient'; group.visible = false;
   scene.add(group);
-  const glow = glowTexture();
+  const glow = glowTexture(), twinkle = sparkleTexture();
   const owned = { geometries: [], materials: [] };
   const geo = g => { owned.geometries.push(g); return g; };
   const mat = m => { owned.materials.push(m); return m; };
   const basic = (color, extra = {}) => mat(new THREE.MeshBasicMaterial({ color, ...extra }));
   const additive = (color, opacity = 1) => ({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
-  const sprite = (color, size, opacity = 1) => {
-    const s = new THREE.Sprite(mat(new THREE.SpriteMaterial({ map: glow, ...additive(color, opacity) })));
+  const sprite = (color, size, opacity = 1, map = glow) => {
+    const s = new THREE.Sprite(mat(new THREE.SpriteMaterial({ map, ...additive(color, opacity) })));
     s.scale.setScalar(size); return s;
   };
   const mesh = (parent, geometry, material, x = 0, y = 0, z = 0) => {
@@ -144,8 +184,11 @@ export function createSolarArithmeticAmbient({ scene, isVisible, quality = 'stan
   };
 
   // Nebula glows: big, faint and far, always there; they breathe slowly.
-  const nebulae = [[-380, 150, -1100, 0x8a5cff, 700], [430, 60, -1200, 0xff5ca8, 620], [60, 280, -1400, 0x3fd6c6, 820]].map(([x, y, z, colour, size]) => {
-    const s = sprite(colour, size, .16); s.name = 'nebula'; s.position.set(AREA.x + x, AREA.y + y, AREA.z + z); s.renderOrder = -3; group.add(s);
+  const clouds = [1, 2, 3].map(seed => cloudTexture(seed));
+  const nebulae = [[-380, 150, -1100, 0x8a5cff, 760, 0], [-300, 210, -1150, 0xff5ca8, 520, 1], [430, 60, -1200, 0xff5ca8, 640, 2],
+    [500, 120, -1250, 0xffa24a, 420, 0], [60, 300, -1400, 0x3fd6c6, 860, 1], [-40, 340, -1450, 0x5c8aff, 560, 2]].map(([x, y, z, colour, size, cloud]) => {
+    const s = sprite(colour, size, .3, clouds[cloud]); s.name = 'nebula'; s.position.set(AREA.x + x, AREA.y + y, AREA.z + z); s.renderOrder = -3;
+    s.material.rotation = x * .01; group.add(s);
     return s;
   });
 
@@ -157,7 +200,7 @@ export function createSolarArithmeticAmbient({ scene, isVisible, quality = 'stan
     geo(line);
     const material = mat(new THREE.LineBasicMaterial({ vertexColors: true, ...additive(0xffffff) }));
     const tail = new THREE.Line(line, material); tail.frustumCulled = false;
-    const head = sprite(0xffffff, 5);
+    const head = sprite(0xffffff, 9, 1, twinkle);
     const holder = new THREE.Group(); holder.name = 'shooting-star'; holder.visible = false; holder.add(tail, head); group.add(holder);
     return { holder, tail, head, material, plan: null, age: 0 };
   });
@@ -183,14 +226,19 @@ export function createSolarArithmeticAmbient({ scene, isVisible, quality = 'stan
     mesh(body, finGeometry, finMaterial).scale.y = -1;
     mesh(body, geo(new THREE.CircleGeometry(.8, 24)), basic(0x9fe9ff), .5, 0, 1.1);
     mesh(body, geo(new THREE.TorusGeometry(.8, .13, 8, 24)), basic(0xffffff), .5, 0, 1.12);
-    const alien = basic(0x7be37b), dark = basic(0x12243b);
+    const alien = basic(0x7be37b), dark = basic(0x12243b), white = basic(0xffffff);
     mesh(body, geo(new THREE.SphereGeometry(.48, 14, 10)), alien, .5, -.05, 1.15);
-    const eye = geo(new THREE.SphereGeometry(.11, 8, 6));
-    mesh(body, eye, dark, .34, .05, 1.6); mesh(body, eye, dark, .66, .05, 1.6);
+    const eye = geo(new THREE.SphereGeometry(.17, 10, 8)), pupil = geo(new THREE.SphereGeometry(.08, 8, 6));
+    for (const x of [.33, .67]) { mesh(body, eye, white, x, .08, 1.52); mesh(body, pupil, dark, x + .03, .08, 1.67); }
+    // A stripe round the middle and a glowing window.
+    mesh(body, geo(new THREE.CylinderGeometry(1.14, 1.14, .45, 18).rotateZ(-Math.PI / 2)), white, -1.4);
+    const windowGlow = sprite(0x9fe9ff, 3, .35); windowGlow.position.set(.5, 0, 1.3); body.add(windowGlow);
     const flame = mesh(body, geo(new THREE.ConeGeometry(.75, 2.6, 12).rotateZ(Math.PI / 2)), mat(new THREE.MeshBasicMaterial(additive(0xffa24a, .9))), -3.5);
     const flare = sprite(0xffb36b, 4.5, .8); flare.position.x = -3.4; body.add(flare);
     holder.scale.setScalar(ROCKET_SCALE); group.add(holder);
-    return { holder, body, hull, flame, plan: null, age: 0, roll: false };
+    // Exhaust puffs left behind, fading as they drift.
+    const puffs = Array.from({ length: 12 }, () => { const s = sprite(0xffc58a, 3, 0); s.name = 'puff'; group.add(s); return { s, age: 1 }; });
+    return { holder, body, hull, flame, puffs, nextPuff: 0, plan: null, age: 0, roll: false };
   })();
 
   // The flying saucer: a silver disc, a glass dome with an alien in it, blinking lights.
@@ -199,10 +247,11 @@ export function createSolarArithmeticAmbient({ scene, isVisible, quality = 'stan
     const disc = new THREE.Group(); holder.add(disc);
     mesh(disc, geo(shade(new THREE.SphereGeometry(4, 28, 12))), basic(0xcdd6e6, { vertexColors: true })).scale.y = .28;
     mesh(disc, geo(new THREE.TorusGeometry(4, .28, 8, 36).rotateX(Math.PI / 2)), basic(0xa77bff));
-    const alien = basic(0x7be37b), dark = basic(0x12243b);
+    const alien = basic(0x7be37b), dark = basic(0x12243b), white = basic(0xffffff);
     mesh(disc, geo(new THREE.SphereGeometry(.85, 16, 10)), alien, 0, 1.45);
-    const eye = geo(new THREE.SphereGeometry(.24, 10, 8));
-    mesh(disc, eye, dark, -.35, 1.6, .65); mesh(disc, eye, dark, .35, 1.6, .65);
+    const eye = geo(new THREE.SphereGeometry(.3, 10, 8)), pupil = geo(new THREE.SphereGeometry(.14, 8, 6));
+    for (const x of [-.34, .34]) { mesh(disc, eye, white, x, 1.62, .6); mesh(disc, pupil, dark, x, 1.62, .86); }
+    mesh(disc, geo(new THREE.TorusGeometry(.26, .06, 6, 12, Math.PI)), dark, 0, 1.25, .78).rotation.z = Math.PI; // a smile
     const stalk = geo(new THREE.CylinderGeometry(.06, .06, .8, 6)), tip = geo(new THREE.SphereGeometry(.16, 8, 6));
     for (const x of [-.4, .4]) { mesh(disc, stalk, alien, x, 2.5).rotation.z = -x * .5; mesh(disc, tip, alien, x * 1.45, 2.9); }
     mesh(disc, geo(new THREE.SphereGeometry(1.9, 22, 10, 0, Math.PI * 2, 0, Math.PI / 2)),
@@ -214,8 +263,11 @@ export function createSolarArithmeticAmbient({ scene, isVisible, quality = 'stan
       return material;
     });
     const under = sprite(0x67dfff, 9, .35); under.position.y = -1.4; disc.add(under);
+    // A soft tractor beam it switches on now and then.
+    const beamMaterial = mat(new THREE.MeshBasicMaterial({ ...additive(0x9ffcff, 0), side: THREE.DoubleSide }));
+    const beam = mesh(disc, geo(new THREE.CylinderGeometry(.9, 3.2, 7, 20, 1, true)), beamMaterial, 0, -4.6);
     holder.scale.setScalar(2.2); group.add(holder);
-    return { holder, disc, lights, plan: null, age: 0 };
+    return { holder, disc, lights, beam, beamMaterial, plan: null, age: 0 };
   })();
 
   // The comet: a glowing head with its tail pointing away from the Sun, as real ones do.
@@ -223,9 +275,10 @@ export function createSolarArithmeticAmbient({ scene, isVisible, quality = 'stan
     const holder = new THREE.Group(); holder.name = 'comet'; holder.visible = false;
     const head = sprite(0xe8fdff, 46); holder.add(head);
     const tail = Array.from({ length: 14 }, (_, i) => { const s = sprite(0x9fd8ff, 40 - i * 2, .55 * (1 - i / 14)); holder.add(s); return s; });
+    const dust = Array.from({ length: 10 }, (_, i) => { const s = sprite(0xffe2a0, 44 - i * 2.5, .35 * (1 - i / 10)); holder.add(s); return s; });
     holder.children.forEach(s => { s.userData.base = s.material.opacity; });
     group.add(holder);
-    return { holder, tail, plan: null, age: 0 };
+    return { holder, tail, dust, plan: null, age: 0 };
   })();
 
   const singles = { alienRocket: rocket, saucer, comet };
@@ -264,6 +317,7 @@ export function createSolarArithmeticAmbient({ scene, isVisible, quality = 'stan
 
   function restart() {
     [...stars, ...rocks, rocket, saucer, comet].forEach(finish);
+    rocket.puffs.forEach(p => { p.age = 1; p.s.visible = false; });
     KINDS.forEach(kind => { timers[kind] = AMBIENT.firstIn[kind]; });
     if (isCalm()) return;
     // A few rocks already on their way, so the area is alive at once.
@@ -299,6 +353,12 @@ export function createSolarArithmeticAmbient({ scene, isVisible, quality = 'stan
       rocket.body.rotation.x = rocket.roll ? t * Math.PI * 4 : 0;
       rocket.flame.scale.set(1 + .25 * Math.sin(time * 40), 1, 1 + .15 * Math.sin(time * 33));
     }
+    rocket.puffs.forEach(p => {
+      p.s.visible = p.age < 1;
+      if (!p.s.visible) return;
+      p.s.material.opacity = .55 * (1 - p.age);
+      p.s.scale.setScalar(3 + p.age * 7);
+    });
     saucer.holder.visible = Boolean(saucer.plan);
     if (saucer.plan) {
       const t = saucer.age / saucer.plan.duration;
@@ -307,6 +367,9 @@ export function createSolarArithmeticAmbient({ scene, isVisible, quality = 'stan
       saucer.disc.rotation.x = .25;
       const step = Math.floor(time * 6);
       saucer.lights.forEach((m, i) => m.color.setHex(SAUCER_LIGHTS[(i + step) % SAUCER_LIGHTS.length]));
+      // The beam glows in the middle of its swoop.
+      saucer.beamMaterial.opacity = .22 * Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (t - .15) / .5))));
+      saucer.beam.scale.y = .9 + .1 * Math.sin(time * 5);
     }
     comet.holder.visible = Boolean(comet.plan);
     if (comet.plan) {
@@ -315,6 +378,9 @@ export function createSolarArithmeticAmbient({ scene, isVisible, quality = 'stan
       comet.holder.position.copy(point);
       away.set(point.x - SUN.x, point.y - SUN.y, point.z - SUN.z).normalize();
       comet.tail.forEach((s, i) => s.position.copy(away).multiplyScalar(10 + i * 13));
+      // The dust tail bends back along the comet's path.
+      const back = -Math.sign(comet.plan.to.x - comet.plan.from.x);
+      comet.dust.forEach((s, i) => { s.position.copy(away).multiplyScalar(8 + i * 10); s.position.x += back * i * i * 1.1; });
       const fade = Math.min(1, t / .1, (1 - t) / .1);
       comet.holder.children.forEach(s => { s.material.opacity = s.userData.base * fade; });
     }
@@ -334,7 +400,7 @@ export function createSolarArithmeticAmbient({ scene, isVisible, quality = 'stan
       const boost = getBoost(), time = (clock += dt);
       group.visible = isVisible();
       if (!group.visible || !(dt > 0)) return;
-      nebulae.forEach((s, i) => { s.material.opacity = .14 + .04 * Math.sin(time * .3 + i * 2); });
+      nebulae.forEach((s, i) => { s.material.opacity = .26 + .07 * Math.sin(time * .3 + i * 2); s.material.rotation += dt * .004 * (i % 2 ? 1 : -1); });
       const calm = isCalm();
       if (!calm) KINDS.forEach(kind => {
         timers[kind] -= dt;
@@ -351,6 +417,15 @@ export function createSolarArithmeticAmbient({ scene, isVisible, quality = 'stan
       stars.forEach(s => age(s, 1));
       rocks.forEach(r => { age(r, pass); if (r.plan) { r.rock.rotation.x += r.plan.spin.x * dt; r.rock.rotation.y += r.plan.spin.y * dt; } });
       age(rocket, drift); age(saucer, drift); age(comet, 1);
+      rocket.puffs.forEach(p => { p.age += dt * 1.1; });
+      if (rocket.plan && (rocket.nextPuff -= dt) <= 0) {
+        rocket.nextPuff = .09;
+        const free = rocket.puffs.find(p => p.age >= 1);
+        if (free) {
+          free.age = 0;
+          free.s.position.set(rocket.holder.position.x - rocket.plan.side * 13, rocket.holder.position.y + (rng() - .5) * 1.5, rocket.holder.position.z);
+        }
+      }
       draw(time);
     },
     /** How many visitors are out right now, by kind (for tests and the debug readout). */
@@ -362,7 +437,7 @@ export function createSolarArithmeticAmbient({ scene, isVisible, quality = 'stan
       if (disposed) return; disposed = true;
       group.removeFromParent();
       owned.geometries.splice(0).forEach(g => g.dispose()); owned.materials.splice(0).forEach(m => m.dispose());
-      glow.dispose();
+      glow.dispose(); twinkle.dispose(); clouds.forEach(c => c.dispose());
     },
   };
   return api;
