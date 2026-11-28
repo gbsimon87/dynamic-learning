@@ -97,7 +97,7 @@ function Navbar() {
           title={accountLabel}
           aria-current={location.pathname === '/parent' ? 'page' : undefined}
         >
-          <span aria-hidden="true">👥</span>
+          <span aria-hidden="true">🔑</span>
           <span className="navbar-link-label">{accountLabel}</span>
         </Link>
 
