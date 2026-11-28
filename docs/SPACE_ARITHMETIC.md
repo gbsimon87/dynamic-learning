@@ -224,6 +224,15 @@ through takes them (`collectDust`) and the card counts ✨ for this flight only;
 the equation grid has none. Reaching a planet on the tour sends that planet
 sweeping past (`flyby`). The panel drives these through `setMission` and
 `celebrate`; the scene owns the visuals and clears them on exit.
+**Ambient life (`solarArithmeticAmbient.js`, looks only, every mode):** shooting
+stars far off, asteroids tumbling past, an alien rocket crossing the gap between
+the answers and the question HUD, a flying saucer swooping past the side, a
+comet now and then (its tail points away from the Sun) and faint nebula glows.
+Every path stays out of the answer corridor near the rocket (`inCorridor`,
+tested at phone and desktop aspects); narrow views bring visitors in from the
+sides so phones see them too. Rocks speed up with Turbo. A finished activity, a
+landing or a record sends the alien rocket by doing barrel rolls (`cheer`).
+Reduced motion sends no visitors; the low quality tier sends fewer.
 The rings are neon (`NEON`): a cyan tube with a soft additive halo. The ring
 the rocket is heading for burns near-white with a stronger halo that pulses
 gently; a right ring's halo turns gold as it passes, a wrong one's goes out.
@@ -377,7 +386,7 @@ Fuel, adaptation and saved results beyond the best streak remain later work.
   with 4 numbers × up to 100; consider capping what the rings show).
 - Help for 3–4 number and mixed questions is a short prompt, without a picture.
 - Teacher review of Number bonds and Count in steps (targets, steps, wrong options and
-  help); family review of whether stardust, fireworks and fly-bys distract
+  help); family review of whether stardust, fireworks, fly-bys and the ambient visitors distract
   from the maths, and whether the best streak and
   power-ups encourage careful answers or rushing.
 - Browser check of the question HUD against the rings, the station models and

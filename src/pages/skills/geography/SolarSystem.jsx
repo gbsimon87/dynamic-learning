@@ -3,6 +3,7 @@ import { activityFlightAccepts, collectionAccepts } from '../../../data/freePlay
 import { createSolarMathStation } from './solarMathStation.js';
 import { arithmeticAimCentre, arithmeticCameraAim, createArithmeticRunner, RUNNER } from './solarArithmeticRunner.js';
 import { createSolarArithmeticFx } from './solarArithmeticFx.js';
+import { createSolarArithmeticAmbient } from './solarArithmeticAmbient.js';
 import { createSolarLabel as createLabel } from "./solarLabel.js";
 import React, { useRef, useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
@@ -1821,11 +1822,14 @@ export default function ThreeSolarSystem({ system = HOME_SYSTEM, arrival = null,
             && !beyond.isActive() && !galaxyMap.isActive() && !freeFlight.isTravelling();
         const arithmeticArea = modules.add('arithmeticArea', createSolarArithmeticArea({ scene, isVisible: () => arithmeticMode }));
         const arithmeticFx = modules.add('arithmeticFx', createSolarArithmeticFx({ scene, isVisible: () => arithmeticMode }));
+        // Shooting stars, asteroids, alien rockets, a saucer and comets around the area (looks only).
+        const arithmeticAmbient = modules.add('arithmeticAmbient', createSolarArithmeticAmbient({ scene, isVisible: () => arithmeticMode,
+            quality: currentQuality(), isCalm: () => reducedQuery.matches, getBoost: () => arithmeticFx.intensity, getAspect: () => camera.aspect }));
         const mathStation = modules.add('mathStation', createSolarMathStation({ scene, isVisible: () => arithmeticMode, getAspect: () => camera.aspect }));
         const runner = createArithmeticRunner();
         const leaveArithmetic = () => {
             arithmeticMode = arithmeticJourney = arithmeticTurbo = arithmeticHot = false; arithmeticRun = null; arithmeticAim = 0;
-            arithmeticFx.reset(); mathStation.setQuestion(null);
+            arithmeticFx.reset(); arithmeticAmbient.reset(); mathStation.setQuestion(null);
             setArithmeticOpen(false); tripModeRef.current = null; setTripMode(null);
             freeFlight.home(); sceneApiRef.current.stopFreeFlight(); setFreeFlightOpen(false); stopNarration();
         };
@@ -1875,7 +1879,7 @@ export default function ThreeSolarSystem({ system = HOME_SYSTEM, arrival = null,
             // record, a landing or a finished station activity.
             celebrate({ kind, planet } = {}) {
                 if (kind === 'planet') arithmeticFx.flyby(planet);
-                else if (kind === 'record' || kind === 'landing' || kind === 'activity') arithmeticFx.record();
+                else if (kind === 'record' || kind === 'landing' || kind === 'activity') { arithmeticFx.record(); arithmeticAmbient.cheer(); }
             },
             leave: leaveArithmetic,
         };
