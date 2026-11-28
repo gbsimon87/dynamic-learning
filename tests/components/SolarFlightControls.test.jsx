@@ -98,7 +98,7 @@ test('a chapter of about five finds ends with its card; playing again keeps the 
   fireEvent.click(screen.getByText('Play All again'));
   expect(goalToken()).not.toBe(lastToken);
   expect(screen.getByLabelText('5 stars earned')).toBeTruthy();
-  expect(screen.getByText(/Clue 1 \/ 5/)).toBeTruthy();
+  expect(screen.getByLabelText('Clue 1 of 5')).toBeTruthy();
 });
 
 test('choosing a camera returns desktop keyboard focus to the flight surface', () => {
@@ -170,7 +170,7 @@ test('another system names its own start world and system, and uses its own clue
   render(<SolarFlightControls api={api} bodies={bodies} onClose={() => {}} clues={TEST_SYSTEM.flight.clues} badges={TEST_SYSTEM.flight.badges} startName="Test b" systemName="Test System" systemPhrase="the Test System" />);
   expect(screen.getByRole('region', { name: 'Fly through the Test System' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Back to Test System' })).toBeTruthy();
-  expect(screen.getByText(/Clue 1 \/ 2/)).toBeTruthy();
+  expect(screen.getByLabelText('Clue 1 of 2')).toBeTruthy();
   expect(TEST_SYSTEM.flight.clues.map(c => c.clue)).toContain(screen.getByText(/Find the/).textContent);
   fireEvent.click(screen.getByRole('button', { name: /More/ }));
   fireEvent.click(screen.getByText('Back to Test b'));

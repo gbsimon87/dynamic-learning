@@ -1,0 +1,121 @@
+/* The Solar System's world card, in the same toy-cockpit style as the flight
+   panel and Space Arithmetic: console plastic, a picture badge and a big name,
+   the first sentence on a glowing screen, chunky section keys, star-bullet
+   facts and arcade tour buttons. Colours come from the --*-space-* tokens.
+   `aside.solar-info-card` outranks the older rules in SolarSystem.css. */
+.solar-system aside.solar-info-card {
+  --ic-console: var(--light-space-console); --ic-edge: var(--light-space-console-edge); --ic-well: var(--light-space-well);
+  --ic-ink: var(--light-space-ink); --ic-screen: var(--light-space-screen); --ic-screen-ink: var(--light-space-screen-ink);
+  --ic-glow: var(--light-space-glow); --ic-gold: var(--light-space-gold); --ic-on: var(--light-space-mode-ink); --ic-go: var(--light-space-share);
+  width: min(360px, calc(100% - 24px)); padding: 12px; gap: 10px; border-radius: 26px;
+  background: var(--ic-console); color: var(--ic-ink); border: 3px solid var(--ic-edge);
+  box-shadow: 0 6px 0 var(--ic-edge), 0 16px 34px rgb(3 4 26 / .5), inset 0 2px 0 rgb(255 255 255 / .35);
+}
+body.dark .solar-system aside.solar-info-card {
+  --ic-console: var(--dark-space-console); --ic-edge: var(--dark-space-console-edge); --ic-well: var(--dark-space-well);
+  --ic-ink: var(--dark-space-ink); --ic-screen: var(--dark-space-screen); --ic-screen-ink: var(--dark-space-screen-ink);
+  --ic-glow: var(--dark-space-glow); --ic-gold: var(--dark-space-gold); --ic-on: var(--dark-space-mode-ink); --ic-go: var(--dark-space-share);
+  background: var(--ic-console); color: var(--ic-ink);
+}
+/* On a tour stop the camera choices sit at the top left: start the card under them. */
+.solar-system:has(.solar-camera-choices--floating) aside.solar-info-card--tour { top: 84px; }
+
+/* Header: a round picture badge, what it is (one short line) and its name. */
+.solar-system aside.solar-info-card .solar-info-card__header { align-items: center; gap: 8px; }
+.solar-system aside.solar-info-card .solar-info-card__header > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; min-width: 0; }
+.solar-info-card__badge {
+  grid-row: span 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; font-size: 30px;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--ic-glow) 30%, #fff) 0 18%, color-mix(in srgb, var(--ic-glow) 45%, var(--ic-screen)) 70%);
+  box-shadow: 0 4px 0 var(--ic-edge), 0 0 16px color-mix(in srgb, var(--ic-glow) 40%, transparent);
+}
+/* A planet without rings: a shaded ball in its own colour. */
+.solar-info-card__badge:empty {
+  background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--badge, var(--ic-glow)) 35%, #fff) 0 12%, var(--badge, var(--ic-glow)) 48%, color-mix(in srgb, var(--badge, var(--ic-glow)) 50%, #0c1430) 100%);
+}
+.solar-system aside.solar-info-card .solar-info-card__eyebrow {
+  width: fit-content; max-width: 100%; margin: 0 0 3px; padding: 1px 10px; border-radius: 999px; box-sizing: border-box;
+  font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; background: var(--ic-well);
+}
+.solar-system aside.solar-info-card h2 { font-size: 26px; line-height: 1.1; margin: 0; }
+.solar-system aside.solar-info-card .solar-info-card__close {
+  flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; font-size: 26px; line-height: 1; padding: 0;
+  background: var(--ic-well); color: var(--ic-ink); box-shadow: 0 4px 0 var(--ic-edge);
+}
+
+/* The first sentence glows on the cockpit screen. */
+.solar-system aside.solar-info-card .solar-info-card__summary {
+  padding: 12px 14px; border-radius: 20px; font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--ic-screen-ink);
+  background: radial-gradient(130% 120% at 50% 0%, color-mix(in srgb, var(--ic-glow) 22%, var(--ic-screen)), var(--ic-screen) 65%);
+  box-shadow: 0 0 0 4px var(--ic-console), 0 0 0 6px var(--ic-edge), inset 0 0 22px color-mix(in srgb, var(--ic-glow) 28%, transparent);
+  margin: 4px 6px 2px;
+}
+.solar-system aside.solar-info-card .solar-info-card__honesty { font-size: 14px; font-style: normal; font-weight: 600; opacity: .85; }
+
+/* Sections: each heading is a chunky key; the open one lights up. */
+.solar-system aside.solar-info-card .world-sections { gap: 8px; }
+.solar-system aside.solar-info-card .world-section { border-top: 0; }
+.solar-system aside.solar-info-card .world-section__toggle {
+  min-height: 52px; padding: 6px 8px 6px 14px; border-radius: 18px; font-size: 17px;
+  background: var(--ic-well); box-shadow: 0 4px 0 var(--ic-edge); transition: transform .08s ease-out, box-shadow .08s ease-out;
+}
+.solar-system aside.solar-info-card .world-section__toggle:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ic-edge); }
+.solar-system aside.solar-info-card .world-section__toggle[aria-expanded="true"] { background: var(--ic-glow); color: var(--ic-on); box-shadow: 0 4px 0 color-mix(in srgb, var(--ic-glow) 55%, #1f1b3d); }
+.solar-system aside.solar-info-card .world-section__toggle > span:last-child {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-size: 24px; font-weight: 800; background: var(--ic-console); color: var(--ic-ink);
+}
+.solar-system aside.solar-info-card .world-section__toggle:focus-visible { outline: 4px solid var(--ic-glow); outline-offset: 3px; border-radius: 18px; }
+.solar-system aside.solar-info-card .world-section__content { padding: 12px 6px 4px; font-size: 16px; line-height: 1.5; }
+/* Sections inside Look closer sit a little lower and lighter. */
+.solar-system aside.solar-info-card .world-section__content .world-section__toggle { min-height: 48px; font-size: 16px; background: var(--ic-console); box-shadow: 0 3px 0 var(--ic-edge); }
+
+/* Discover: colourful tags, number tiles, then facts with star bullets. */
+.solar-system aside.solar-info-card .solar-info-card__meta { gap: 6px; margin: 0 0 10px; }
+.solar-system aside.solar-info-card .solar-info-card__meta span {
+  padding: 3px 10px; border: 0; border-radius: 999px; font-size: 14px; font-weight: 700; background: color-mix(in srgb, var(--ic-gold) 40%, var(--ic-console));
+}
+.solar-system aside.solar-info-card .solar-info-card__meta span + span { background: color-mix(in srgb, var(--ic-glow) 35%, var(--ic-console)); }
+.solar-system aside.solar-info-card .solar-info-card__stats { display: grid; gap: 6px; font-size: 15px; }
+.solar-system aside.solar-info-card .solar-info-card__stats li { padding: 6px 10px; border-radius: 14px; background: var(--ic-well); }
+.solar-system aside.solar-info-card .solar-info-card__stats span { opacity: .85; }
+.solar-system aside.solar-info-card .world-section__content ul:not(.solar-info-card__stats) { display: grid; gap: 8px; padding-left: 0; list-style: none; font-size: 16px; }
+.solar-system aside.solar-info-card .world-section__content ul:not(.solar-info-card__stats) > li { position: relative; padding-left: 28px; }
+.solar-system aside.solar-info-card .world-section__content ul:not(.solar-info-card__stats) > li::before {
+  content: ''; position: absolute; left: 2px; top: .2em; width: 18px; height: 18px; background: var(--ic-gold);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.solar-system aside.solar-info-card .solar-info-card__more-facts summary { width: fit-content; min-height: 44px; margin-top: 8px; padding: 0 14px; border-radius: 999px; background: var(--ic-well); box-shadow: 0 3px 0 var(--ic-edge); }
+
+/* Every button in the card is a chunky key. */
+.solar-system aside.solar-info-card .solar-info-card__tour-button,
+.solar-system aside.solar-info-card .planet-play button,
+.solar-system aside.solar-info-card .moon-phase button,
+.solar-system aside.solar-info-card .solar-aurora-card button {
+  min-height: 48px; padding: 6px 14px; border: 0; border-radius: 16px; font-weight: 700; font-size: 15px;
+  background: var(--ic-well); color: var(--ic-ink); box-shadow: 0 4px 0 var(--ic-edge); cursor: pointer;
+  transition: transform .08s ease-out, box-shadow .08s ease-out;
+}
+.solar-system aside.solar-info-card .solar-info-card__tour-button:active,
+.solar-system aside.solar-info-card .planet-play button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ic-edge); }
+.solar-system aside.solar-info-card .planet-play button[aria-pressed="true"] { background: var(--ic-glow); color: var(--ic-on); }
+.solar-system aside.solar-info-card select {
+  min-height: 48px; border: 0; border-radius: 16px; padding: 6px 12px; font: inherit; font-size: 16px; font-weight: 700;
+  background: var(--ic-well); color: var(--ic-ink); box-shadow: 0 4px 0 var(--ic-edge);
+}
+.solar-system aside.solar-info-card .moon-phase p, .solar-system aside.solar-info-card .solar-aurora-card p { font-size: 16px; }
+
+/* Tour buttons: back, replay and sound as keys; Next is the big green one. */
+.solar-system aside.solar-info-card .solar-info-card__navigation { gap: 8px; }
+.solar-system aside.solar-info-card .solar-info-card__navigation button {
+  min-height: 56px; border: 0; border-radius: 18px; font-size: 24px; font-weight: 800;
+  background: var(--ic-well); color: var(--ic-ink); box-shadow: 0 4px 0 var(--ic-edge);
+}
+.solar-system aside.solar-info-card .solar-info-card__navigation button:last-child { flex: 1.6; background: var(--ic-go); color: var(--ic-on); box-shadow: 0 5px 0 color-mix(in srgb, var(--ic-go) 55%, #1f1b3d); }
+.solar-system aside.solar-info-card .solar-info-card__navigation button:disabled { opacity: .4; box-shadow: none; }
+
+@media (max-width: 380px) {
+  .solar-system aside.solar-info-card h2 { font-size: 22px; }
+  .solar-info-card__badge { width: 44px; height: 44px; font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solar-system aside.solar-info-card .world-section__toggle, .solar-system aside.solar-info-card .solar-info-card__tour-button, .solar-system aside.solar-info-card .planet-play button { transition: none; }
+}

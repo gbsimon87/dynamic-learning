@@ -10,6 +10,17 @@ import './SolarFlightControls.css';
 
 const help = systemPhrase => `Use the joystick or arrow keys or W A S D to steer. Hold GO or Space to fly and Turbo or Shift to boost; let go to slow down. Press C to switch camera view. Once you have tried for a while, Where to? and Hint can point the rocket for you. In the asteroid belt, bumping a rock just wobbles the rocket. Turbo slows near destinations. The sizes and distances in ${systemPhrase} are compressed.`;
 const LOCKED_HELP = 'Read the clue and try first — help is coming!';
+// Line icons drawn in the text colour, so they suit both themes (as in Space Arithmetic).
+const GLYPHS = {
+  planet: <><circle cx="12" cy="12" r="5" /><path d="M4.5 15.5C2 17.6 1.6 19.3 2.6 20c1.6 1.1 6.4-1 11-4.6s7.6-7.8 6.8-9.6c-.5-1-2.3-1-4.9.2" /></>,
+  speaker: <><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></>,
+  up: <path d="M5 15l7-7 7 7" />,
+  down: <path d="M5 9l7 7 7-7" />,
+  home: <><path d="M4 11.5 12 5l8 6.5" /><path d="M6.5 10v9h11v-9" /></>,
+};
+const Glyph = ({ name }) => <svg className="solar-flight__glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{GLYPHS[name]}</svg>;
+// Each adventure wears its own candy colour, in list order.
+const TONES = 5;
 /**
  * `clues`, `chapters`, `badges`, `startName`, `systemName` and `systemPhrase`
  * come from the system definition. `onHome` (away from home) flies home by
@@ -113,12 +124,18 @@ export default function SolarFlightControls({ api, bodies, view, clues, chapters
     {view?.trip && <SolarTripHud trip={view.trip} onTurnBack={() => { release(); api?.turnBack(); root.current?.focus(); }} />}
     <div className={`solar-flight__top${hudCollapsed ? ' is-collapsed' : ''}`} ref={hud}>
       <header className="solar-flight__header">
-        <button onClick={onClose} disabled={handingOver} aria-label={`Back to ${systemName}`}>←</button>
-        <div><strong>Space explorer</strong><span>{clue ? `${chapter?.icon ?? '🚀'} ${chapter?.name ?? ''} · Clue ${round.index + 1} / ${round.deck.length}` : chapterDone ? 'Adventure complete' : 'Choose an adventure'}</span></div>
-        <span className="solar-flight__stars" aria-label={`${stars} stars earned`}>⭐ {stars}</span>
-        {onHome && !view?.trip && <button className="solar-flight__home" aria-label={`Fly home to ${homePhrase}`} title={`Fly home to ${homePhrase}`} onClick={() => { release(); onHome(); root.current?.focus(); }}>🏠</button>}
-        {clue && <button className="solar-flight__read-aloud" aria-label="Read clue" title="Read clue" onClick={() => { if (!isMuted()) speak(`${clue.clue}${hint ? ` ${clue.hint}` : ''}`); }}>🔊</button>}
-        <button className="solar-flight__panel-toggle" aria-label={hudCollapsed ? 'Expand flight panel' : 'Collapse flight panel'} title={hudCollapsed ? 'Expand flight panel' : 'Collapse flight panel'} aria-expanded={!hudCollapsed} aria-controls="solar-flight-details" onClick={() => setHudCollapsed(value => !value)}>{hudCollapsed ? '⌄' : '⌃'}</button>
+        {/* The way out is a planet (back to the system view), never a "back" arrow. */}
+        <button className="solar-flight__exit" onClick={onClose} disabled={handingOver} aria-label={`Back to ${systemName}`} title={`Back to ${systemName}`}><Glyph name="planet" /></button>
+        <div className="solar-flight__title">
+          <strong><span className="solar-flight__badge" aria-hidden="true">{clue || chapterDone ? chapter?.icon ?? '🚀' : '🚀'}</span>{clue || chapterDone ? chapter?.name ?? 'Space explorer' : 'Space explorer'}</strong>
+          {clue ? <span className="solar-flight__pips" role="img" aria-label={`Clue ${round.index + 1} of ${round.deck.length}`}>
+            {round.deck.map((step, i) => <i key={step.id} className={i < round.index ? 'is-done' : i === round.index ? 'is-now' : undefined} />)}
+          </span> : <span>{chapterDone ? 'Adventure complete' : 'Choose an adventure'}</span>}
+        </div>
+        <span className="solar-flight__stars" aria-label={`${stars} stars earned`}><span aria-hidden="true">⭐</span> {stars}</span>
+        {onHome && !view?.trip && <button className="solar-flight__home" aria-label={`Fly home to ${homePhrase}`} title={`Fly home to ${homePhrase}`} onClick={() => { release(); onHome(); root.current?.focus(); }}><Glyph name="home" /></button>}
+        {clue && <button className="solar-flight__read-aloud" aria-label="Read clue" title="Read clue" onClick={() => { if (!isMuted()) speak(`${clue.clue}${hint ? ` ${clue.hint}` : ''}`); }}><Glyph name="speaker" /></button>}
+        <button className="solar-flight__panel-toggle" aria-label={hudCollapsed ? 'Expand flight panel' : 'Collapse flight panel'} title={hudCollapsed ? 'Expand flight panel' : 'Collapse flight panel'} aria-expanded={!hudCollapsed} aria-controls="solar-flight-details" onClick={() => setHudCollapsed(value => !value)}><Glyph name={hudCollapsed ? 'down' : 'up'} /></button>
       </header>
       <SolarCameraChoices value={cameraView} onChange={changeCameraView} compact={hudCollapsed} />
       <SolarOrbitControl name={view?.orbitPlanet?.name} active={view?.orbiting} reducedMotion={view?.orbitSteady}
@@ -126,7 +143,7 @@ export default function SolarFlightControls({ api, bodies, view, clues, chapters
         onLeave={() => { api?.leaveOrbit(); root.current?.focus(); }} />
       <div className="solar-flight__details" id="solar-flight-details" hidden={hudCollapsed}>
       {!clue && !chapterDone && <div className="solar-flight__chapters">
-        <p>Choose an adventure. Each one has about five things to find.</p>
+        <p>Pick an adventure. Each one has about five things to find.</p>
         <ChapterList chapters={chapters} finished={finished} suggested={finished.length === 0 ? chapters[0]?.id : null} onChoose={startChapter} />
       </div>}
       {chapterDone && <div className="solar-flight__chapter-done" role="status">
@@ -138,7 +155,7 @@ export default function SolarFlightControls({ api, bodies, view, clues, chapters
         <ChapterList chapters={chapters.filter(c => c.id !== chapterDone)} finished={finished} onChoose={startChapter} />
       </div>}
       {clue && (round.solved ? <div className="solar-flight__reward" key={clue.id} role="status" ref={reward} tabIndex={-1}>
-        <strong>✅ You found {targetName}!</strong><p>⭐ +1 star</p>
+        <strong>✅ You found {targetName}!</strong><p className="solar-flight__plus-star">⭐ +1 star</p>
         {newBadge && <p>{newBadge.icon} New badge: <strong>{newBadge.name}</strong></p>}
         <details open><summary>What did you discover?</summary><p>{clue.fact}</p>
           <button onClick={() => { if (!isMuted()) speak(`You found ${targetName}! You earned one star. ${clue.fact}`); }}>Read discovery</button>
@@ -148,19 +165,19 @@ export default function SolarFlightControls({ api, bodies, view, clues, chapters
           <div className="solar-flight__answers">{options.map(option => <button key={option}
             className={answer && option === clue.question.answer ? 'is-right' : answer === option ? 'is-chosen' : undefined}
             aria-pressed={answer === option} disabled={Boolean(answer)}
-            onClick={() => dispatch({ type: 'answer', stepId: clue.id, choice: option })}>{option}</button>)}</div>
+            onClick={() => dispatch({ type: 'answer', stepId: clue.id, choice: option })}>{option}{answer && option === clue.question.answer && <span aria-hidden="true"> ✓</span>}</button>)}</div>
           {answer && <p className="solar-flight__answer-note" role="status">{answer === clue.question.answer ? `Yes! ${clue.question.why}` : `Not quite — it’s “${clue.question.answer}”. ${clue.question.why}`}</p>}
           <button onClick={readQuestion}>Read question</button>
         </div>}
       </div> : <>
-        <p className="solar-flight__clue">{clue.clue}</p>
+        <div className="solar-flight__screen"><span className="solar-flight__clue-tag" aria-hidden="true">🔎 Find</span><p className="solar-flight__clue">{clue.clue}</p></div>
         {round.index === 0 && chapter?.honesty && <p className="solar-flight__honesty">{chapter.honesty}</p>}
       </>)}
       {clue && !round.solved && <>
         <nav className="solar-flight__tools" aria-label="Flight tools">
-          <button aria-expanded={panel === 'destination'} aria-controls="flight-destination" onClick={() => setPanel(panel === 'destination' ? null : 'destination')}>🧭 Where to?</button>
-          <button aria-expanded={panel === 'hint'} aria-controls="flight-hint" onClick={() => { setHint(true); if (hintOpened.token !== goalToken) { setHintOpened({ token: goalToken, at: Date.now() }); setNow(Date.now()); } setPanel(panel === 'hint' ? null : 'hint'); }}>💡 Hint</button>
-          <button aria-expanded={panel === 'extras'} aria-controls="flight-extras" onClick={() => setPanel(panel === 'extras' ? null : 'extras')}>☰ More</button>
+          <button aria-expanded={panel === 'destination'} aria-controls="flight-destination" onClick={() => setPanel(panel === 'destination' ? null : 'destination')}><span aria-hidden="true">🧭</span> Where to?</button>
+          <button aria-expanded={panel === 'hint'} aria-controls="flight-hint" onClick={() => { setHint(true); if (hintOpened.token !== goalToken) { setHintOpened({ token: goalToken, at: Date.now() }); setNow(Date.now()); } setPanel(panel === 'hint' ? null : 'hint'); }}><span aria-hidden="true">💡</span> Hint</button>
+          <button aria-expanded={panel === 'extras'} aria-controls="flight-extras" onClick={() => setPanel(panel === 'extras' ? null : 'extras')}><span aria-hidden="true">📖</span> More</button>
         </nav>
         {panel === 'hint' && <div className="solar-flight__panel" id="flight-hint"><p>{clue.hint}</p>
           <button disabled={!helpState.unlocked} onClick={() => { release(); setDestination(clue.target); setPanel(null); api?.face(clue.target); root.current?.focus(); }}>Help me steer</button>
@@ -184,7 +201,13 @@ export default function SolarFlightControls({ api, bodies, view, clues, chapters
         {chapters.length > 1 && clue && <button onClick={() => { release(); setPanel(null); choose(); }}>Choose another adventure</button>}
         <button disabled={handingOver} onClick={() => { release(); api?.home(); root.current?.focus(); }}>Back to {startName}</button>
         <button onClick={() => { if (!isMuted()) speak(help(systemPhrase)); }}>Read aloud</button>
-        <p>Desktop: arrows / WASD steer · hold Space to fly · hold Shift to boost · C switches camera view. Touch: joystick steers · hold GO to fly · Turbo boosts. Sizes and distances are compressed; travel speed is pretend.</p>
+        <ul className="solar-flight__keys solar-flight__guidance--keyboard" aria-label="Keys">
+          <li><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> steer</li><li><kbd>Space</kbd> fly</li><li><kbd>Shift</kbd> Turbo</li><li><kbd>C</kbd> camera</li>
+        </ul>
+        <ul className="solar-flight__keys solar-flight__guidance--touch" aria-label="Touch controls">
+          <li><span aria-hidden="true">🕹</span> joystick steers</li><li><span aria-hidden="true">🟢</span> hold GO to fly</li><li><span aria-hidden="true">⚡</span> Turbo goes faster</li>
+        </ul>
+        <p className="solar-flight__honesty">Sizes and distances are squashed to fit, and the speed is pretend.</p>
       </div>}
       {clue && (round.solved || panel === 'extras') && <button className="solar-flight__next" onClick={() => {
         release(); stopNarration(); hud.current?.scrollTo({ top: 0 }); setHint(false); setDestination(''); setPanel(null);
@@ -199,8 +222,8 @@ export default function SolarFlightControls({ api, bodies, view, clues, chapters
 }
 
 function ChapterList({ chapters, finished, suggested = null, onChoose }) {
-  return <ul className="solar-flight__chapter-list">{chapters.map(chapter => <li key={chapter.id}>
-    <button className={chapter.id === suggested ? 'is-suggested' : undefined} onClick={() => onChoose(chapter)}>
+  return <ul className="solar-flight__chapter-list">{chapters.map((chapter, i) => <li key={chapter.id}>
+    <button className={chapter.id === suggested ? 'is-suggested' : undefined} data-tone={i % TONES} onClick={() => onChoose(chapter)}>
       <span className="solar-flight__chapter-icon" aria-hidden="true">{chapter.icon}</span>
       <span><strong>{chapter.name}</strong>{finished.includes(chapter.id) && <span aria-label="finished"> ✓</span>}
         {chapter.id === suggested && <em> · Start here</em>}<small>{chapter.promise}</small></span>

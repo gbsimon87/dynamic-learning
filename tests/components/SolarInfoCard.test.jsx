@@ -146,3 +146,15 @@ test('the last tour stop uses the system\'s finish label', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Finish the tour' }));
   expect(api.next).toHaveBeenCalled();
 });
+
+test('the badge shows what kind of world it is: 🌍 home, 🪐 only for rings, a coloured ball otherwise', () => {
+  const badge = () => document.querySelector('.solar-info-card__badge');
+  const { rerender } = render(<SolarInfoCard body={earth} tour={tour} api={api} sceneApiRef={sceneApiRef} onClose={() => {}} />);
+  expect(badge().textContent).toBe('🌍');
+  rerender(<SolarInfoCard body={homeInfo('Saturn')} tour={tour} api={api} sceneApiRef={sceneApiRef} onClose={() => {}} />);
+  expect(badge().textContent).toBe('🪐');
+  rerender(<SolarInfoCard body={homeInfo('Mercury')} tour={tour} api={api} sceneApiRef={sceneApiRef} onClose={() => {}} />);
+  expect(badge().textContent).toBe('');
+  expect(badge().style.getPropertyValue('--badge')).toMatch(/^#[0-9a-f]{6}$/);
+  expect(badge().getAttribute('aria-hidden')).toBe('true');
+});

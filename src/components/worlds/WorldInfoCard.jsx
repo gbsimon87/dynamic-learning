@@ -18,7 +18,7 @@ export default function WorldInfoCard({ discovery, baseClass = 'world-card', orb
   const css = part => `${baseClass}__${part}`;
   return <aside className={`${baseClass}${tour.active ? ` ${baseClass}--tour` : ''}`} aria-label={`${name} information`}>
     <div className={css('header')}>
-      <div><span className={css('eyebrow')}>{discovery.eyebrow}</span><h2>{name}</h2></div>
+      <div>{discovery.icon != null && <span className={css('badge')} style={discovery.badgeStyle} aria-hidden="true">{discovery.icon}</span>}<span className={css('eyebrow')}>{discovery.eyebrow}</span><h2>{name}</h2></div>
       <button type="button" className={css('close')} aria-label={`Hide ${name} information`} onClick={onClose}>×</button>
     </div>
     {orbiting && <button type="button" className={css('tour-button')} aria-expanded={detailsVisible}

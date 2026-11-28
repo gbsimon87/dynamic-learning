@@ -9,6 +9,18 @@ import { EARTH_DAY_NIGHT_LINE } from './earthDayNight.js';
 import { playFor } from './planetPlay.js';
 import { isMuted } from '../../../components/celebration/sound/player.js';
 import { speak } from '../../../utils/speech.js';
+import { PLANET_LOOKS } from './solarArithmeticFx.js';
+import './SolarInfoCard.css';
+
+// A big picture badge beside the name, so a child sees what kind of world it
+// is. Only ringed planets get 🪐; other planets are a plain ball in their own
+// colour (the fly-by colours), or the screen glow in other systems.
+const iconFor = body => body.isHomeWorld ? '🌍' : body.kind === 'star' ? '☀️' : body.kind === 'moon' ? '🌙'
+  : body.kind === 'comet' ? '☄️' : body.kind === 'region' ? '🪨' : body.sections?.rings ? '🪐' : '';
+const badgeStyleFor = body => {
+  const colour = PLANET_LOOKS[body.name]?.colour;
+  return colour === undefined ? undefined : { '--badge': `#${colour.toString(16).padStart(6, '0')}` };
+};
 
 export default function SolarInfoCard({ body, tour, api, sceneApiRef, onClose, orbiting = false }) {
   const read = text => { if (!isMuted() && !(tour.active && tour.muted)) speak(text); };
@@ -17,6 +29,8 @@ export default function SolarInfoCard({ body, tour, api, sceneApiRef, onClose, o
   const sections = body.sections ?? {};
   const discovery = {
     ...body,
+    icon: iconFor(body),
+    badgeStyle: badgeStyleFor(body),
     eyebrow: tour.active ? `Tour stop ${tour.index + 1} of ${tour.total}` : body.kind === 'moon' ? `Moon of ${body.parentName}` : body.classification,
     factsNoun: body.kind === 'moon' ? 'moon' : body.kind === 'star' ? 'star' : 'planet',
     meta: [body.classification, body.moonSummary],

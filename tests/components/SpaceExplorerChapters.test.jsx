@@ -33,7 +33,8 @@ test('the picker offers every chapter, suggests the first, and starting one sets
   expect(goal()).toEqual([null, null]);
   expect(screen.queryByRole('button', { name: /Where to/ })).toBeNull();
   choose('Asteroid-belt run');
-  expect(screen.getByText(/☄️ Asteroid-belt run · Clue 1 \/ 5/)).toBeTruthy();
+  expect(document.querySelector('.solar-flight__title').textContent).toContain('☄️Asteroid-belt run');
+  expect(screen.getByLabelText('Clue 1 of 5')).toBeTruthy();
   expect(screen.getByText(/mostly empty space/)).toBeTruthy();
   expect(goal()[0]).toBeTruthy();
 });
@@ -115,7 +116,8 @@ test('closing and reopening the panel keeps the chapter, its progress and finish
   unmount();
   const again = render(<SolarFlightControls {...HOME} session={session} />);
   expect(screen.getByLabelText('1 stars earned')).toBeTruthy();
-  expect(screen.getByText(/🪐 Giant planets · Clue 1/)).toBeTruthy();
+  expect(document.querySelector('.solar-flight__title').textContent).toContain('🪐Giant planets');
+  expect(screen.getByLabelText(/^Clue 1 of/)).toBeTruthy();
   for (let i = 0; i < 6; i++) {
     const next = screen.queryByRole('button', { name: /Next clue|Keep going|Finish adventure/ });
     if (!next) break;
@@ -130,7 +132,8 @@ test('closing and reopening the panel keeps the chapter, its progress and finish
   expect(screen.getByText('🎉 Giant planets complete!')).toBeTruthy();
   expect(screen.queryAllByLabelText('finished')).toHaveLength(0); // the finished chapter is not in the "another" list
   fireEvent.click(screen.getByRole('button', { name: /Rocky planets/ }));
-  expect(screen.getByText(/🪨 Rocky planets · Clue 1/)).toBeTruthy();
+  expect(document.querySelector('.solar-flight__title').textContent).toContain('🪨Rocky planets');
+  expect(screen.getByLabelText(/^Clue 1 of/)).toBeTruthy();
 });
 
 test('More offers another adventure, which returns to the picker and keeps the stars', () => {
