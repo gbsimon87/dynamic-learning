@@ -1,32 +1,121 @@
+/* Space missions in the toy-cockpit style: a chunky launcher with a gold stamp
+   count, the active mission on a glowing screen strip, and a stamp card where
+   each world is a big round stamp, grey and dashed until it is collected.
+   Colours come from the --*-space-* tokens. */
+.solar-missions, .solar-missions-dialog {
+  --ms-console: var(--light-space-console); --ms-edge: var(--light-space-console-edge); --ms-well: var(--light-space-well);
+  --ms-ink: var(--light-space-ink); --ms-screen: var(--light-space-screen); --ms-screen-ink: var(--light-space-screen-ink);
+  --ms-glow: var(--light-space-glow); --ms-gold: var(--light-space-gold); --ms-on: var(--light-space-mode-ink); --ms-go: var(--light-space-share);
+  --ms-tone-0: var(--light-space-blast); --ms-tone-1: var(--light-space-collect); --ms-tone-2: var(--light-space-balance);
+  --ms-tone-3: var(--light-space-share); --ms-tone-4: var(--light-space-glow);
+  color: var(--ms-ink);
+}
+body.dark .solar-missions, body.dark .solar-missions-dialog {
+  --ms-console: var(--dark-space-console); --ms-edge: var(--dark-space-console-edge); --ms-well: var(--dark-space-well);
+  --ms-ink: var(--dark-space-ink); --ms-screen: var(--dark-space-screen); --ms-screen-ink: var(--dark-space-screen-ink);
+  --ms-glow: var(--dark-space-glow); --ms-gold: var(--dark-space-gold); --ms-on: var(--dark-space-mode-ink); --ms-go: var(--dark-space-share);
+  --ms-tone-0: var(--dark-space-blast); --ms-tone-1: var(--dark-space-collect); --ms-tone-2: var(--dark-space-balance);
+  --ms-tone-3: var(--dark-space-share); --ms-tone-4: var(--dark-space-glow);
+  color: var(--ms-ink);
+}
 .solar-missions { position: absolute; left: 12px; bottom: 12px; z-index: 8; max-width: min(440px, calc(100% - 80px)); }
 .solar-missions[hidden] { display: none; }
-.solar-missions, .solar-missions-dialog { color: var(--light-text); }
-.solar-missions button, .solar-missions__task, .solar-missions-dialog { background: var(--light-bg); }
-body.dark .solar-missions, body.dark .solar-missions-dialog { color: var(--dark-text); }
-body.dark .solar-missions button, body.dark .solar-missions__task, body.dark .solar-missions-dialog { background: var(--dark-bg); }
-.solar-missions button, .solar-missions-dialog button { min-height: 48px; min-width: 48px; border: 1px solid currentColor; border-radius: 12px; padding: 8px 12px; color: inherit; background: var(--light-bg); font: inherit; cursor: pointer; }
-body.dark .solar-missions-dialog button { background: var(--dark-bg); }
-.solar-missions button:focus-visible, .solar-missions-dialog button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.solar-missions__task { display: flex; gap: 6px; align-items: center; border-radius: 12px; padding: 8px; margin-top: 6px; font-size: .9rem; line-height: 1.4; }
-.solar-missions-dialog { width: min(620px, 94vw); line-height: 1.5; }
-.solar-missions-dialog__list { display: grid; gap: 12px; }
-.solar-missions-dialog article { padding: 12px; border: 1px solid currentColor; border-radius: 12px; }
-.solar-missions-dialog article button { margin: 4px; }
+.solar-missions__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.solar-missions__glyph { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; display: block; margin: auto; }
+
+/* Every button is a chunky toy key. */
+.solar-missions button, .solar-missions-dialog button {
+  min-height: 48px; min-width: 48px; border: 0; border-radius: 16px; padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer;
+  background: var(--ms-well); color: var(--ms-ink); box-shadow: 0 4px 0 var(--ms-edge); transition: transform .08s ease-out, box-shadow .08s ease-out;
+}
+.solar-missions button:active, .solar-missions-dialog button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ms-edge); }
+.solar-missions button:focus-visible, .solar-missions-dialog button:focus-visible { outline: 4px solid var(--ms-glow); outline-offset: 3px; }
+
+/* The launcher: console plastic with a gold stamp count. */
+.solar-missions .solar-missions__launcher {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 8px 6px 14px; border-radius: 20px; font-size: 17px;
+  background: var(--ms-console); border: 3px solid var(--ms-edge); box-shadow: 0 5px 0 var(--ms-edge), 0 10px 22px rgb(3 4 26 / .45);
+}
+.solar-missions__count { padding: 2px 10px; border-radius: 999px; font-weight: 800; background: var(--ms-screen); color: var(--ms-screen-ink); box-shadow: inset 0 0 0 2px var(--ms-gold); }
+
+/* The active mission: a glowing screen strip; gold once found. */
+.solar-missions__task {
+  display: flex; gap: 8px; align-items: center; margin-top: 10px; padding: 8px 8px 8px 14px; border-radius: 20px;
+  font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--ms-screen-ink);
+  background: radial-gradient(130% 140% at 50% 0%, color-mix(in srgb, var(--ms-glow) 22%, var(--ms-screen)), var(--ms-screen) 65%);
+  box-shadow: 0 0 0 4px var(--ms-console), 0 0 0 6px var(--ms-edge), 0 10px 22px rgb(3 4 26 / .4);
+}
+.solar-missions__task > span { flex: 1; }
+.solar-missions__task.is-found { background: radial-gradient(130% 140% at 50% 0%, color-mix(in srgb, var(--ms-gold) 35%, var(--ms-screen)), var(--ms-screen) 70%); }
+.solar-missions__task button { flex: 0 0 48px; padding: 0; border-radius: 50%; background: rgb(255 255 255 / .14); color: var(--ms-screen-ink); box-shadow: 0 3px 0 rgb(0 0 0 / .4); }
+
+/* The dialog: console plastic. */
+.ui-dialog-panel.solar-missions-dialog {
+  width: min(460px, calc(100vw - 24px)); min-height: 0; max-height: calc(100dvh - 24px); margin: auto 0; padding: 16px; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 10px; line-height: 1.4;
+  background: var(--ms-console); border: 3px solid var(--ms-edge); border-radius: 26px;
+  box-shadow: 0 6px 0 var(--ms-edge), 0 20px 44px rgb(3 4 26 / .55);
+}
+.solar-missions-dialog .ui-dialog-close { border-radius: 50%; font-size: 24px; }
+.solar-missions-dialog header { display: flex; align-items: center; gap: 12px; padding-right: 52px; }
+.solar-missions-dialog__badge {
+  flex: 0 0 auto; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; font-size: 30px;
+  background: var(--ms-gold); box-shadow: 0 4px 0 color-mix(in srgb, var(--ms-gold) 60%, #1f1b3d);
+}
+.solar-missions-dialog h2 { margin: 0; font-size: 26px; line-height: 1.1; }
+.solar-missions-dialog__eyebrow { display: block; margin-top: 2px; font-size: 15px; font-weight: 600; opacity: .85; }
+.solar-missions-dialog__intro { margin: 0; font-size: 16px; font-weight: 800; }
+.solar-missions-dialog__list { min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 12px; padding: 4px 4px 8px; }
+
+/* The stamp card: three across, each a round stamp with its name. */
+.solar-missions-dialog__stamps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.solar-missions-dialog .solar-missions-stamp {
+  --tone: var(--ms-tone-0); position: relative; display: grid; justify-items: center; gap: 6px; width: 100%; height: 100%; padding: 10px 4px; border-radius: 20px;
+  font-size: 14px; line-height: 1.2;
+}
+.solar-missions-stamp[data-tone="1"] { --tone: var(--ms-tone-1); }
+.solar-missions-stamp[data-tone="2"] { --tone: var(--ms-tone-2); }
+.solar-missions-stamp[data-tone="3"] { --tone: var(--ms-tone-3); }
+.solar-missions-stamp[data-tone="4"] { --tone: var(--ms-tone-4); }
+.solar-missions-stamp__face {
+  display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; font-size: 30px; box-sizing: border-box;
+  border: 3px dashed color-mix(in srgb, currentColor 40%, transparent); filter: grayscale(1); opacity: .6;
+}
+.solar-missions-stamp.is-done .solar-missions-stamp__face {
+  border: 4px solid var(--tone); filter: none; opacity: 1;
+  background: color-mix(in srgb, var(--tone) 30%, var(--ms-console)); box-shadow: 0 0 0 3px var(--ms-console), 0 0 0 5px var(--tone);
+}
+.solar-missions-stamp__tick {
+  position: absolute; top: 4px; right: 6px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  font-size: 15px; font-weight: 900; background: var(--ms-go); color: var(--ms-on);
+}
+.solar-missions-dialog .solar-missions-stamp[aria-expanded="true"] { background: var(--ms-glow); color: var(--ms-on); box-shadow: 0 4px 0 color-mix(in srgb, var(--ms-glow) 55%, #1f1b3d); }
+.solar-missions-stamp[aria-expanded="true"] .solar-missions-stamp__face { opacity: 1; filter: none; border-color: var(--ms-on); }
+
+/* The chosen stamp's clue on a glowing screen, then Hear and the big Try key. */
+.solar-missions-dialog__detail { display: grid; gap: 10px; }
+.solar-missions-dialog__clue {
+  margin: 4px 6px 0; padding: 12px 14px; border-radius: 20px; font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--ms-screen-ink);
+  background: radial-gradient(130% 120% at 50% 0%, color-mix(in srgb, var(--ms-glow) 22%, var(--ms-screen)), var(--ms-screen) 65%);
+  box-shadow: 0 0 0 4px var(--ms-console), 0 0 0 6px var(--ms-edge), inset 0 0 22px color-mix(in srgb, var(--ms-glow) 28%, transparent);
+}
+.solar-missions-dialog__actions { display: flex; gap: 8px; }
+.solar-missions-dialog__actions button:first-child { flex: 0 0 56px; padding: 0; border-radius: 50%; }
+.solar-missions-dialog .solar-missions-dialog__actions button:last-child {
+  min-height: 56px; font-size: 18px; background: var(--ms-go); color: var(--ms-on); box-shadow: 0 5px 0 color-mix(in srgb, var(--ms-go) 55%, #1f1b3d);
+}
+.solar-missions-dialog .solar-missions-dialog__about { justify-self: start; font-size: 15px; }
+.solar-missions-dialog .solar-missions-dialog__about[aria-expanded="true"] { background: var(--ms-glow); color: var(--ms-on); }
+.solar-missions-dialog__about-text { margin: 0; padding: 10px 12px; border-radius: 16px; background: var(--ms-well); font-size: 15px; }
+
+@media (max-width: 380px) {
+  .solar-missions-stamp__face { width: 50px; height: 50px; font-size: 26px; }
+  .solar-missions-dialog h2 { font-size: 22px; }
+}
 @media (max-width: 719px) {
   .solar-system:has(.solar-missions:not([hidden])) .solar-info-card:not(.solar-info-card--tour) {
     bottom: calc(var(--solar-mission-height, 180px) + 24px);
     max-height: 48%;
   }
 }
-.ui-dialog-panel.solar-missions-dialog { width: min(440px, calc(100vw - 24px)); min-height: 0; max-height: calc(100dvh - 24px); margin: auto 0; padding: 16px; border-radius: 16px; display: flex; flex-direction: column; gap: 8px; background: var(--light-panel); line-height: 1.4; }
-body.dark .ui-dialog-panel.solar-missions-dialog { background: var(--dark-panel); }
-.solar-missions-dialog header { padding-right: 42px; }
-.solar-missions-dialog h2 { margin: 0; font-size: 22px; }
-.solar-missions-dialog__eyebrow { font-size: 12px; opacity: .75; }
-.solar-missions-dialog__intro { margin: 0; font-size: 14px; }
-.solar-missions-dialog__progress { display: flex; align-items: center; gap: 10px; font-size: 13px; }
-.solar-missions-dialog__progress progress { flex: 1; min-width: 0; height: 8px; accent-color: currentColor; }
-.solar-missions-dialog__list { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-.solar-missions-dialog .world-section__toggle { padding: 4px 2px; border: 0; border-radius: 0; background: transparent; }
-.solar-missions-dialog__actions { display: flex; gap: 6px; }
-.solar-missions-dialog__actions button:last-child { flex: 1; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .solar-missions button, .solar-missions-dialog button { transition: none; } }

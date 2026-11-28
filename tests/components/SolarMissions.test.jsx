@@ -27,6 +27,9 @@ test('loads stamps from earlier visits and offers replay', () => {
   localStorage.setItem(MISSION_KEY, JSON.stringify({ version: 1, completed: ['red'] }));
   render(<SolarMissions enabled body={null} onStart={vi.fn()} onOpen={vi.fn()} />);
   fireEvent.click(screen.getByRole('button', { name: /Missions 1\/6/ }));
+  // A collected stamp says so; the others are still to find.
+  expect(screen.getByRole('button', { name: 'Red planet collected' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Bright rings' })).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: /Red planet/ }));
   expect(screen.getByRole('button', { name: 'Explore again' })).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Close', exact: true }));
