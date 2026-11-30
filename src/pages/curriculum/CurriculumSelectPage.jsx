@@ -8,6 +8,8 @@ import {
   isCurriculumAvailable,
   isYearAvailable,
 } from "../../data/curriculumRegistry";
+import { getYearStats } from "../../data/curriculumProgressStats";
+import { useTrophyData } from "../../hooks/useTrophyData";
 import { useReveal } from "../home/useReveal";
 import "./CurriculumSelectPage.css";
 
@@ -87,7 +89,7 @@ function YearButton({ year, available, selected, onPick }) {
    Three states, and none of them is an inert grey box: before a year is
    picked the card says so and points back at step 1, a subject with no
    curriculum shakes, and a ready one is the big coloured button. */
-function SubjectCard({ subject, year, picked, onNeedYear }) {
+function SubjectCard({ subject, year, picked, percent, onNeedYear }) {
   const [nudged, setNudged] = useState(false);
   const navigate = useNavigate();
 
@@ -129,7 +131,9 @@ function SubjectCard({ subject, year, picked, onNeedYear }) {
       onAnimationEnd={() => setNudged(false)}
       onClick={handleClick}
     >
-      {available && <span className="cs-subject-flag">Ready</span>}
+      {available && percent !== undefined && (
+        <span className="cs-subject-flag">{percent}% done</span>
+      )}
       {picked && available && <span className="cs-subject-pick"><span aria-hidden="true">⭐</span> Your pick</span>}
 
       <span className="cs-subject-icon" aria-hidden="true">
@@ -152,6 +156,15 @@ function CurriculumSelectPage() {
   const savedYear = readYearGroup(child);
   // The subjects this child chose at sign-up; they get a "Your pick" tag.
   const picks = readSubjects(child);
+  // How far the child is through each course they have started, keyed
+  // "year|subject". Read-only; a course with no work done gets no entry.
+  const { candidates } = useTrophyData(child?._id, { rewards: false });
+  const percents = new Map();
+  for (const { year, subject, progress, curriculum, isBuilt } of candidates) {
+    const stats = getYearStats(progress, curriculum, isBuilt);
+    // Never "0% done" for a child who has done something.
+    if (stats.completed > 0) percents.set(`${year}|${subject}`, Math.max(1, stats.percent));
+  }
 
   const [selectedYear, setSelectedYear] = useState(savedYear);
   const [nudgeYears, setNudgeYears] = useState(false);
@@ -298,6 +311,7 @@ function CurriculumSelectPage() {
               subject={subject}
               year={selectedYear}
               picked={picks.includes(subject.id)}
+              percent={percents.get(`${selectedYear}|${subject.id}`)}
               onNeedYear={askForYear}
             />
           ))}

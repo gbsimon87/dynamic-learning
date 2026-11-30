@@ -1,9 +1,15 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { AuthContext } from "../../src/context/auth-context";
 import CurriculumSelectPage from "../../src/pages/curriculum/CurriculumSelectPage";
+import { loadCurriculum } from "../../src/data/curriculumRegistry";
+import { isChallengeImplemented } from "../../src/data/challengeAvailability";
+import { getYearStats } from "../../src/data/curriculumProgressStats";
+
+const fake = vi.hoisted(() => ({ getProgress: vi.fn(async () => null) }));
+vi.mock("../../src/data/store", () => ({ store: fake }));
 
 const CORE_SUBJECTS = ["Maths", "English", "Geography", "Science", "History"];
 const ALL_SUBJECTS = [
@@ -99,4 +105,21 @@ it("opens the staged Year 6 Maths pathway", async () => {
   mount({ yearGroup: 6, subjects: ["math"] });
   await user.click(screen.getByRole("button", { name: /Maths/ }));
   expect(screen.getByText("Year 6 Maths opened")).toBeTruthy();
+});
+
+it("shows how much of a started subject is done, and nothing on untouched ones", async () => {
+  const curriculum = loadCurriculum(6, "math");
+  const category = curriculum[0];
+  const topic = category.topics[0];
+  const data = { [category.id]: { topics: { [topic.id]: { completedChallenges: [Number(topic.challenges[0].id)] } } } };
+  fake.getProgress.mockImplementation(async (_id, year, subject) =>
+    year === 6 && subject === "math" ? { schemaVersion: 1, data } : null);
+  const isBuilt = (topicId, challengeId) => isChallengeImplemented("math", 6, topicId, challengeId);
+  const percent = Math.max(1, getYearStats(data, curriculum, isBuilt).percent);
+
+  mount({ _id: "child-1", yearGroup: 6 });
+  const maths = screen.getByRole("button", { name: /Maths/ });
+  await waitFor(() => expect(maths.textContent).toContain(`${percent}% done`));
+  expect(screen.getByRole("button", { name: /Science/ }).textContent).not.toMatch(/%/);
+  expect(screen.queryByText("Ready")).toBeNull();
 });

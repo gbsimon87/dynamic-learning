@@ -422,7 +422,8 @@ body.dark .cs-page {
   font-weight: 700;
 }
 
-/* Ready: a shimmering flag so the eye lands on a playable subject first. */
+/* How much of a started course is done. Plain, no shimmer: it is a fact
+   about the child's work, not a call to action. */
 .cs-subject-flag {
   position: absolute;
   top: -13px;
@@ -433,17 +434,9 @@ body.dark .cs-page {
   color: var(--cs-on-deep);
   font-size: 0.75rem;
   font-weight: 700;
-  background-image: linear-gradient(
-    100deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.75) 50%,
-    transparent 70%
-  );
-  background-size: 250% 100%;
-  animation: cs-shimmer 2.8s linear infinite;
 }
 
-/* A subject the child chose at sign-up. Top-left, mirroring the Ready flag:
+/* A subject the child chose at sign-up. Top-left, mirroring the progress flag:
    the card's bottom edge belongs to the call-to-action button. */
 .cs-subject-pick {
   position: absolute;
@@ -544,15 +537,6 @@ body.dark .cs-subject:focus-visible {
   }
 }
 
-@keyframes cs-shimmer {
-  from {
-    background-position: 180% 0;
-  }
-  to {
-    background-position: -80% 0;
-  }
-}
-
 @keyframes cs-pop {
   from {
     opacity: 0;
@@ -594,7 +578,6 @@ body.dark .cs-subject:focus-visible {
   .cs-year.is-selected .cs-year-icon,
   .cs-subject-icon,
   .cs-subject:hover .cs-subject-icon,
-  .cs-subject-flag,
   .cs-step-year,
   .cs-years.is-nudged,
   .cs-year.is-nudged,
