@@ -1,0 +1,5 @@
+import Year6DesignGame from "../Year6DesignGame";
+
+export default function AnalysingExistingProductsChallenge4({ onComplete }) {
+  return <Year6DesignGame topicId="analysing-existing-products" level={4} onComplete={onComplete} />;
+}

@@ -4,6 +4,11 @@ import { year6EnglishCurriculum } from "./year6EnglishCurriculum.js";
 import { year6HistoryCurriculum } from "./year6HistoryCurriculum.js";
 import { year6GeographyCurriculum } from "./year6GeographyCurriculum.js";
 import { year6ComputingCurriculum } from "./year6ComputingCurriculum.js";
+import { year6MusicCurriculum } from "./year6MusicCurriculum.js";
+import { year6ArtCurriculum } from "./year6ArtCurriculum.js";
+import { year6DesignCurriculum } from "./year6DesignCurriculum.js";
+import { year6PeCurriculum } from "./year6PeCurriculum.js";
+import { year6WellbeingCurriculum } from "./year6WellbeingCurriculum.js";
 import { year6FrenchCurriculum } from "./year6FrenchCurriculum.js";
 import { year5ArtCurriculum } from "./year5ArtCurriculum.js";
 import { year5ComputingCurriculum } from "./year5ComputingCurriculum.js";
@@ -84,6 +89,14 @@ const CURRICULA = [
   { year: 6, subject: "computing", available: true, countsTowardYear: false, load: () => year6ComputingCurriculum },
   // Year 6 French (key-stage-2-languages.md), staged from 2026-11-09: outside the award.
   { year: 6, subject: "french", available: true, countsTowardYear: false, load: () => year6FrenchCurriculum },
+  // Year 6 Music (key-stage-2-music.md), staged from 2026-11-30: outside the award.
+  { year: 6, subject: "music", available: true, countsTowardYear: false, load: () => year6MusicCurriculum },
+  // Year 6 Art, Design & Technology, PE and Relationships & Health (key-stage-2-*.md,
+  // primary-relationships-and-health-education.md), staged from 2026-11-30: outside the award.
+  { year: 6, subject: "art", available: true, countsTowardYear: false, load: () => year6ArtCurriculum },
+  { year: 6, subject: "design", available: true, countsTowardYear: false, load: () => year6DesignCurriculum },
+  { year: 6, subject: "pe", available: true, countsTowardYear: false, load: () => year6PeCurriculum },
+  { year: 6, subject: "wellbeing", available: true, countsTowardYear: false, load: () => year6WellbeingCurriculum },
   // Year 5 (docs/curriculum/year-5-*.md, key-stage-2-*.md), built 2026-11.
   { year: 5, subject: "math", available: true, load: () => year5MathCurriculum },
   { year: 5, subject: "english", available: true, load: () => year5EnglishCurriculum },

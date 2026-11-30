@@ -4445,6 +4445,76 @@ export const CURRICULUM_JOURNEY_SOURCES = {
     "heading": "Year 6 topic crosswalk",
     "topicId": "who-and-what-mattered"
   },
+  "6/art/developing-an-idea-in-a-sketchbook": {
+    "path": "docs/curriculum/key-stage-2-art-and-design.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "developing-an-idea-in-a-sketchbook"
+  },
+  "6/art/annotating-and-reviewing-work": {
+    "path": "docs/curriculum/key-stage-2-art-and-design.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "annotating-and-reviewing-work"
+  },
+  "6/art/composition-and-focal-point": {
+    "path": "docs/curriculum/key-stage-2-art-and-design.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "composition-and-focal-point"
+  },
+  "6/art/light-shadow-and-form": {
+    "path": "docs/curriculum/key-stage-2-art-and-design.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "light-shadow-and-form"
+  },
+  "6/art/charcoal-pastel-and-ink": {
+    "path": "docs/curriculum/key-stage-2-art-and-design.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "charcoal-pastel-and-ink"
+  },
+  "6/art/watercolour-and-acrylic": {
+    "path": "docs/curriculum/key-stage-2-art-and-design.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "watercolour-and-acrylic"
+  },
+  "6/art/collage-and-mixed-media": {
+    "path": "docs/curriculum/key-stage-2-art-and-design.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "collage-and-mixed-media"
+  },
+  "6/art/sculpture-methods": {
+    "path": "docs/curriculum/key-stage-2-art-and-design.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "sculpture-methods"
+  },
+  "6/art/printing-in-layers": {
+    "path": "docs/curriculum/key-stage-2-art-and-design.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "printing-in-layers"
+  },
+  "6/art/art-movements": {
+    "path": "docs/curriculum/key-stage-2-art-and-design.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "art-movements"
+  },
+  "6/art/art-from-around-the-world": {
+    "path": "docs/curriculum/key-stage-2-art-and-design.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "art-from-around-the-world"
+  },
+  "6/art/modern-and-contemporary-artists": {
+    "path": "docs/curriculum/key-stage-2-art-and-design.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "modern-and-contemporary-artists"
+  },
+  "6/art/great-designers": {
+    "path": "docs/curriculum/key-stage-2-art-and-design.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "great-designers"
+  },
+  "6/art/architectural-styles": {
+    "path": "docs/curriculum/key-stage-2-art-and-design.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "architectural-styles"
+  },
   "6/computing/combining-loops-and-decisions": {
     "path": "docs/curriculum/key-stage-2-computing.md",
     "heading": "Year 6 topics mapped to statutory requirements",
@@ -4530,6 +4600,76 @@ export const CURRICULUM_JOURNEY_SOURCES = {
     "heading": "Year 6 topics mapped to statutory requirements",
     "topicId": "digital-footprint-and-reporting"
   },
+  "6/design/writing-a-design-brief": {
+    "path": "docs/curriculum/key-stage-2-design-and-technology.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "writing-a-design-brief"
+  },
+  "6/design/exploded-and-cross-section-diagrams": {
+    "path": "docs/curriculum/key-stage-2-design-and-technology.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "exploded-and-cross-section-diagrams"
+  },
+  "6/design/analysing-existing-products": {
+    "path": "docs/curriculum/key-stage-2-design-and-technology.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "analysing-existing-products"
+  },
+  "6/design/design-milestones": {
+    "path": "docs/curriculum/key-stage-2-design-and-technology.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "design-milestones"
+  },
+  "6/design/tools-for-accurate-making": {
+    "path": "docs/curriculum/key-stage-2-design-and-technology.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "tools-for-accurate-making"
+  },
+  "6/design/textiles-and-pattern-pieces": {
+    "path": "docs/curriculum/key-stage-2-design-and-technology.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "textiles-and-pattern-pieces"
+  },
+  "6/design/frame-and-shell-structures": {
+    "path": "docs/curriculum/key-stage-2-design-and-technology.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "frame-and-shell-structures"
+  },
+  "6/design/gears-and-speed": {
+    "path": "docs/curriculum/key-stage-2-design-and-technology.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "gears-and-speed"
+  },
+  "6/design/cranks-and-automata": {
+    "path": "docs/curriculum/key-stage-2-design-and-technology.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "cranks-and-automata"
+  },
+  "6/design/switches-and-circuit-control": {
+    "path": "docs/curriculum/key-stage-2-design-and-technology.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "switches-and-circuit-control"
+  },
+  "6/design/programming-a-product": {
+    "path": "docs/curriculum/key-stage-2-design-and-technology.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "programming-a-product"
+  },
+  "6/design/planning-a-balanced-meal": {
+    "path": "docs/curriculum/key-stage-2-design-and-technology.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "planning-a-balanced-meal"
+  },
+  "6/design/cooking-techniques": {
+    "path": "docs/curriculum/key-stage-2-design-and-technology.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "cooking-techniques"
+  },
+  "6/design/from-farm-to-fork": {
+    "path": "docs/curriculum/key-stage-2-design-and-technology.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "from-farm-to-fork"
+  },
   "6/french/following-instructions": {
     "path": "docs/curriculum/key-stage-2-languages.md",
     "heading": "Year 6 topics mapped to statutory requirements",
@@ -4614,5 +4754,205 @@ export const CURRICULUM_JOURNEY_SOURCES = {
     "path": "docs/curriculum/key-stage-2-languages.md",
     "heading": "Year 6 topics mapped to statutory requirements",
     "topicId": "writing-about-myself"
+  },
+  "6/music/rhythms-in-four-parts": {
+    "path": "docs/curriculum/key-stage-2-music.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "rhythms-in-four-parts"
+  },
+  "6/music/syncopation": {
+    "path": "docs/curriculum/key-stage-2-music.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "syncopation"
+  },
+  "6/music/reading-a-four-bar-phrase": {
+    "path": "docs/curriculum/key-stage-2-music.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "reading-a-four-bar-phrase"
+  },
+  "6/music/the-pentatonic-scale": {
+    "path": "docs/curriculum/key-stage-2-music.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "the-pentatonic-scale"
+  },
+  "6/music/major-and-minor-keys": {
+    "path": "docs/curriculum/key-stage-2-music.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "major-and-minor-keys"
+  },
+  "6/music/chords-and-bass-lines": {
+    "path": "docs/curriculum/key-stage-2-music.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "chords-and-bass-lines"
+  },
+  "6/music/melody-and-accompaniment": {
+    "path": "docs/curriculum/key-stage-2-music.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "melody-and-accompaniment"
+  },
+  "6/music/repetition-and-contrast": {
+    "path": "docs/curriculum/key-stage-2-music.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "repetition-and-contrast"
+  },
+  "6/music/grooves-and-improvising": {
+    "path": "docs/curriculum/key-stage-2-music.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "grooves-and-improvising"
+  },
+  "6/music/rounds-and-part-singing": {
+    "path": "docs/curriculum/key-stage-2-music.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "rounds-and-part-singing"
+  },
+  "6/music/music-technology": {
+    "path": "docs/curriculum/key-stage-2-music.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "music-technology"
+  },
+  "6/music/classical-music-through-time": {
+    "path": "docs/curriculum/key-stage-2-music.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "classical-music-through-time"
+  },
+  "6/music/popular-music-through-the-decades": {
+    "path": "docs/curriculum/key-stage-2-music.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "popular-music-through-the-decades"
+  },
+  "6/music/folk-music-and-dance": {
+    "path": "docs/curriculum/key-stage-2-music.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "folk-music-and-dance"
+  },
+  "6/pe/invasion-game-tactics": {
+    "path": "docs/curriculum/key-stage-2-physical-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "invasion-game-tactics"
+  },
+  "6/pe/striking-and-fielding-tactics": {
+    "path": "docs/curriculum/key-stage-2-physical-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "striking-and-fielding-tactics"
+  },
+  "6/pe/racket-sports-scoring": {
+    "path": "docs/curriculum/key-stage-2-physical-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "racket-sports-scoring"
+  },
+  "6/pe/officials-and-rules": {
+    "path": "docs/curriculum/key-stage-2-physical-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "officials-and-rules"
+  },
+  "6/pe/running-pace-and-relays": {
+    "path": "docs/curriculum/key-stage-2-physical-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "running-pace-and-relays"
+  },
+  "6/pe/jumping-and-throwing-events": {
+    "path": "docs/curriculum/key-stage-2-physical-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "jumping-and-throwing-events"
+  },
+  "6/pe/gymnastic-sequences": {
+    "path": "docs/curriculum/key-stage-2-physical-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "gymnastic-sequences"
+  },
+  "6/pe/dance-performance": {
+    "path": "docs/curriculum/key-stage-2-physical-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "dance-performance"
+  },
+  "6/pe/maps-scale-and-compass": {
+    "path": "docs/curriculum/key-stage-2-physical-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "maps-scale-and-compass"
+  },
+  "6/pe/swimming-strokes": {
+    "path": "docs/curriculum/key-stage-2-physical-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "swimming-strokes"
+  },
+  "6/pe/self-rescue-in-water": {
+    "path": "docs/curriculum/key-stage-2-physical-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "self-rescue-in-water"
+  },
+  "6/pe/measuring-personal-bests": {
+    "path": "docs/curriculum/key-stage-2-physical-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "measuring-personal-bests"
+  },
+  "6/pe/heart-rate-and-exercise": {
+    "path": "docs/curriculum/key-stage-2-physical-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "heart-rate-and-exercise"
+  },
+  "6/wellbeing/listening-and-balancing-needs": {
+    "path": "docs/curriculum/primary-relationships-and-health-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "listening-and-balancing-needs"
+  },
+  "6/wellbeing/being-assertive": {
+    "path": "docs/curriculum/primary-relationships-and-health-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "being-assertive"
+  },
+  "6/wellbeing/friendship-worries": {
+    "path": "docs/curriculum/primary-relationships-and-health-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "friendship-worries"
+  },
+  "6/wellbeing/bystanders-and-bullying": {
+    "path": "docs/curriculum/primary-relationships-and-health-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "bystanders-and-bullying"
+  },
+  "6/wellbeing/feelings-in-proportion": {
+    "path": "docs/curriculum/primary-relationships-and-health-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "feelings-in-proportion"
+  },
+  "6/wellbeing/moving-up-and-coping-with-change": {
+    "path": "docs/curriculum/primary-relationships-and-health-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "moving-up-and-coping-with-change"
+  },
+  "6/wellbeing/looking-after-your-mind": {
+    "path": "docs/curriculum/primary-relationships-and-health-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "looking-after-your-mind"
+  },
+  "6/wellbeing/thinking-critically-online": {
+    "path": "docs/curriculum/primary-relationships-and-health-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "thinking-critically-online"
+  },
+  "6/wellbeing/online-and-offline-friendships": {
+    "path": "docs/curriculum/primary-relationships-and-health-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "online-and-offline-friendships"
+  },
+  "6/wellbeing/why-apps-have-age-limits": {
+    "path": "docs/curriculum/primary-relationships-and-health-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "why-apps-have-age-limits"
+  },
+  "6/wellbeing/planning-healthy-meals": {
+    "path": "docs/curriculum/primary-relationships-and-health-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "planning-healthy-meals"
+  },
+  "6/wellbeing/hazards-and-fire-safety": {
+    "path": "docs/curriculum/primary-relationships-and-health-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "hazards-and-fire-safety"
+  },
+  "6/wellbeing/common-injuries-and-first-aid": {
+    "path": "docs/curriculum/primary-relationships-and-health-education.md",
+    "heading": "Year 6 topics mapped to statutory requirements",
+    "topicId": "common-injuries-and-first-aid"
   }
 };

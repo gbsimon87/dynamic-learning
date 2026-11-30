@@ -37,11 +37,7 @@ function subjectNames() {
 it.each([1, 2, 3, 4, 5, 6])("shows every subject with availability for saved Year %i", (yearGroup) => {
   mount({ yearGroup });
   expect(subjectNames()).toEqual(ALL_SUBJECTS);
-  const availableSubjects = yearGroup === 5
-    ? ALL_SUBJECTS
-    : yearGroup === 6
-      ? [...CORE_SUBJECTS, "Computing", "French"]
-      : CORE_SUBJECTS;
+  const availableSubjects = yearGroup >= 5 ? ALL_SUBJECTS : CORE_SUBJECTS;
 
   for (const name of ALL_SUBJECTS) {
     const button = screen.getByRole("button", { name: new RegExp(name) });
@@ -53,7 +49,7 @@ it.each([1, 2, 3, 4, 5, 6])("shows every subject with availability for saved Yea
   }
 });
 
-it("shows Maths, English, Science, History, Geography, Computing and French for saved Year 6", async () => {
+it("shows every subject for saved Year 6", async () => {
   const user = userEvent.setup();
   mount({ yearGroup: 6 });
   expect(subjectNames()).toEqual(ALL_SUBJECTS);

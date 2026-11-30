@@ -52,8 +52,8 @@ Pupils should be taught to:
 
 ## Dataset mapping
 
-Year 5 Music topics are mapped in "Year 5 topics mapped to statutory
-requirements" below. Years 3, 4 and 6 have no Music topics yet.
+Year 5 and Year 6 Music topics are mapped in the two sections at the end of
+this file. Years 3 and 4 have no Music topics yet.
 
 ---
 
@@ -93,3 +93,26 @@ The programme is set per key stage, so Year 5 builds a share of the key stage 2 
 | Instruments and listening | Popular Music Styles (`popular-music-styles`) | appreciate and understand a wide range of high-quality live and recorded music drawn from different traditions and from great composers and musicians | Listening: Popular Music (blues to 90s indie) |
 
 Left for Year 6: the Year 6 listening repertoire and its composers and traditions, further notation (a wider range than one octave and more complex rhythms), more advanced harmony and chord progressions, and compositions that use the full range of dimensions. The statutory bullets "listen with attention to detail and recall sounds with increasing aural memory" and the performing parts of the first bullet need real sound and real instruments, so they stay off-screen.
+
+## Year 6 topics mapped to statutory requirements
+
+Year 6 Music (subject `music`, approved 2026-11-30) builds the rest of the key stage 2 share left by Year 5. As in Year 5, the app checks knowledge and understanding on a screen and never requires audio; singing, playing, improvising and composing happen away from it. Each bullet below is quoted from the programme of study above, unchanged. The last column cites the strand of the Model Music Curriculum Year 6 guidance ([key-stage-2-music-model-curriculum.md](key-stage-2-music-model-curriculum.md)) that supplies the content.
+
+| Category | Topic (stable ID) | Statutory requirement served | Model Music Curriculum Year 6 strand |
+|---|---|---|---|
+| Rhythm and reading | Rhythms in Four Parts (`rhythms-in-four-parts`) | use and understand staff and other musical notations | Reading Notation: rhythmic scores in up to 4 parts; semibreves to semiquavers and their equivalent rests |
+| Rhythm and reading | Syncopation (`syncopation`) | play and perform in solo and ensemble contexts, using their voices and playing musical instruments with increasing accuracy, fluency, control and expression | Singing: songs that involve syncopated rhythms |
+| Rhythm and reading | Reading a Four Bar Phrase (`reading-a-four-bar-phrase`) | use and understand staff and other musical notations | Reading Notation: a four-bar phrase, identifying note names and durations; pitch within an octave |
+| Pitch and harmony | The Pentatonic Scale (`the-pentatonic-scale`) | improvise and compose music for a range of purposes using the inter-related dimensions of music | Compose: an 8- or 16-beat melodic phrase using the pentatonic scale |
+| Pitch and harmony | Major and Minor Keys (`major-and-minor-keys`) | improvise and compose music for a range of purposes using the inter-related dimensions of music | Compose: melodies in G major or E minor |
+| Pitch and harmony | Chords and Bass Lines (`chords-and-bass-lines`) | play and perform in solo and ensemble contexts, using their voices and playing musical instruments with increasing accuracy, fluency, control and expression | Instrumental Performance: accompany a melody using block chords or a bass line; Improvise: chord changes |
+| Pitch and harmony | Melody and Accompaniment (`melody-and-accompaniment`) | play and perform in solo and ensemble contexts, using their voices and playing musical instruments with increasing accuracy, fluency, control and expression | Instrumental Performance: ensemble playing with melody or accompaniment roles |
+| Composing and performing | Repetition and Contrast (`repetition-and-contrast`) | improvise and compose music for a range of purposes using the inter-related dimensions of music | Improvise: multiple sections that include repetition and contrast; Compose: a ternary piece |
+| Composing and performing | Grooves and Improvising (`grooves-and-improvising`) | improvise and compose music for a range of purposes using the inter-related dimensions of music | Improvise: melodies beyond 8 beats over a fixed groove |
+| Composing and performing | Rounds and Part Singing (`rounds-and-part-singing`) | play and perform in solo and ensemble contexts, using their voices and playing musical instruments with increasing accuracy, fluency, control and expression | Singing: three- and four-part rounds and partner songs, as a choir |
+| Composing and performing | Music Technology (`music-technology`) | improvise and compose music for a range of purposes using the inter-related dimensions of music | Compose: use available music software/apps to create and record a ternary piece |
+| Listening and history | Classical Music Through Time (`classical-music-through-time`) | develop an understanding of the history of music. | Listening: Western Classical Tradition and Film (Hildegard to A. R. Rahman) |
+| Listening and history | Popular Music Through the Decades (`popular-music-through-the-decades`) | appreciate and understand a wide range of high-quality live and recorded music drawn from different traditions and from great composers and musicians | Listening: Popular Music (blues to 90s RnB) |
+| Listening and history | Folk Music and Dance (`folk-music-and-dance`) | appreciate and understand a wide range of high-quality live and recorded music drawn from different traditions and from great composers and musicians | Listening: Musical Traditions, including the new Year 6 pieces (Middle East folk, English sea shanties, Polish mazurkas, Argentinian tango) |
+
+Left out: the statutory bullet "listen with attention to detail and recall sounds with increasing aural memory" and the performing parts of the first bullet, which need real sound and real instruments; the Year 6 transition project; and identifying pieces by ear.

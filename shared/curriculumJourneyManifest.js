@@ -9255,6 +9255,153 @@ export const CURRICULUM_JOURNEY_MANIFEST = [
   },
   {
     "year": 6,
+    "subject": "art",
+    "categories": [
+      {
+        "id": "developing-ideas",
+        "topics": [
+          {
+            "id": "developing-an-idea-in-a-sketchbook",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "annotating-and-reviewing-work",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "composition-and-focal-point",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "light-shadow-and-form",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "materials-and-techniques",
+        "topics": [
+          {
+            "id": "charcoal-pastel-and-ink",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "watercolour-and-acrylic",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "collage-and-mixed-media",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "sculpture-methods",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "printing-in-layers",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "art-through-history",
+        "topics": [
+          {
+            "id": "art-movements",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "art-from-around-the-world",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "modern-and-contemporary-artists",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "great-designers",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "architectural-styles",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 6,
     "subject": "computing",
     "categories": [
       {
@@ -9439,6 +9586,158 @@ export const CURRICULUM_JOURNEY_MANIFEST = [
   },
   {
     "year": 6,
+    "subject": "design",
+    "categories": [
+      {
+        "id": "designing-and-evaluating",
+        "topics": [
+          {
+            "id": "writing-a-design-brief",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "exploded-and-cross-section-diagrams",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "analysing-existing-products",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "design-milestones",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "making",
+        "topics": [
+          {
+            "id": "tools-for-accurate-making",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "textiles-and-pattern-pieces",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "technical-knowledge",
+        "topics": [
+          {
+            "id": "frame-and-shell-structures",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "gears-and-speed",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "cranks-and-automata",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "switches-and-circuit-control",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "programming-a-product",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cooking-and-nutrition",
+        "topics": [
+          {
+            "id": "planning-a-balanced-meal",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "cooking-techniques",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "from-farm-to-fork",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 6,
     "subject": "french",
     "categories": [
       {
@@ -9610,6 +9909,444 @@ export const CURRICULUM_JOURNEY_MANIFEST = [
           },
           {
             "id": "writing-about-myself",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 6,
+    "subject": "music",
+    "categories": [
+      {
+        "id": "rhythm-and-reading",
+        "topics": [
+          {
+            "id": "rhythms-in-four-parts",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "syncopation",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "reading-a-four-bar-phrase",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pitch-and-harmony",
+        "topics": [
+          {
+            "id": "the-pentatonic-scale",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "major-and-minor-keys",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "chords-and-bass-lines",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "melody-and-accompaniment",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "composing-and-performing",
+        "topics": [
+          {
+            "id": "repetition-and-contrast",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "grooves-and-improvising",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "rounds-and-part-singing",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "music-technology",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "listening-and-history",
+        "topics": [
+          {
+            "id": "classical-music-through-time",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "popular-music-through-the-decades",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "folk-music-and-dance",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 6,
+    "subject": "pe",
+    "categories": [
+      {
+        "id": "games-and-tactics",
+        "topics": [
+          {
+            "id": "invasion-game-tactics",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "striking-and-fielding-tactics",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "racket-sports-scoring",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "officials-and-rules",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "athletics-gymnastics-and-dance",
+        "topics": [
+          {
+            "id": "running-pace-and-relays",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "jumping-and-throwing-events",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "gymnastic-sequences",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "dance-performance",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "outdoors-and-swimming",
+        "topics": [
+          {
+            "id": "maps-scale-and-compass",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "swimming-strokes",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "self-rescue-in-water",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fitness-and-performance",
+        "topics": [
+          {
+            "id": "measuring-personal-bests",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "heart-rate-and-exercise",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 6,
+    "subject": "wellbeing",
+    "categories": [
+      {
+        "id": "relationships-and-respect",
+        "topics": [
+          {
+            "id": "listening-and-balancing-needs",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "being-assertive",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "friendship-worries",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "bystanders-and-bullying",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mind-and-feelings",
+        "topics": [
+          {
+            "id": "feelings-in-proportion",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "moving-up-and-coping-with-change",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "looking-after-your-mind",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "online-life",
+        "topics": [
+          {
+            "id": "thinking-critically-online",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "online-and-offline-friendships",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "why-apps-have-age-limits",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "body-and-health",
+        "topics": [
+          {
+            "id": "planning-healthy-meals",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "hazards-and-fire-safety",
+            "challengeIds": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "common-injuries-and-first-aid",
             "challengeIds": [
               1,
               2,

@@ -84,9 +84,8 @@ Pupils should be taught to:
 
 ## Dataset mapping
 
-Year 5 Design and technology topics are mapped in "Year 5 topics mapped to
-statutory requirements" below. Years 3, 4 and 6 have no Design and technology
-topics yet. Much of the programme is hands-on making and cooking that an app
+Year 5 and Year 6 Design and technology topics are mapped in the two sections
+at the end of this file. Years 3 and 4 have no Design and technology topics yet. Much of the programme is hands-on making and cooking that an app
 cannot do; the knowledge parts (mechanisms, circuits, structures,
 healthy diet, seasonality, key designers) are where topics would fit.
 Series circuits overlap Year 4 and Year 6 science
@@ -124,3 +123,26 @@ The programme is set per key stage, so Year 5 builds a share of the key stage 2 
 | Cooking and nutrition | Cooking Skills and Kitchen Hygiene (`cooking-skills-and-kitchen-hygiene`) | prepare and cook a variety of predominantly savoury dishes using a range of cooking techniques |
 
 Left for Year 6: further key events and individuals in design and technology, more complex structures and mechanical systems in products, parallel circuits and more advanced electrical systems (series circuits overlap Year 4 and Year 6 science, see [year-6-science.md](year-6-science.md)), programming and controlling a whole product, and cooking techniques beyond the basic skills. The hands-on parts of every bullet (cutting, joining, building a circuit, cooking a dish) need real tools and ingredients, so they stay off-screen.
+
+## Year 6 topics mapped to statutory requirements
+
+Year 6 Design and technology (subject `design`, approved 2026-11-30) builds the rest of the key stage 2 share left by Year 5: design briefs for particular users, technical diagrams, more complex structures and mechanisms, switches and control, and cooking techniques and food processing beyond the basics. The app teaches what can be checked on a screen; designing, making and cooking happen away from it. Each bullet is quoted from the programme of study above, unchanged.
+
+| Category | Topic (stable ID) | Statutory requirement served |
+|---|---|---|
+| Designing and evaluating | Writing a Design Brief (`writing-a-design-brief`) | use research and develop design criteria to inform the design of innovative, functional, appealing products that are fit for purpose, aimed at particular individuals or groups |
+| Designing and evaluating | Exploded and Cross Section Diagrams (`exploded-and-cross-section-diagrams`) | generate, develop, model and communicate their ideas through discussion, annotated sketches, cross-sectional and exploded diagrams, prototypes, pattern pieces and computer-aided design |
+| Designing and evaluating | Analysing Existing Products (`analysing-existing-products`) | investigate and analyse a range of existing products; evaluate their ideas and products against their own design criteria and consider the views of others to improve their work |
+| Designing and evaluating | Design Milestones (`design-milestones`) | understand how key events and individuals in design and technology have helped shape the world |
+| Making | Tools for Accurate Making (`tools-for-accurate-making`) | select from and use a wider range of tools and equipment to perform practical tasks [for example, cutting, shaping, joining and finishing], accurately |
+| Making | Textiles and Pattern Pieces (`textiles-and-pattern-pieces`) | select from and use a wider range of materials and components, including construction materials, textiles and ingredients, according to their functional properties and aesthetic qualities; generate, develop, model and communicate their ideas through discussion, annotated sketches, cross-sectional and exploded diagrams, prototypes, pattern pieces and computer-aided design (pattern pieces) |
+| Technical knowledge | Frame and Shell Structures (`frame-and-shell-structures`) | apply their understanding of how to strengthen, stiffen and reinforce more complex structures |
+| Technical knowledge | Gears and Speed (`gears-and-speed`) | understand and use mechanical systems in their products [for example, gears, pulleys, cams, levers and linkages] |
+| Technical knowledge | Cranks and Automata (`cranks-and-automata`) | understand and use mechanical systems in their products [for example, gears, pulleys, cams, levers and linkages] |
+| Technical knowledge | Switches and Circuit Control (`switches-and-circuit-control`) | understand and use electrical systems in their products [for example, series circuits incorporating switches, bulbs, buzzers and motors] |
+| Technical knowledge | Programming a Product (`programming-a-product`) | apply their understanding of computing to program, monitor and control their products. |
+| Cooking and nutrition | Planning a Balanced Meal (`planning-a-balanced-meal`) | understand and apply the principles of a healthy and varied diet |
+| Cooking and nutrition | Cooking Techniques (`cooking-techniques`) | prepare and cook a variety of predominantly savoury dishes using a range of cooking techniques |
+| Cooking and nutrition | From Farm to Fork (`from-farm-to-fork`) | understand seasonality, and know where and how a variety of ingredients are grown, reared, caught and processed. |
+
+Left out: the hands-on parts of every bullet (cutting, joining, sewing, building a circuit, cooking a dish). Electrical questions use low-voltage cells only and never mains electricity. Parallel circuits are not taught: the statutory examples name series circuits.

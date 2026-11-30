@@ -1,6 +1,6 @@
 # Implemented curriculum inventory
 
-Snapshot checked **2026-11-08**. The source is [curriculumRegistry.js](../src/data/curriculumRegistry.js),
+Snapshot checked **2026-11-30**. The source is [curriculumRegistry.js](../src/data/curriculumRegistry.js),
 its datasets and the challenge files. Update this table when implementations change.
 “Complete” means all four planned challenge files exist for each listed topic;
 it does not certify full statutory coverage, teaching accuracy or device review.
@@ -46,11 +46,15 @@ it does not certify full statutory coverage, teaching accuracy or device review.
 | 6 | [Geography](../src/data/year6GeographyCurriculum.js) | 16 | 64 | Complete (content review pending) |
 | 6 | [Computing](../src/data/year6ComputingCurriculum.js) | 17 | 68 | Complete (content review pending) |
 | 6 | [French](../src/data/year6FrenchCurriculum.js) | 17 | 68 | Complete (content review pending) |
-| 6 | Other subjects | 0 | 0 | Not registered yet |
-| **Total** | **39 complete pathways** | **923 planned / 923 built** | **3,692 planned / 3,692 built** | |
+| 6 | [Art & Design](../src/data/year6ArtCurriculum.js) | 14 | 56 | Complete (content review pending) |
+| 6 | [Design & Technology](../src/data/year6DesignCurriculum.js) | 14 | 56 | Complete (content review pending) |
+| 6 | [Music](../src/data/year6MusicCurriculum.js) | 14 | 56 | Complete (content review pending) |
+| 6 | [PE](../src/data/year6PeCurriculum.js) | 13 | 52 | Complete (content review pending) |
+| 6 | [Relationships & Health](../src/data/year6WellbeingCurriculum.js) | 13 | 52 | Complete (content review pending) |
+| **Total** | **44 complete pathways** | **991 planned / 991 built** | **3,964 planned / 3,964 built** | |
 
-Year 5 adds Art & Design, Computing, Design & Technology, French, Music, PE
-and Relationships & Health (`wellbeing`). Saved statutory programmes do not
+Years 5 and 6 add Art & Design, Computing, Design & Technology, French, Music,
+PE and Relationships & Health (`wellbeing`). Saved statutory programmes do not
 establish playable implementation.
 
 ## Awards and introductions

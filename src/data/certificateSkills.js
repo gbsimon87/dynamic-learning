@@ -46,6 +46,11 @@ import { YEAR6_FRENCH_TOPIC_SKILLS } from "./year6FrenchCertificateSkills.js";
 import { YEAR5_DESIGN_TOPIC_SKILLS } from "./year5DesignCertificateSkills.js";
 import { YEAR5_FRENCH_TOPIC_SKILLS } from "./year5FrenchCertificateSkills.js";
 import { YEAR5_MUSIC_TOPIC_SKILLS } from "./year5MusicCertificateSkills.js";
+import { YEAR6_MUSIC_TOPIC_SKILLS } from "./year6MusicCertificateSkills.js";
+import { YEAR6_WELLBEING_TOPIC_SKILLS } from "./year6WellbeingCertificateSkills.js";
+import { YEAR6_PE_TOPIC_SKILLS } from "./year6PeCertificateSkills.js";
+import { YEAR6_DESIGN_TOPIC_SKILLS } from "./year6DesignCertificateSkills.js";
+import { YEAR6_ART_TOPIC_SKILLS } from "./year6ArtCertificateSkills.js";
 import { YEAR5_PE_TOPIC_SKILLS } from "./year5PeCertificateSkills.js";
 import { YEAR5_WELLBEING_TOPIC_SKILLS } from "./year5WellbeingCertificateSkills.js";
 import { YEAR6_SCIENCE_TOPIC_SKILLS } from "./year6ScienceCertificateSkills.js";
@@ -69,6 +74,11 @@ export const TOPIC_SKILLS = {
   ...YEAR5_DESIGN_TOPIC_SKILLS,
   ...YEAR5_FRENCH_TOPIC_SKILLS,
   ...YEAR5_MUSIC_TOPIC_SKILLS,
+  ...YEAR6_MUSIC_TOPIC_SKILLS,
+  ...YEAR6_WELLBEING_TOPIC_SKILLS,
+  ...YEAR6_PE_TOPIC_SKILLS,
+  ...YEAR6_DESIGN_TOPIC_SKILLS,
+  ...YEAR6_ART_TOPIC_SKILLS,
   ...YEAR5_PE_TOPIC_SKILLS,
   ...YEAR5_WELLBEING_TOPIC_SKILLS,
   ...YEAR6_SCIENCE_TOPIC_SKILLS,

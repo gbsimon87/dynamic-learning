@@ -55,12 +55,15 @@ wrappers together; add no placeholders. Use
 
 ### Counts and fixtures to update for another pathway
 
-- its permanent IDs in `curriculumIds.test.js`;
+- its permanent IDs in `curriculumIds.test.js`, and the course count in
+  `src/data/teacherCurriculumSearch.test.js`;
 - guide totals in `shared/curriculumGuides.test.js`, the year's subjects in
   `tests/components/curriculumSelect.test.jsx` and `subjectsForYear(N)` in
   `src/data/signupFlow.test.js`;
 - public-guide assertions in `tests/components/curriculumGuides.test.jsx`
   (staged topics remain unavailable and the guide must say so);
+- the regenerated journey manifest (`npm run journey:manifest -- --write`) and the
+  pathway's two journey files (see "Curriculum journey content" below);
 - future-year recipe fixtures in `scripts/curriculum/authoring.test.js` when the
   new subject game becomes the newest reference, and per-year reading limits in
   `src/data/lessons/lintLessons.js` for a new lesson year.

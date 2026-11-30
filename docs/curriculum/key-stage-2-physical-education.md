@@ -65,12 +65,12 @@ In particular, pupils should be taught to:
 
 ## Dataset mapping
 
-Year 5 Physical education topics are mapped in "Year 5 topics mapped to
+Year 5 and Year 6 Physical education topics are mapped in "Year 5 topics mapped to
 statutory requirements" below. Almost all of the programme is physical
 activity an app cannot deliver, so those topics support knowledge only: game
 rules, vocabulary, number work on times and distances, and water safety. The
 link to healthy living is also in Year 6 science
-([year-6-science.md](year-6-science.md)). Years 3, 4 and 6 have no Physical
+([year-6-science.md](year-6-science.md)). Years 3 and 4 have no Physical
 education topics yet.
 
 ---
@@ -107,3 +107,25 @@ The programme is set per key stage, so Year 5 builds a share of the key stage 2 
 The statutory text names the water safety code for swimming only through the requirement to "perform safe self-rescue in different water-based situations". The four-step Water Safety Code taught in the Swimming and Water Safety topic (Stop and think, Stay together, Float to live, Call 999) comes from the national water safety campaign, not from this programme of study. The topic asks nothing beyond those four steps and "never swim alone", and it never teaches rescuing someone by entering the water.
 
 Left for Year 6: further competitive games and rules (for example more detail on tactics in invasion games and the full rules of cricket), harder time, distance and score comparisons, longer movement sequences and dances linked into performances, orienteering with scale and bearings, and the Year 6 science link to healthy living ([year-6-science.md](year-6-science.md)). Everything above can be revisited in Year 6 with harder questions, since the programme repeats across years 3 to 6.
+
+## Year 6 topics mapped to statutory requirements
+
+Year 6 Physical education (subject `pe`, approved 2026-11-30) builds the rest of the key stage 2 share left by Year 5: tactics, scoring and officiating, pacing and relays, jumps and throws, sequences and dances, orienteering with scale and compass, strokes and self-rescue, and personal bests and heart rate. Every topic is knowledge an app can check; moving and swimming happen away from the screen. Each statutory bullet is quoted from the programme of study above, unchanged.
+
+| Category | Topic (stable ID) | Statutory requirement served |
+|---|---|---|
+| Games and tactics | Invasion Game Tactics (`invasion-game-tactics`) | play competitive games, modified where appropriate [for example, badminton, basketball, cricket, football, hockey, netball, rounders and tennis], and apply basic principles suitable for attacking and defending |
+| Games and tactics | Striking and Fielding Tactics (`striking-and-fielding-tactics`) | play competitive games, modified where appropriate [for example, badminton, basketball, cricket, football, hockey, netball, rounders and tennis], and apply basic principles suitable for attacking and defending |
+| Games and tactics | Racket Sports Scoring (`racket-sports-scoring`) | play competitive games, modified where appropriate [for example, badminton, basketball, cricket, football, hockey, netball, rounders and tennis], and apply basic principles suitable for attacking and defending |
+| Games and tactics | Officials and Rules (`officials-and-rules`) | play competitive games, modified where appropriate [for example, badminton, basketball, cricket, football, hockey, netball, rounders and tennis], and apply basic principles suitable for attacking and defending (and the purpose of study: values such as fairness and respect) |
+| Athletics gymnastics and dance | Running Pace and Relays (`running-pace-and-relays`) | use running, jumping, throwing and catching in isolation and in combination |
+| Athletics gymnastics and dance | Jumping and Throwing Events (`jumping-and-throwing-events`) | use running, jumping, throwing and catching in isolation and in combination |
+| Athletics gymnastics and dance | Gymnastic Sequences (`gymnastic-sequences`) | develop flexibility, strength, technique, control and balance [for example, through athletics and gymnastics] |
+| Athletics gymnastics and dance | Dance Performance (`dance-performance`) | perform dances using a range of movement patterns |
+| Outdoors and swimming | Maps Scale and Compass (`maps-scale-and-compass`) | take part in outdoor and adventurous activity challenges both individually and within a team |
+| Outdoors and swimming | Swimming Strokes (`swimming-strokes`) | swim competently, confidently and proficiently over a distance of at least 25 metres; use a range of strokes effectively [for example, front crawl, backstroke and breaststroke] |
+| Outdoors and swimming | Self Rescue in Water (`self-rescue-in-water`) | perform safe self-rescue in different water-based situations. |
+| Fitness and performance | Measuring Personal Bests (`measuring-personal-bests`) | compare their performances with previous ones and demonstrate improvement to achieve their personal best. |
+| Fitness and performance | Heart Rate and Exercise (`heart-rate-and-exercise`) | develop flexibility, strength, technique, control and balance [for example, through athletics and gymnastics] (and the aim: lead healthy, active lives; links to Year 6 science, [year-6-science.md](year-6-science.md)) |
+
+Self Rescue in Water teaches only floating, staying calm, calling for help and the Water Safety Code steps used in Year 5 (from the national water safety campaign, not this programme of study). It never teaches rescuing another person by entering the water.

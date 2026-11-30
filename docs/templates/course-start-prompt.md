@@ -91,8 +91,11 @@ reuse its branch and working record.
    topics, and the answer-length cue described in docs/AUTHORING.md. Independently
    recompute generated answers. Check that lesson examples match live controls,
    representation, ordering direction and rounding instructions.
-6. When the complete implementation is ready for merge/release, run
-   npm run check:course -- --year YEAR --subject <subject id>, then the full
+6. Write the pathway's journey introductions and quiz items
+   (docs/JOURNEY_AUTHORING.md) after npm run journey:manifest -- --write.
+   When the complete implementation is ready for merge/release, run
+   npm run check:course and npm run check:journey with
+   -- --year YEAR --subject <subject id>, then the full
    npm run lint, npm test and npm run build once. Reuse passing results for
    unchanged code; after fixes rerun affected checks, broadening when shared
    changes or failures warrant it. Progress/accounts/shared infrastructure need

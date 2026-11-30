@@ -74,8 +74,8 @@ Set out per key stage, not per year, like Geography.
 
 Set out per key stage, like Geography and History, so years 5 and 6 share the
 key stage 2 programme with years 3 and 4. Only key stage 2 is saved. Each
-follows its subject's DfE PDF, retrieved 2026-11-02. Year 5 topics exist for
-all of them (2026-11-03), mapped at the end of each file.
+follows its subject's DfE PDF, retrieved 2026-11-02. Year 5 and Year 6 topics
+exist for all of them, mapped at the end of each file.
 
 | File | Covers |
 |---|---|
@@ -98,7 +98,7 @@ choose; see the mapping in [key-stage-2-languages.md](key-stage-2-languages.md).
 
 Compulsory in primary but not a national curriculum subject. It is set by DfE
 statutory guidance, and its content is set "by the end of primary". Year 5
-topics (subject id `wellbeing`) are mapped at the end of the file.
+and Year 6 topics (subject id `wellbeing`) are mapped at the end of the file.
 
 | File | Covers |
 |---|---|

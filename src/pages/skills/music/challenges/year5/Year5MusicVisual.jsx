@@ -95,9 +95,9 @@ function RhythmItem({ kind, x, y, beat }) {
 
 function Rhythm({ v }) {
   const rows = v.rows ?? [{ time: v.time ?? "4/4", bars: v.bars ?? [v.items ?? []] }];
-  const ys = rows.length === 1 ? [112] : rows.length === 2 ? [88, 186] : [50, 120, 190];
+  const ys = rows.length === 1 ? [112] : rows.length === 2 ? [88, 186] : rows.length === 3 ? [50, 120, 190] : [44, 108, 172, 236];
   const label = rows.map((r) => `Time signature ${r.time}: ${r.bars.map((b) => (b.length ? b.map((i) => NAMES[i]).join(", ") : "empty bar")).join(" | ")}.`).join(" ");
-  return <Figure root={ROOT} label={`Rhythm line. ${label}`} caption={v.caption}>
+  return <Figure root={ROOT} h={rows.length > 3 ? 280 : 240} label={`Rhythm line. ${label}`} caption={v.caption}>
     {rows.map((row, ri) => {
       const [top, bottom] = row.time.split("/");
       const y = ys[ri], nb = row.bars.length, W = (382 - 74) / nb;
@@ -394,12 +394,13 @@ function Timeline({ v }) {
 const PLACES = {
   nigeria: ["Nigeria", [8, 9]], southAfrica: ["South Africa", [25, -29]], brazil: ["Brazil", [-52, -12]], indonesia: ["Indonesia", [113, -2]],
   india: ["India", [80, 14]], punjab: ["Punjab", [72, 35]], trinidad: ["Trinidad", [-61, 10.5]],
+  england: ["England", [-1.5, 52.5]], poland: ["Poland", [19, 52]], argentina: ["Argentina", [-64, -34]], middleEast: ["Middle East", [38, 30]],
 };
-const LEGEND = { nigeria: "drumming", southAfrica: "choral singing", brazil: "samba", indonesia: "gamelan", india: "Indian classical music", punjab: "bhangra", trinidad: "calypso and steel band" };
+const LEGEND = { nigeria: "drumming", southAfrica: "choral singing", brazil: "samba", indonesia: "gamelan", india: "Indian classical music", punjab: "bhangra", trinidad: "calypso and steel band", england: "folk songs and sea shanties", poland: "folk dances", argentina: "tango", middleEast: "folk songs" };
 function Traditions({ v }) {
   const W = 400, H = 157, at = ([lon, lat]) => [((lon + 180) / 360) * W, 6 + ((80 - lat) / 140) * H];
   const ring = (r) => `M${r.map((p) => at(p).map((n) => n.toFixed(1)).join(" ")).join(" L")}Z`;
-  const shown = v.places ?? Object.keys(PLACES);
+  const shown = v.places ?? Object.keys(PLACES).slice(0, 7);
   const ids = Object.keys(PLACES);
   const withLegend = v.legend !== false;
   return <Figure root={ROOT} h={withLegend ? 296 : 190} label={`A world map with ${shown.length === 1 ? "one place marked" : "places marked"}: ${shown.map((p) => `${PLACES[p][0]}${withLegend ? `, ${LEGEND[p]}` : ""}`).join("; ")}.`} caption={v.caption}>

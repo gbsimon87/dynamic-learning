@@ -51,8 +51,8 @@ Pupils should be taught:
 
 ## Dataset mapping
 
-Year 5 Art and design topics are mapped in "Year 5 topics mapped to statutory
-requirements" below. Years 3, 4 and 6 have no Art and design topics yet.
+Year 5 and Year 6 Art and design topics are mapped in the two sections at the end
+of this file. Years 3 and 4 have no Art and design topics yet.
 
 ---
 
@@ -88,3 +88,26 @@ The programme is set per key stage, so Year 5 builds a share of the key stage 2 
 Left for Year 6: further great artists, architects and designers from other periods and cultures, deeper study of how art and design reflect and shape history, drawing and painting with greater control, and reviewing a whole sketchbook to develop one idea over time. Topics 1 to 3 of "Sketchbooks and drawing" and all of "Colour and painting" and "Printing sculpture and pattern" can be revisited in Year 6 with harder questions, since the programme repeats across years 3 to 6.
 
 Colour is shown with emoji swatches only; no images of artworks are used, so no copyright material is held in the app. Every factual claim names a well-established artist, work, country or date.
+
+## Year 6 topics mapped to statutory requirements
+
+Year 6 Art and design (subject `art`, approved 2026-11-30) builds the rest of the key stage 2 share left by Year 5: developing one idea over time in a sketchbook, drawing and painting with greater control, more materials and sculpture methods, and further artists, architects and designers from other periods and cultures. Everything is knowledge and understanding an app can check; making happens away from the screen. Each statutory bullet is quoted from the programme of study above, unchanged.
+
+| Category | Topic (stable ID) | Statutory requirement served |
+|---|---|---|
+| Developing ideas | Developing an Idea in a Sketchbook (`developing-an-idea-in-a-sketchbook`) | to create sketch books to record their observations and use them to review and revisit ideas |
+| Developing ideas | Annotating and Reviewing Work (`annotating-and-reviewing-work`) | to create sketch books to record their observations and use them to review and revisit ideas |
+| Developing ideas | Composition and Focal Point (`composition-and-focal-point`) | to improve their mastery of art and design techniques, including drawing, painting and sculpture with a range of materials [for example, pencil, charcoal, paint, clay] |
+| Developing ideas | Light Shadow and Form (`light-shadow-and-form`) | to improve their mastery of art and design techniques, including drawing, painting and sculpture with a range of materials [for example, pencil, charcoal, paint, clay] |
+| Materials and techniques | Charcoal Pastel and Ink (`charcoal-pastel-and-ink`) | to improve their mastery of art and design techniques, including drawing, painting and sculpture with a range of materials [for example, pencil, charcoal, paint, clay] |
+| Materials and techniques | Watercolour and Acrylic (`watercolour-and-acrylic`) | to improve their mastery of art and design techniques, including drawing, painting and sculpture with a range of materials [for example, pencil, charcoal, paint, clay] |
+| Materials and techniques | Collage and Mixed Media (`collage-and-mixed-media`) | to improve their mastery of art and design techniques, including drawing, painting and sculpture with a range of materials [for example, pencil, charcoal, paint, clay] |
+| Materials and techniques | Sculpture Methods (`sculpture-methods`) | to improve their mastery of art and design techniques, including drawing, painting and sculpture with a range of materials [for example, pencil, charcoal, paint, clay] |
+| Materials and techniques | Printing in Layers (`printing-in-layers`) | to improve their mastery of art and design techniques, including drawing, painting and sculpture with a range of materials [for example, pencil, charcoal, paint, clay] |
+| Art through history | Art Movements (`art-movements`) | about great artists, architects and designers in history. |
+| Art through history | Art From Around the World (`art-from-around-the-world`) | about great artists, architects and designers in history. |
+| Art through history | Modern and Contemporary Artists (`modern-and-contemporary-artists`) | about great artists, architects and designers in history. |
+| Art through history | Great Designers (`great-designers`) | about great artists, architects and designers in history. |
+| Art through history | Architectural Styles (`architectural-styles`) | about great artists, architects and designers in history. |
+
+As in Year 5, no images of artworks are used, so no copyright material is held in the app. Every factual claim names a well-established artist, work, movement, country or date.

@@ -122,7 +122,7 @@ reminders should be a grown-up's explicit choice.
 | 31 | **Science notebook and geography passport** | Collect topic cards and exploration stamps with revision facts. Define earning rules. | ⚪ |
 | 32 | **Seasonal events** | Offer themed activity packs with permanent stickers; plan at least a term ahead. | ⚪ |
 | 33 | **Learning through story adventures** | Pilot one short, authored Bix adventure where solving a learning problem changes the scene. Offer support, stretch and a direct practice alternative; see the brainstorm below. Needs reviewed writing, art and device read-aloud checks (#8). | ⚪ |
-| 69 | **Review curriculum introductions and quizzes** | Live for all 39 pathways (rollback switches in OPERATIONS.md). Awaits owner/teacher review (use `npm run journey:review`), device read-aloud checks and learner review; gates in [OPERATIONS.md](OPERATIONS.md#outstanding-review-and-known-limits). | 🟡 |
+| 69 | **Review curriculum introductions and quizzes** | Live for all 44 pathways (rollback switches in OPERATIONS.md). Awaits owner/teacher review (use `npm run journey:review`), device read-aloud checks and learner review; gates in [OPERATIONS.md](OPERATIONS.md#outstanding-review-and-known-limits). | 🟡 |
 
 ### Space Arithmetic extensions (#90)
 

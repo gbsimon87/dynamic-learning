@@ -34,7 +34,7 @@ test("every registered year/subject indexes every built challenge with original 
       assert.ok(catalogue.objectives.some((objective) => objective.id === resource.topicId));
     }
   }
-  assert.equal(courses, 39);
+  assert.equal(courses, 44);
   assert.equal(maths.resources.filter((resource) => resource.kind === "curriculum" && resource.available).length, 176);
   assert.equal(maths.objectives.length, 44);
 });

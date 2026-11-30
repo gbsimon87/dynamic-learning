@@ -1,0 +1,85 @@
+// Year 6 PE purpose screens. Knowledge only: Bix does not assess movement, fitness or swimming.
+import { defineIntroductions } from "../../../../shared/curriculumJourneyAuthoring.js";
+const pictures = (title, items, alt) => ({ renderer: "pictures", data: { title, items: items.map(([icon, label]) => ({ icon, label })) }, alt });
+const table = (caption, headings, rows, alt) => ({ renderer: "table", data: { caption, headings, rows }, alt });
+const I = (title, learn, use, ex, model) => ({ title, learn, use, ex, model });
+
+export default defineIntroductions({ year: 6, subject: "pe",
+  subjectIntro: I("Welcome to Year 6 PE", ["Learn the tactics, scoring, rules and ideas behind games, athletics, outdoors, swimming and fitness.", "Think about fair play and beating your own best."],
+    "Knowing the ideas helps you join in safely and play smartly. Bix teaches the thinking only. It cannot check how you move, so keep playing at school, at clubs and with friends, with a grown-up close for equipment or water.",
+    "A smart player moves into open space and plays fairly.",
+    pictures("Ways to be active", [["⚽", "Games"], ["🏃", "Athletics"], ["🧭", "Outdoors"], ["🏊", "Swimming"]], "Four pictures show games, athletics, outdoors and swimming.")),
+  quests: {
+    "games-and-tactics": {
+      intro: I("Games and tactics", ["Learn tactics for invasion, striking and racket games.", "Learn how scoring and officials keep games fair."],
+        "Good teams think as well as run. Knowing tactics, scores and rules helps you play well and fairly.",
+        "Spreading out wide makes gaps for a pass.",
+        pictures("Games", [["⚽", "Invasion"], ["🏏", "Striking"], ["🎾", "Racket"], ["🟨", "Officials"]], "Four pictures show invasion games, striking games, racket games and officials.")),
+      topics: {
+        "invasion-game-tactics": I("Invasion game tactics", ["Learn about space, width, marking and intercepting.", "Learn about man-to-man and zonal defending."],
+          "Attackers make space and defenders close it. Knowing both helps you choose where to run.", "Moving into an open area gives a teammate a pass.",
+          pictures("Tactics", [["↔️", "Width"], ["🏃", "Space"], ["🛡️", "Marking"]], "Three pictures show width, space and marking.")),
+        "striking-and-fielding-tactics": I("Striking and fielding tactics", ["Learn how fielders cover the pitch and back each other up.", "Learn how batters place the ball into gaps."],
+          "In cricket and rounders, fielders work together and batters look for gaps. Thinking ahead saves runs and scores them.", "A fielder backs up a throw in case it is missed.",
+          pictures("Striking games", [["🏏", "Cricket"], ["🥎", "Rounders"], ["🧤", "Fielders"]], "Three pictures show cricket, rounders and fielders.")),
+        "racket-sports-scoring": I("Racket sports scoring", ["Learn how tennis and badminton are scored.", "Learn about deuce, games, sets and winning by two."],
+          "Knowing the score lets you follow a match and know when you have won a game or a point.", "In tennis the points go love, 15, 30, 40.",
+          table("Two sports", ["Sport", "Scoring idea"], [["Tennis", "Love, 15, 30, 40 and deuce"], ["Badminton", "A point every rally, to 21"]], "A table shows tennis scoring as love, 15, 30, 40 and deuce, and badminton scoring as a point every rally to 21.")),
+        "officials-and-rules": I("Officials and rules", ["Learn what referees, umpires and line judges do.", "Learn about fair play."],
+          "Officials keep games fair and safe. Accepting their decisions shows respect.", "A yellow card in football is a warning.",
+          pictures("Fair play", [["🟨", "Warning"], ["🤝", "Handshake"], ["📣", "Whistle"]], "Three pictures show a warning card, a handshake and a whistle.")),
+      },
+    },
+    "athletics-gymnastics-and-dance": {
+      intro: I("Athletics, gymnastics and dance", ["Learn about pace and relays, jumps and throws.", "Learn how to build sequences and dances."],
+        "Athletes, gymnasts and dancers plan and practise. Knowing the ideas helps you improve your own performance.",
+        "A good relay pass happens inside the changeover zone.",
+        pictures("Moving well", [["🏃", "Running"], ["🥏", "Throwing"], ["🤸", "Gymnastics"], ["💃", "Dance"]], "Four pictures show running, throwing, gymnastics and dance.")),
+      topics: {
+        "running-pace-and-relays": I("Running pace and relays", ["Learn the difference between sprinting and pacing.", "Learn how a relay baton is passed."],
+          "Running well means choosing the right speed for the distance and passing the baton cleanly.", "A 4 x 100 metre relay is 400 metres in all.",
+          pictures("Running", [["⚡", "Sprint"], ["🔁", "Relay"], ["🏟️", "Track"]], "Three pictures show a sprint, a relay and a track.")),
+        "jumping-and-throwing-events": I("Jumping and throwing events", ["Learn the main jumping and throwing events.", "Learn how they are measured."],
+          "Each event has its own equipment and rules. Knowing them helps you try events safely.", "The shot is pushed, not thrown.",
+          pictures("Events", [["🦘", "Long jump"], ["🧗", "High jump"], ["🪨", "Shot put"], ["🎯", "Javelin"]], "Four pictures show long jump, high jump, shot put and javelin.")),
+        "gymnastic-sequences": I("Gymnastic sequences", ["Learn the parts of a sequence.", "Learn about flow, levels, unison and canon."],
+          "A good sequence has a clear start and finish and moves that link smoothly.", "Start in a still shape, balance, roll, then finish still.",
+          pictures("A sequence", [["🧍", "Start"], ["🤸", "Moves"], ["🧘", "Finish"]], "Three pictures show a start, moves and a finish.")),
+        "dance-performance": I("Dance performance", ["Learn motif, formation, canon and unison.", "Learn how levels and dynamics add interest."],
+          "Dancers shape ideas into patterns. Knowing the words helps you plan and talk about dance.", "A motif repeated and changed holds a dance together.",
+          pictures("Dance", [["🔁", "Motif"], ["⭕", "Formation"], ["🪞", "Mirroring"]], "Three pictures show a motif, a formation and mirroring.")),
+      },
+    },
+    "outdoors-and-swimming": {
+      intro: I("Outdoors and swimming", ["Learn to use maps, scale and compass points.", "Learn swimming strokes and how to stay safe in water."],
+        "Maps and compasses help you find your way. Knowing how to float and call for help is an important safety skill.",
+        "Float first, then call for help.",
+        pictures("Outdoors and water", [["🧭", "Compass"], ["🗺️", "Map"], ["🏊", "Strokes"], ["🛟", "Safety"]], "Four pictures show a compass, a map, swimming strokes and water safety.")),
+      topics: {
+        "maps-scale-and-compass": I("Maps, scale and compass", ["Learn the eight compass points.", "Learn to use a map scale."],
+          "Knowing the compass points and the scale tells you which way to go and how far it is.", "If 1 cm stands for 10 metres, then 5 cm is 50 metres.",
+          pictures("Finding the way", [["🧭", "Compass"], ["📏", "Scale"], ["🔑", "Key"]], "Three pictures show a compass, a scale and a map key.")),
+        "swimming-strokes": I("Swimming strokes", ["Learn front crawl, backstroke, breaststroke and butterfly.", "Learn what swimming 25 metres means."],
+          "Knowing how each stroke works helps you pick one and keep going over a distance.", "One length of a 25 metre pool is 25 metres.",
+          pictures("Strokes", [["🏊", "Front crawl"], ["🛌", "Backstroke"], ["🐸", "Breaststroke"], ["🦋", "Butterfly"]], "Four pictures show front crawl, backstroke, breaststroke and butterfly.")),
+        "self-rescue-in-water": I("Self-rescue in water", ["Learn how to float if you fall in.", "Learn the Water Safety Code."],
+          "If you fall in, staying calm and floating can save your life. Never go into the water to rescue someone. Shout for help, call 999 and, from the bank, throw something that floats.", "Lean back, spread your arms and legs and float.",
+          pictures("Float to live", [["🧍", "Stop and think"], ["🤝", "Stay together"], ["🛟", "Float to live"], ["📞", "Call 999"]], "Four pictures show stop and think, stay together, float to live and call 999.")),
+      },
+    },
+    "fitness-and-performance": {
+      intro: I("Fitness and performance", ["Learn how to track your personal best.", "Learn how exercise changes your heart rate."],
+        "Looking at your own results shows how you improve, and knowing about your heart helps you understand exercise.",
+        "A personal best is your own best result so far.",
+        pictures("Fitness", [["⏱️", "Timing"], ["📈", "Progress"], ["❤️", "Heart rate"]], "Three pictures show timing, progress and heart rate.")),
+      topics: {
+        "measuring-personal-bests": I("Measuring personal bests", ["Learn what a personal best is.", "Learn to compare results and find differences."],
+          "Comparing with your own earlier results shows progress. In a race a lower time is better, and in a jump a longer distance is better.", "13 seconds beats 15 seconds by 2 seconds.",
+          pictures("Personal best", [["⏱️", "Time"], ["📏", "Distance"], ["📈", "Improve"]], "Three pictures show time, distance and improvement.")),
+        "heart-rate-and-exercise": I("Heart rate and exercise", ["Learn how to find and count a pulse.", "Learn how exercise changes heart rate."],
+          "Your heart beats faster when you exercise and slows in recovery. Counting beats for 15 seconds and multiplying by 4 gives beats per minute.", "20 beats in 15 seconds is 80 beats per minute.",
+          pictures("Heart rate", [["✋", "Find a pulse"], ["⏱️", "Count"], ["❤️", "Beats per minute"]], "Three pictures show finding a pulse, counting and beats per minute.")),
+      },
+    },
+  },
+});

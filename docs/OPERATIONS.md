@@ -148,9 +148,11 @@ holds the open consent, age-assurance, retention, supplier-agreement and
 qualified-review questions. Backup status, regions and supplier settings need
 dashboard confirmation.
 
-**Curriculum journey release.** Live in production. All 39 pathways
-pass `check:journey --all` and have had an independent model answer review; no
-human content review has been done. Print answer-key packs with
+**Curriculum journey release.** Live in production. All 44 pathways
+pass `check:journey --all`. The 39 older pathways have had an independent model
+answer review; the five Year 6 pathways added last (Art & Design, Design &
+Technology, Music, PE, Relationships & Health) have had coordinator review only.
+No human content review has been done. Print answer-key packs with
 `npm run journey:review -- --all`. Read-aloud text is generated (Maths through
 `mathToSpeech`) but has not been heard on real devices. One browser pass ran the
 full Year 3 Maths, Year 5 French and Year 5 Music final tests at 390px and
@@ -165,7 +167,11 @@ checks and a family playtest of the five-minute target remain pending; see
 **Content and device review.** Owner/teacher content review is pending for Year 6
 History (Jarrow facts, sensitive topics, reference URLs never fetched), Year 6
 Geography, Year 6 Computing (Online World safety topics), Year 6 French (all
-banks, especially texts and dictionary entries), Year 5 History, the teacher
+banks, especially texts and dictionary entries), Year 6 Art & Design, Design &
+Technology, Music and PE (all banks and journey items), Year 6 Relationships &
+Health (the owner should read every bank and journey item, especially Bystanders
+and Bullying, Friendship Worries, the online topics, Hazards and Fire Safety and
+Common Injuries and First Aid), Year 5 History, the teacher
 notes, parent explainers and practice-sheet builder. Year 3 wording review: Maths
 and Science done; English, History and Geography not started. Physical-device, touch, speech,
 whole-app keyboard/screen-reader and both-theme contrast review has not been

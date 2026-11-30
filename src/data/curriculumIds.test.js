@@ -4,6 +4,11 @@ import { year6EnglishCurriculum } from "./year6EnglishCurriculum.js";
 import { year6HistoryCurriculum } from "./year6HistoryCurriculum.js";
 import { year6GeographyCurriculum } from "./year6GeographyCurriculum.js";
 import { year6ComputingCurriculum } from "./year6ComputingCurriculum.js";
+import { year6MusicCurriculum } from "./year6MusicCurriculum.js";
+import { year6WellbeingCurriculum } from "./year6WellbeingCurriculum.js";
+import { year6PeCurriculum } from "./year6PeCurriculum.js";
+import { year6DesignCurriculum } from "./year6DesignCurriculum.js";
+import { year6ArtCurriculum } from "./year6ArtCurriculum.js";
 import { year6FrenchCurriculum } from "./year6FrenchCurriculum.js";
 import { year5MathCurriculum } from "./year5MathCurriculum.js";
 import { year5EnglishCurriculum } from "./year5EnglishCurriculum.js";
@@ -1294,4 +1299,63 @@ const YEAR6_FRENCH_IDS = [
 
 test("Year 6 French category and topic ids are unchanged", () => {
   assert.deepEqual(ids(year6FrenchCurriculum), YEAR6_FRENCH_IDS);
+});
+
+// Year 6 Music, approved 2026-11-30. These ids are URL and progress keys.
+const YEAR6_MUSIC_IDS = [
+  ["rhythm-and-reading", ["rhythms-in-four-parts", "syncopation", "reading-a-four-bar-phrase"]],
+  ["pitch-and-harmony", ["the-pentatonic-scale", "major-and-minor-keys", "chords-and-bass-lines", "melody-and-accompaniment"]],
+  ["composing-and-performing", ["repetition-and-contrast", "grooves-and-improvising", "rounds-and-part-singing", "music-technology"]],
+  ["listening-and-history", ["classical-music-through-time", "popular-music-through-the-decades", "folk-music-and-dance"]],
+];
+
+test("Year 6 Music category and topic ids are unchanged", () => {
+  assert.deepEqual(ids(year6MusicCurriculum), YEAR6_MUSIC_IDS);
+});
+
+// Year 6 Art, approved 2026-11-30. These ids are URL and progress keys.
+const YEAR6_ART_IDS = [
+  ["developing-ideas", ["developing-an-idea-in-a-sketchbook", "annotating-and-reviewing-work", "composition-and-focal-point", "light-shadow-and-form"]],
+  ["materials-and-techniques", ["charcoal-pastel-and-ink", "watercolour-and-acrylic", "collage-and-mixed-media", "sculpture-methods", "printing-in-layers"]],
+  ["art-through-history", ["art-movements", "art-from-around-the-world", "modern-and-contemporary-artists", "great-designers", "architectural-styles"]],
+];
+
+test("Year 6 Art category and topic ids are unchanged", () => {
+  assert.deepEqual(ids(year6ArtCurriculum), YEAR6_ART_IDS);
+});
+
+// Year 6 Design, approved 2026-11-30. These ids are URL and progress keys.
+const YEAR6_DESIGN_IDS = [
+  ["designing-and-evaluating", ["writing-a-design-brief", "exploded-and-cross-section-diagrams", "analysing-existing-products", "design-milestones"]],
+  ["making", ["tools-for-accurate-making", "textiles-and-pattern-pieces"]],
+  ["technical-knowledge", ["frame-and-shell-structures", "gears-and-speed", "cranks-and-automata", "switches-and-circuit-control", "programming-a-product"]],
+  ["cooking-and-nutrition", ["planning-a-balanced-meal", "cooking-techniques", "from-farm-to-fork"]],
+];
+
+test("Year 6 Design category and topic ids are unchanged", () => {
+  assert.deepEqual(ids(year6DesignCurriculum), YEAR6_DESIGN_IDS);
+});
+
+// Year 6 Pe, approved 2026-11-30. These ids are URL and progress keys.
+const YEAR6_PE_IDS = [
+  ["games-and-tactics", ["invasion-game-tactics", "striking-and-fielding-tactics", "racket-sports-scoring", "officials-and-rules"]],
+  ["athletics-gymnastics-and-dance", ["running-pace-and-relays", "jumping-and-throwing-events", "gymnastic-sequences", "dance-performance"]],
+  ["outdoors-and-swimming", ["maps-scale-and-compass", "swimming-strokes", "self-rescue-in-water"]],
+  ["fitness-and-performance", ["measuring-personal-bests", "heart-rate-and-exercise"]],
+];
+
+test("Year 6 Pe category and topic ids are unchanged", () => {
+  assert.deepEqual(ids(year6PeCurriculum), YEAR6_PE_IDS);
+});
+
+// Year 6 Wellbeing, approved 2026-11-30. These ids are URL and progress keys.
+const YEAR6_WELLBEING_IDS = [
+  ["relationships-and-respect", ["listening-and-balancing-needs", "being-assertive", "friendship-worries", "bystanders-and-bullying"]],
+  ["mind-and-feelings", ["feelings-in-proportion", "moving-up-and-coping-with-change", "looking-after-your-mind"]],
+  ["online-life", ["thinking-critically-online", "online-and-offline-friendships", "why-apps-have-age-limits"]],
+  ["body-and-health", ["planning-healthy-meals", "hazards-and-fire-safety", "common-injuries-and-first-aid"]],
+];
+
+test("Year 6 Wellbeing category and topic ids are unchanged", () => {
+  assert.deepEqual(ids(year6WellbeingCurriculum), YEAR6_WELLBEING_IDS);
 });

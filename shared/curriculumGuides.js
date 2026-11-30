@@ -2637,6 +2637,307 @@ const GUIDE_CONTENT = [
   },
   {
     "year": 6,
+    "subject": "music",
+    "slug": "year-6-music",
+    "path": "/curriculum-guide/year-6-music",
+    "label": "Year 6 Music",
+    "intro": "Four-part rhythms, syncopation, keys and chords, and music from Handel to Britpop to the tango.",
+    "fit": "For children who can read simple notation and are ready for harmony, form and a wider listening repertoire.",
+    "areas": [
+      {
+        "categoryId": "rhythm-and-reading",
+        "title": "Rhythm and reading",
+        "icon": "🥁",
+        "description": "Read rhythm scores in up to four parts, find off-beats and syncopation, and read a four-bar phrase.",
+        "example": "How many beats are missing from this part?",
+        "colour": "mint"
+      },
+      {
+        "categoryId": "pitch-and-harmony",
+        "title": "Pitch and harmony",
+        "icon": "🎹",
+        "description": "Build the pentatonic scale, compare major and minor keys, and see how chords and bass lines accompany a melody.",
+        "example": "Which notes make the C pentatonic scale?",
+        "colour": "rose"
+      },
+      {
+        "categoryId": "composing-and-performing",
+        "title": "Composing and performing",
+        "icon": "🧩",
+        "description": "Explore repetition and contrast, grooves and improvising, rounds and part singing, and music technology.",
+        "example": "Which section brings contrast in ternary form?",
+        "colour": "gold"
+      },
+      {
+        "categoryId": "listening-and-history",
+        "title": "Listening and history",
+        "icon": "🎻",
+        "description": "Place classical pieces in their periods, follow popular music through the decades and meet folk and dance traditions.",
+        "example": "Which period does the 1812 Overture come from?",
+        "colour": "lilac"
+      }
+    ],
+    "activities": [
+      {
+        "icon": "🥁",
+        "title": "Family rhythm band",
+        "description": "Give each person a different one-bar rhythm and play them all together, counting four beats."
+      },
+      {
+        "icon": "🎶",
+        "title": "Off-beat clapping",
+        "description": "Count 1 and 2 and 3 and 4 and, then clap only on the 'and'. Try it along to a favourite song."
+      },
+      {
+        "icon": "📻",
+        "title": "Decade DJ",
+        "description": "Take turns choosing a song from a different decade and say what style it is."
+      }
+    ],
+    "practical": "Bix teaches the ideas and vocabulary of music. It cannot assess singing, playing, composing or performing. Sing, clap, play and listen to real music together, ideally with an instrument or a music teacher.",
+    "alignment": "Topics are mapped to the National Curriculum in England for key stage 2 (Years 3–6) and the Model Music Curriculum for Year 6. The year-by-year allocation is Bix’s choice; this path does not cover the whole key stage."
+  },
+  {
+    "year": 6,
+    "subject": "art",
+    "slug": "year-6-art-and-design",
+    "path": "/curriculum-guide/year-6-art-and-design",
+    "label": "Year 6 Art & Design",
+    "intro": "Develop an idea from sketch to finished piece, master new materials and meet art from many times and places.",
+    "fit": "For children who like drawing and making and are ready to plan, review and talk about art with confidence.",
+    "areas": [
+      {
+        "categoryId": "developing-ideas",
+        "title": "Developing ideas",
+        "icon": "📓",
+        "description": "Develop an idea in a sketchbook, annotate and review work, plan a composition and use light and shadow.",
+        "example": "Where is the focal point of this picture?",
+        "colour": "mint"
+      },
+      {
+        "categoryId": "materials-and-techniques",
+        "title": "Materials and techniques",
+        "icon": "🎨",
+        "description": "Compare charcoal, pastel and ink, watercolour and acrylic, collage, sculpture methods and layered printing.",
+        "example": "Which material gives a soft, smudgy line?",
+        "colour": "rose"
+      },
+      {
+        "categoryId": "art-through-history",
+        "title": "Art through history",
+        "icon": "🏛️",
+        "description": "Meet art movements, art from around the world, modern artists, great designers and architectural styles.",
+        "example": "Which movement painted light with quick dabs of colour?",
+        "colour": "gold"
+      }
+    ],
+    "activities": [
+      {
+        "icon": "📓",
+        "title": "One idea, three ways",
+        "description": "Draw the same object three times in different materials and choose your favourite."
+      },
+      {
+        "icon": "🔦",
+        "title": "Torch shadows",
+        "description": "Shine a torch on a mug from different sides and sketch how the shadows move."
+      },
+      {
+        "icon": "🏛️",
+        "title": "Building spotters",
+        "description": "On a walk, spot arches, columns and big glass walls and guess each building's style."
+      }
+    ],
+    "practical": "Bix introduces techniques, vocabulary and famous artists. It cannot assess your child’s own making. Real paper, paint, clay and time to create matter most, and a grown-up should help with materials and tools.",
+    "alignment": "Topics are mapped to the National Curriculum in England for key stage 2 (Years 3–6). The year-by-year allocation is Bix’s choice; this path does not cover the whole key stage."
+  },
+  {
+    "year": 6,
+    "subject": "design",
+    "slug": "year-6-design-and-technology",
+    "path": "/curriculum-guide/year-6-design-and-technology",
+    "label": "Year 6 Design & Technology",
+    "intro": "Write a design brief, read technical diagrams, make things move and light up, and plan a balanced meal.",
+    "fit": "For children who like taking things apart, building and cooking, and want to know how products really work.",
+    "areas": [
+      {
+        "categoryId": "designing-and-evaluating",
+        "title": "Designing and evaluating",
+        "icon": "📋",
+        "description": "Write a design brief, read exploded and cross-section diagrams, analyse products and meet design milestones.",
+        "example": "Who is this product for?",
+        "colour": "mint"
+      },
+      {
+        "categoryId": "making",
+        "title": "Making",
+        "icon": "📏",
+        "description": "Choose tools for accurate making and use pattern pieces with textiles.",
+        "example": "Why do we add a seam allowance?",
+        "colour": "rose"
+      },
+      {
+        "categoryId": "technical-knowledge",
+        "title": "Technical knowledge",
+        "icon": "⚙️",
+        "description": "Strengthen frame and shell structures, use gears, cranks and cams, control circuits with switches and program a product.",
+        "example": "Which gear turns faster?",
+        "colour": "gold"
+      },
+      {
+        "categoryId": "cooking-and-nutrition",
+        "title": "Cooking and nutrition",
+        "icon": "🍽️",
+        "description": "Plan a balanced meal, compare cooking techniques and follow food from farm to fork.",
+        "example": "Which food group is missing from this plate?",
+        "colour": "lilac"
+      }
+    ],
+    "activities": [
+      {
+        "icon": "🔍",
+        "title": "Take a look inside",
+        "description": "Look closely at an old torch or toy with a grown-up and talk about how its parts work."
+      },
+      {
+        "icon": "🍽️",
+        "title": "Plan tonight's plate",
+        "description": "Use the Eatwell Guide to check a family meal and suggest one swap."
+      },
+      {
+        "icon": "🌉",
+        "title": "Paper bridge test",
+        "description": "Fold paper into different shapes and test which holds the most coins."
+      }
+    ],
+    "practical": "Bix teaches the ideas, safety and vocabulary behind design and making. It cannot show that your child can make, cook or use tools. A grown-up should supervise knives, heat and tools. Any electrical project must use low-voltage cells, never mains electricity.",
+    "alignment": "Topics are mapped to the National Curriculum in England for key stage 2 (Years 3–6). The year-by-year allocation is Bix’s choice; this path does not cover the whole key stage."
+  },
+  {
+    "year": 6,
+    "subject": "pe",
+    "slug": "year-6-pe",
+    "path": "/curriculum-guide/year-6-pe",
+    "label": "Year 6 PE",
+    "intro": "Tactics, scoring, sequences and personal bests: the thinking behind playing and moving well.",
+    "fit": "For children who enjoy sport and want to understand tactics, rules, technique and how their body responds to exercise.",
+    "areas": [
+      {
+        "categoryId": "games-and-tactics",
+        "title": "Games and tactics",
+        "icon": "⚽",
+        "description": "Plan attacking and defending tactics, striking and fielding, racket sports scoring and the jobs of officials.",
+        "example": "What is the score after deuce?",
+        "colour": "mint"
+      },
+      {
+        "categoryId": "athletics-gymnastics-and-dance",
+        "title": "Athletics gymnastics and dance",
+        "icon": "🤸",
+        "description": "Pace a run and pass a relay baton, compare jumps and throws, and build gymnastic sequences and dances.",
+        "example": "Where does the baton change happen?",
+        "colour": "rose"
+      },
+      {
+        "categoryId": "outdoors-and-swimming",
+        "title": "Outdoors and swimming",
+        "icon": "🧭",
+        "description": "Use a map scale and compass, compare swimming strokes and learn how to float and stay safe in water.",
+        "example": "Which direction is north-east?",
+        "colour": "gold"
+      },
+      {
+        "categoryId": "fitness-and-performance",
+        "title": "Fitness and performance",
+        "icon": "⏱️",
+        "description": "Measure and compare personal bests and explore how exercise changes heart rate.",
+        "example": "How much faster was the second run?",
+        "colour": "lilac"
+      }
+    ],
+    "activities": [
+      {
+        "icon": "⏱️",
+        "title": "Beat your best",
+        "description": "Time a short run or count skips in a minute, record it and try again next week."
+      },
+      {
+        "icon": "🧭",
+        "title": "Garden orienteering",
+        "description": "Hide a few clues and draw a simple map with north marked to find them."
+      },
+      {
+        "icon": "❤️",
+        "title": "Pulse check",
+        "description": "Count your pulse for 15 seconds before and after a minute of star jumps."
+      }
+    ],
+    "practical": "Bix teaches the rules, vocabulary and ideas behind PE. It does not assess movement, fitness or swimming, and it does not replace school PE, clubs or swimming lessons. Move in a clear space, keep a grown-up close for equipment or anything near water, and choose activities that suit your child’s health and confidence.",
+    "alignment": "Topics are mapped to the National Curriculum in England for key stage 2 (Years 3–6). The year-by-year allocation is Bix’s choice; this path does not cover the whole key stage."
+  },
+  {
+    "year": 6,
+    "subject": "wellbeing",
+    "slug": "year-6-relationships-and-health",
+    "path": "/curriculum-guide/year-6-relationships-and-health",
+    "label": "Year 6 Relationships & Health",
+    "intro": "Friendship skills, feelings, life online and staying healthy and safe, ready for the move to secondary school.",
+    "fit": "For children getting ready for secondary school who want words and ideas for friendships, feelings and staying well.",
+    "areas": [
+      {
+        "categoryId": "relationships-and-respect",
+        "title": "Relationships and respect",
+        "icon": "🤝",
+        "description": "Listen and balance needs, speak up kindly, handle friendship worries and help stop bullying as a bystander.",
+        "example": "What could you say to stand up for yourself kindly?",
+        "colour": "mint"
+      },
+      {
+        "categoryId": "mind-and-feelings",
+        "title": "Mind and feelings",
+        "icon": "🧠",
+        "description": "Judge whether feelings fit a situation, cope with change such as moving school, and look after your mind.",
+        "example": "Who could you talk to about a worry?",
+        "colour": "rose"
+      },
+      {
+        "categoryId": "online-life",
+        "title": "Online life",
+        "icon": "💬",
+        "description": "Think carefully about what you see online, compare online and face-to-face friendships and learn why apps have age limits.",
+        "example": "Is this post a fact or an opinion?",
+        "colour": "gold"
+      },
+      {
+        "categoryId": "body-and-health",
+        "title": "Body and health",
+        "icon": "🥗",
+        "description": "Plan healthy meals, spot hazards and know what to do in a fire, and learn simple first aid.",
+        "example": "What should you do first if there is a fire?",
+        "colour": "lilac"
+      }
+    ],
+    "activities": [
+      {
+        "icon": "🎒",
+        "title": "Moving-up questions",
+        "description": "Write down three questions about secondary school and find the answers together."
+      },
+      {
+        "icon": "🔥",
+        "title": "Home fire plan",
+        "description": "Walk your escape route together and check the smoke alarms."
+      },
+      {
+        "icon": "🥗",
+        "title": "Label detectives",
+        "description": "Compare the traffic-light labels on two cereals and talk about what they show."
+      }
+    ],
+    "alignment": "Topics are mapped to the Department for Education’s statutory relationships and health education guidance for primary schools in England. They cover a safe, age-appropriate part of it. Sensitive topics are best shared by school and home, and Bix does not replace those conversations."
+  },
+  {
+    "year": 6,
     "subject": "science",
     "slug": "year-6-science",
     "path": "/curriculum-guide/year-6-science",

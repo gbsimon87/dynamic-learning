@@ -1,0 +1,5 @@
+import Year6DesignGame from "../Year6DesignGame";
+
+export default function WritingADesignBriefChallenge2({ onComplete }) {
+  return <Year6DesignGame topicId="writing-a-design-brief" level={2} onComplete={onComplete} />;
+}

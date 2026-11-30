@@ -1,0 +1,5 @@
+import Year6DesignGame from "../Year6DesignGame";
+
+export default function TextilesAndPatternPiecesChallenge3({ onComplete }) {
+  return <Year6DesignGame topicId="textiles-and-pattern-pieces" level={3} onComplete={onComplete} />;
+}
